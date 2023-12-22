@@ -4,6 +4,6 @@ See: https://chat.openai.com/share/3cced138-9b29-41c9-b70d-74eb813ae078
  3. npm install -g @angular/cli  
  4. Clone frontend from the repo cd to the repo root and switch to the necessary branch  
  5. npm i --force  
- 6. ng build  --production  
+ 6. ng build --configuration production    
   
 If everything is ok, then steps [1-3] should be done once per developer host.  
