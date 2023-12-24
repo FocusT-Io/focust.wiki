@@ -5,7 +5,7 @@ See: https://chat.openai.com/share/3cced138-9b29-41c9-b70d-74eb813ae078
  4. Clone frontend from the repo cd to the repo root and switch to the necessary branch  
  5. npm i --force  
  6. ng build --configuration production    
- 7. scp -r dist/focust kalantar@frontend.focust.io:/var/www/html/ft/.  
+ 7. scp -r dist/focust armansargsyan@frontend.focust.io:/var/www/html/ft/.  
  8. restart ngnix  
   
 If everything is ok, then steps [1-3] should be done once per developer host.  
