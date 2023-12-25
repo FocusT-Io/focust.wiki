@@ -1,4 +1,6 @@
-### To get whether the user has permission to download client specific installer  
+## To get whether the user has permission to download client specific installer  
+  
+#### Prepare query  
    
 ```sql
 PREPARE client_admin_query(text) AS
@@ -17,4 +19,18 @@ JOIN core_user ON core_user.id = platform_role.user_id
 JOIN access_token ON access_token.user_id = core_user.id 
 CROSS JOIN client 
 WHERE client.id = 1 AND platform_role.role >= 2 AND access_token.token = $1;
+```  
+  
+#### Execute prepared query  
+  
+```sql 
+EXECUTE client_admin_query('valid_token_here');
+```  
+  
+#### Clean prepared query  
+  
+When we are done with tests  
+  
+```sql
+DEALLOCATE client_admin_query;
 ```
