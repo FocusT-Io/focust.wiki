@@ -7,4 +7,3 @@ ssh -R *:13443:localhost:13443 -R *:14443:localhost:14443 kalantar@dev001.focust
  2. ```ssh -R 2080:localhost:8080 armen@dev_and_test.focust.cloud```  
  3. ```ssh -R 3080:localhost:8080 kalantar@dev_and_test.focust.cloud```  
   
-![image](https://github.com/focustm/p01-general/assets/22635214/f9fd2fbf-338b-40e5-9621-814754a41c7e)  
