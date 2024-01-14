@@ -34,3 +34,37 @@ When we are done with tests
 ```sql
 DEALLOCATE client_admin_query;
 ```
+  
+## Get all interested frontends for given bound_user 
+  
+```sql  
+with recursive ancestors as (
+    select
+        organization.id as org_id,
+        organization.parent_id,
+        connection.access_token_id
+    from
+        organization
+    inner join
+        connection on connection.organization_id = organization.id
+    where
+       organization.id = 87   -- this corresponds to organization_id of bound user being changed
+    union all
+
+    select
+        m.id as org_id,
+        m.parent_id,
+        c.access_token_id
+    from 
+        organization m
+    inner join
+        ancestors a on m.id = a.parent_id
+    inner join
+        connection c on c.organization_id = m.id
+)
+select
+    *
+from
+    ancestors;
+)
+``` 
