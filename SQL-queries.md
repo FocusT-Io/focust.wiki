@@ -66,5 +66,4 @@ select
     *
 from
     ancestors;
-)
 ``` 
