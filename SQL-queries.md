@@ -67,3 +67,19 @@ select
 from
     ancestors;
 ``` 
+  
+  
+## Other  
+  
+```sql  
+select access_token.id as acc_tok_id from access_token join core_user on core_user.id = access_token.user_id where core_user.id = 93; 
+```  
+  
+```sql  
+select core_user.id as user_id, bound_user.id as buser_id, core_user.email, core_user.first_name as name, core_user.last_name as lastName, organization.title as departament, organization.id as org_id, core_user.is_auto_register from core_user join bound_user on bound_user.user_id = core_user.id
+join organization on organization.id=bound_user.organization_id join client on client.id = organization.client_id where client.id=24; 
+```  
+  
+```sql  
+select organization.id as org_id, organization.title as org_name from organization join client on client.id=organization.client_id where client.id=24; 
+```  
