@@ -3,9 +3,9 @@ To set SSH tunnel when the certificate is available locally. https://chat.openai
 ssh -R *:13443:localhost:13443 -R *:14443:localhost:14443 kalantar@dev001.focust.io
 ```  
 Possible commands 
- 1. ```ssh -R 1080:localhost:8080 armansargsyan@dev_and_test.focust.cloud```  
- 2. ```ssh -R 2080:localhost:8080 armen@dev_and_test.focust.cloud```  
- 3. ```ssh -R 3080:localhost:8080 kalantar@dev_and_test.focust.cloud```  
+ 1. ```ssh -R 1080:localhost:8080 armansargsyan@dev_and_test.focust.io```  
+ 2. ```ssh -R 2080:localhost:8080 armen@dev_and_test.focust.io```  
+ 3. ```ssh -R 3080:localhost:8080 kalantar@dev_and_test.focust.io```  
   
   
 We have the following:  
