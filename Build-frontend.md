@@ -7,7 +7,7 @@ See: https://chat.openai.com/share/3cced138-9b29-41c9-b70d-74eb813ae078
  6.  git clean -xfd   
  7.  npm i --force  
  8.  ng build --configuration production    
- 9.  scp -r dist/focust kalantar@frontend.focust.io:/var/www/html/ft/.  
+ 9.  scp -r dist/focust armansargsyan@frontend.focust.io:/home/focustrunner/backend/ft/.  
  10. ssh armansargsyan@frontend.focust.io 'sudo systemctl restart nginx'  # All our developers have right to call this command  
   
 If everything is ok, then steps [1-4] should be done once per developer host.  
