@@ -100,6 +100,13 @@ select core_user.id as coreus_id, bound_user.id as buser_id, organization.title 
 ```
   
   
+## delete bound user  
+  
+```sql
+delete from bound_user where id = 110;
+```
+  
+  
 ## Other  
   
 ```sql  
