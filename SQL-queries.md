@@ -69,6 +69,30 @@ from
 ``` 
   
   
+## get all bases  
+  
+```sql
+SELECT 
+    0 AS is_client, organization_role.role, organization_role.organization_id, organization.title 
+FROM organization_role 
+JOIN core_user ON core_user.id = organization_role.user_id 
+JOIN access_token ON access_token.user_id=core_user.id 
+JOIN organization ON organization.id = organization_role.organization_id 
+WHERE access_token.token = 'valid_token'
+
+UNION
+
+SELECT 
+    1 AS is_client, client_role.role, organization.id, organization.title 
+FROM client_role 
+JOIN core_user ON core_user.id = client_role.user_id 
+JOIN client ON client.id = client_role.client_id 
+JOIN access_token ON access_token.user_id=core_user.id 
+JOIN organization ON organization.client_id = client.id 
+WHERE organization.parent_id IS NULL AND access_token.token = 'valid_token';
+```
+  
+  
 ## Other  
   
 ```sql  
