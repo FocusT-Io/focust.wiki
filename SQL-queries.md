@@ -96,7 +96,7 @@ WHERE organization.parent_id IS NULL AND access_token.token = 'valid_token';
 ## autoregister users of the client  
   
 ```sql
-select core_user.id as coreus_id, bound_user.id as buser_id, core_user.first_name as name, core_user.last_name as surname from core_user join bound_user on bound_user.user_id=core_user.id join organization on organization.id=bound_user.organization_id join client on client.id=organization.client_id where client.id=24 and core_user.is_auto_register = true;
+select core_user.id as coreus_id, bound_user.id as buser_id, organization.title as organization, core_user.first_name as name, core_user.last_name as surname from core_user join bound_user on bound_user.user_id=core_user.id join organization on organization.id=bound_user.organization_id join client on client.id=organization.client_id where client.id=24 and core_user.is_auto_register = true;
 ```
   
   
