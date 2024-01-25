@@ -107,7 +107,7 @@ delete from bound_user where id = 110;
 ```
   
   
-## delete all sessions  
+## delete all sessions of the user  
   
 ```sql
 delete from access_token using core_user where core_user.id=access_token.user_id and core_user.id = 95;
