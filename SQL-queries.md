@@ -128,3 +128,7 @@ join organization on organization.id=bound_user.organization_id join client on c
 ```sql  
 select organization.id as org_id, organization.title as org_name from organization join client on client.id=organization.client_id where client.id=24; 
 ```  
+  
+```sql
+select client.id as client_id, client.title as client, client_role.role, core_user.email from client join client_role on client_role.client_id=client.id join core_user on core_user.id=client_role.user_id;
+```
