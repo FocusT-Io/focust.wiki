@@ -1,4 +1,4 @@
-## get organizations with parents  
+## get organizations with parents. LEFT JOIN example    
   
   
 ```sql  
