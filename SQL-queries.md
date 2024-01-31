@@ -119,7 +119,16 @@ delete from bound_user where id = 110;
   
 ```sql
 delete from access_token using core_user where core_user.id=access_token.user_id and core_user.id = 95;
-```
+```  
+  
+  
+## Organization of user currently working on  
+  
+### Organization  
+  
+```sql  
+select access_token.id as token_id, organization.title as organization, core_user.first_name as user_name, core_user.last_name as user_surname from access_token join bound_user on bound_user.id=access_token.bound_user_id join core_user on core_user.id=access_token.user_id join organization on organization.id=bound_user.organization_id where core_user.email='davit.kalantaryan@dev.focust.ai';
+```  
   
   
 ## Other  
