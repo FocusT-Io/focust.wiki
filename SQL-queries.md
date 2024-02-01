@@ -46,6 +46,23 @@ DEALLOCATE client_admin_query;
 ## Get all interested frontends for given bound_user 
   
 ```sql  
+WITH RECURSIVE organization_hierarchy AS (
+  SELECT id, parent_id
+  FROM organization
+  WHERE id = 81 -- Replace :given_organization_id with the specific organization ID you're starting from
+  UNION ALL
+  SELECT o.id, o.parent_id
+  FROM organization o
+  INNER JOIN organization_hierarchy oh ON o.id = oh.parent_id
+)
+SELECT c.*
+FROM connection c
+INNER JOIN organization_hierarchy oh ON c.organization_id = oh.id;
+```  
+  
+# Unknown  
+  
+```sql  
 with recursive ancestors as (
     select
         organization.id as org_id,
