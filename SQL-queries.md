@@ -60,7 +60,7 @@ FROM connection c
 INNER JOIN organization_hierarchy oh ON c.organization_id = oh.id;
 ```  
   
-# Unknown  
+## Unknown  
   
 ```sql  
 with recursive ancestors as (
