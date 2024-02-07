@@ -176,15 +176,25 @@ ALTER TABLE bound_user
 ADD COLUMN employees_current_attendance_status INT;
 ```  
   
+### Set the correct value for newly added   
+  
+```sql  
+UPDATE bound_user
+SET employees_current_attendance_status = CASE
+    WHEN current_app_id IS NULL THEN 2  -- Clocked out
+    ELSE 1  -- Clocked in
+END;
+```  
 ### Add constraint on the new field  
   
 ```sql  
 ALTER TABLE bound_user
+ALTER COLUMN employees_current_attendance_status SET NOT NULL,
 ADD CONSTRAINT check_attendance_status
 CHECK (employees_current_attendance_status BETWEEN 1 AND 3);  -- 1<->clockedIn, 2<->clockedOut, 3<->InBreak
 ```  
   
-### Function to make check that a correct insertion is done  
+### Function to check that a correct insertion is done  
   
 ```sql  
 CREATE OR REPLACE FUNCTION check_employee_time_insertion()
