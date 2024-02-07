@@ -165,7 +165,7 @@ CREATE TABLE employee_times (
 ### Adding 2 new columns (fields) to bound_user  
   
 ```sql  
-ALTER TABLE employees
+ALTER TABLE bound_user
 ADD COLUMN last_employee_time_epoch_time_in_sec BIGINT,
 ADD COLUMN last_employee_time_record_type INT;
 ```  
@@ -177,10 +177,10 @@ CREATE OR REPLACE FUNCTION check_employee_time_insertion()
 RETURNS TRIGGER AS $$
 BEGIN
     -- Check the last record type from the employee table
-    IF (NEW.record_type = 1 AND (SELECT last_employee_time_record_type FROM employees WHERE id = NEW.employee_id) IS DISTINCT FROM 2) OR
-       (NEW.record_type = 2 AND (SELECT last_employee_time_record_type FROM employees WHERE id = NEW.employee_id) = 1) OR
-       (NEW.record_type = 3 AND (SELECT last_employee_time_record_type FROM employees WHERE id = NEW.employee_id) = 1) OR
-       (NEW.record_type = 4 AND (SELECT last_employee_time_record_type FROM employees WHERE id = NEW.employee_id) = 3) THEN
+    IF (NEW.record_type = 1 AND (SELECT last_employee_time_record_type FROM bound_user WHERE id = NEW.employee_id) = 2) OR
+       (NEW.record_type = 2 AND (SELECT last_employee_time_record_type FROM bound_user WHERE id = NEW.employee_id) = 1) OR
+       (NEW.record_type = 3 AND (SELECT last_employee_time_record_type FROM bound_user WHERE id = NEW.employee_id) = 1) OR
+       (NEW.record_type = 4 AND (SELECT last_employee_time_record_type FROM bound_user WHERE id = NEW.employee_id) = 3) THEN
        
        -- Update is valid, proceed to update the employee table
        UPDATE employees
