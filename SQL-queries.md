@@ -145,8 +145,66 @@ delete from access_token using core_user where core_user.id=access_token.user_id
   
 ```sql  
 select access_token.id as token_id, organization.title as organization, core_user.first_name as user_name, core_user.last_name as user_surname from access_token join bound_user on bound_user.id=access_token.bound_user_id join core_user on core_user.id=access_token.user_id join organization on organization.id=bound_user.organization_id where core_user.email='davit.kalantaryan@dev.focust.ai';
+```
+  
+  
+## employee_times table  
+  
+### Creation of the table  
+  
+```sql  
+CREATE TABLE employee_times (
+    id SERIAL PRIMARY KEY,
+    employee_id INT NOT NULL,
+    epoch_time_in_sec BIGINT NOT NULL,
+    record_type INT NOT NULL CHECK (record_type BETWEEN 1 AND 4),
+    FOREIGN KEY (employee_id) REFERENCES bound_user(id)
+);
 ```  
   
+### Adding 2 new columns (fields) to bound_user  
+  
+```sql  
+ALTER TABLE employees
+ADD COLUMN last_employee_time_epoch_time_in_sec BIGINT,
+ADD COLUMN last_employee_time_record_type INT;
+```  
+  
+### Function to make check that a correct insertion is done  
+  
+```sql  
+CREATE OR REPLACE FUNCTION check_employee_time_insertion()
+RETURNS TRIGGER AS $$
+BEGIN
+    -- Check the last record type from the employee table
+    IF (NEW.record_type = 1 AND (SELECT last_employee_time_record_type FROM employees WHERE id = NEW.employee_id) IS DISTINCT FROM 2) OR
+       (NEW.record_type = 2 AND (SELECT last_employee_time_record_type FROM employees WHERE id = NEW.employee_id) = 1) OR
+       (NEW.record_type = 3 AND (SELECT last_employee_time_record_type FROM employees WHERE id = NEW.employee_id) = 1) OR
+       (NEW.record_type = 4 AND (SELECT last_employee_time_record_type FROM employees WHERE id = NEW.employee_id) = 3) THEN
+       
+       -- Update is valid, proceed to update the employee table
+       UPDATE employees
+       SET last_employee_time_epoch_time_in_sec = NEW.epoch_time_in_sec,
+           last_employee_time_record_type = NEW.record_type
+       WHERE id = NEW.employee_id;
+
+       -- Return NEW to allow the insert to proceed
+       RETURN NEW;
+    ELSE
+       -- Raise an exception if the operation is invalid
+       RAISE EXCEPTION 'Invalid operation for employee % based on last record type', NEW.employee_id;
+    END IF;
+END;
+$$ LANGUAGE plpgsql;
+```  
+  
+### Trigger creation to be called before insertion into employee_times  
+  
+```sql  
+CREATE TRIGGER before_employee_time_insert
+BEFORE INSERT ON employee_times
+FOR EACH ROW EXECUTE FUNCTION check_employee_time_insertion();
+```  
   
 ## Other  
   
