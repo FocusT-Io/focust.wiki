@@ -175,25 +175,48 @@ ADD COLUMN last_employee_time_record_type INT;
 ```sql  
 CREATE OR REPLACE FUNCTION check_employee_time_insertion()
 RETURNS TRIGGER AS $$
+DECLARE
+    current_status INT;
 BEGIN
-    -- Check the last record type from the employee table
-    IF (NEW.record_type = 1 AND (SELECT last_employee_time_record_type FROM bound_user WHERE id = NEW.employee_id) = 2) OR
-       (NEW.record_type = 2 AND (SELECT last_employee_time_record_type FROM bound_user WHERE id = NEW.employee_id) = 1) OR
-       (NEW.record_type = 3 AND (SELECT last_employee_time_record_type FROM bound_user WHERE id = NEW.employee_id) = 1) OR
-       (NEW.record_type = 4 AND (SELECT last_employee_time_record_type FROM bound_user WHERE id = NEW.employee_id) = 3) THEN
-       
-       -- Update is valid, proceed to update the employee table
-       UPDATE employees
-       SET last_employee_time_epoch_time_in_sec = NEW.epoch_time_in_sec,
-           last_employee_time_record_type = NEW.record_type
-       WHERE id = NEW.employee_id;
+    -- Retrieve the current attendance status for the employee
+    SELECT employees_current_attendance_status INTO current_status
+    FROM bound_user
+    WHERE id = NEW.employee_id;
 
-       -- Return NEW to allow the insert to proceed
-       RETURN NEW;
+    IF NEW.record_type = 1 AND current_status = 2 THEN
+        -- Clockin (from clocked out only)
+        UPDATE bound_user
+        SET employees_current_attendance_status = 1
+        WHERE id = NEW.employee_id;
+    ELSIF NEW.record_type = 2 AND (current_status = 1 OR current_status = 3) THEN
+        -- Clockout (from working or break)
+        IF current_status = 3 THEN
+            -- Insert a break end record before clocking out if in break
+            INSERT INTO employee_times(employee_id, epoch_time_in_sec, record_type)
+            VALUES (NEW.employee_id, NEW.epoch_time_in_sec, 4);
+        END IF;
+        -- Update status to clocked out
+        UPDATE bound_user
+        SET employees_current_attendance_status = 2
+        WHERE id = NEW.employee_id;
+    ELSIF NEW.record_type = 3 AND current_status = 1 THEN
+        -- Go to break (from working)
+        UPDATE bound_user
+        SET employees_current_attendance_status = 3
+        WHERE id = NEW.employee_id;
+    ELSIF NEW.record_type = 4 AND current_status = 3 THEN
+        -- End break (return to working)
+        UPDATE bound_user
+        SET employees_current_attendance_status = 1
+        WHERE id = NEW.employee_id;
     ELSE
-       -- Raise an exception if the operation is invalid
-       RAISE EXCEPTION 'Invalid operation for employee % based on last record type', NEW.employee_id;
+        -- If none of the conditions match, raise an exception
+        RAISE EXCEPTION 'Invalid operation for employee % based on current attendance status %', NEW.employee_id, current_status;
+        RETURN NULL; -- Stop the function execution and prevent the insert
     END IF;
+
+    -- If all checks pass and operations succeed, allow the insert to proceed
+    RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
 ```  
