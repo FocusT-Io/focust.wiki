@@ -236,6 +236,16 @@ BEFORE INSERT ON employee_times
 FOR EACH ROW EXECUTE FUNCTION check_employee_time_insertion();
 ```  
   
+### template to get employee time records  
+  
+```sql  
+SELECT *
+FROM employee_times
+WHERE employee_id = 123
+  AND epoch_time_in_sec BETWEEN 1672444800 AND 1675123199
+ORDER BY epoch_time_in_sec ASC;
+```  
+  
 ## Other  
   
 ```sql  
