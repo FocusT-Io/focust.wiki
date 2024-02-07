@@ -1,3 +1,10 @@
+## Deallocate all prepared queries  
+  
+```sql  
+DEALLOCATE ALL;
+```  
+  
+  
 ## get organizations with parents. LEFT JOIN example    
   
   
@@ -236,7 +243,7 @@ BEFORE INSERT ON employee_times
 FOR EACH ROW EXECUTE FUNCTION check_employee_time_insertion();
 ```  
   
-### template to get employee time records  
+### example of getting employee time records  
   
 ```sql  
 SELECT *
@@ -244,6 +251,28 @@ FROM employee_times
 WHERE employee_id = 123
   AND epoch_time_in_sec BETWEEN 1672444800 AND 1675123199
 ORDER BY epoch_time_in_sec ASC;
+```  
+  
+### prepare query etc.  
+  
+#### prepare  
+```sql  
+PREPARE find_employee_times (BIGINT, BIGINT, INT) AS
+SELECT *
+FROM employee_times
+WHERE employee_id = $3
+  AND epoch_time_in_sec BETWEEN $1 AND $2
+ORDER BY epoch_time_in_sec ASC;
+```  
+  
+#### execute  
+```sql  
+EXECUTE find_employee_times(1672444800, 1675123199, 123);
+```  
+  
+#### free prepared query  
+```sql  
+DEALLOCATE find_employee_times;
 ```  
   
 ## Other  
