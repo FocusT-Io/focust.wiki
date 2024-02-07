@@ -243,6 +243,14 @@ BEFORE INSERT ON employee_times
 FOR EACH ROW EXECUTE FUNCTION check_employee_time_insertion();
 ```  
   
+  
+### example of new user time insertion  
+  
+```sql  
+INSERT INTO employee_times (employee_id, epoch_time_in_sec, record_type)
+VALUES (102, 1704129992, 1);
+```  
+  
 ### example of getting employee time records  
   
 ```sql  
