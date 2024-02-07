@@ -248,8 +248,8 @@ FOR EACH ROW EXECUTE FUNCTION check_employee_time_insertion();
 ```sql  
 SELECT *
 FROM employee_times
-WHERE employee_id = 123
-  AND epoch_time_in_sec BETWEEN 1672444800 AND 1675123199
+WHERE employee_id = 102 
+  AND epoch_time_in_sec BETWEEN 1704129990 AND 1707326790
 ORDER BY epoch_time_in_sec ASC;
 ```  
   
