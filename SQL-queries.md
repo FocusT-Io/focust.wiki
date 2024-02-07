@@ -162,12 +162,19 @@ CREATE TABLE employee_times (
 );
 ```  
   
-### Adding 2 new columns (fields) to bound_user  
+### Adding new column (field) to bound_user  
   
 ```sql  
 ALTER TABLE bound_user
-ADD COLUMN last_employee_time_epoch_time_in_sec BIGINT,
-ADD COLUMN last_employee_time_record_type INT;
+ADD COLUMN employees_current_attendance_status INT;
+```  
+  
+### Add constraint on the new field  
+  
+```sql  
+ALTER TABLE bound_user
+ADD CONSTRAINT check_attendance_status
+CHECK (employees_current_attendance_status BETWEEN 1 AND 3);  -- 1<->clockedIn, 2<->clockedOut, 3<->InBreak
 ```  
   
 ### Function to make check that a correct insertion is done  
