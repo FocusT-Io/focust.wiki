@@ -75,3 +75,10 @@ JOIN pg_namespace n ON (f.pronamespace = n.oid)
 WHERE n.nspname = 'public' -- Replace 'schema_name' with your schema name
   AND f.proname = 'check_employee_time_insertion'; -- Replace 'function_name' with your function name
 ```  
+  
+  
+# Example: Dropping Multiple Columns from a table  
+  
+```sql  
+ALTER TABLE table_name DROP COLUMN column_name1, DROP COLUMN column_name2;
+```  
