@@ -60,7 +60,7 @@ INNER JOIN organization_hierarchy oh ON c.organization_id = oh.id;
 ```  
     
   
-## get all bases  
+## get all base organizations for the given token    
   
 ```sql
 SELECT 
