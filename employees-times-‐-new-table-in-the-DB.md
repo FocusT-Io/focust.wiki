@@ -48,3 +48,14 @@ ALTER TABLE bound_user
 ADD COLUMN current_attendance_status INT, 
 ADD COLUMN last_attendance_epoch_time_in_sec BIGINT;
 ```  
+  
+  
+# Set the correct value for newly added columns (current_attendance_status and last_attendance_epoch_time_in_sec)  
+  
+```sql  
+UPDATE bound_user
+SET last_attendance_epoch_time_in_sec=now_in_epoch_seconds, current_attendance_status = CASE
+    WHEN current_app_id IS NULL THEN 2  -- Clocked out
+    ELSE 1  -- Clocked in
+END;
+```  
