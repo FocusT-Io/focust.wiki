@@ -80,6 +80,13 @@ COMMIT;
 ```  
   
   
+# Indexing of bound_user id  
+  
+```sql  
+CREATE INDEX bound_user_id_idx ON bound_user(id);
+```  
+  
+  
 # Function to check that a correct insertion to employees_attendance_transitions table is done  
   
 ```sql  
