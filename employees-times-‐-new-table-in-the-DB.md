@@ -159,3 +159,27 @@ WHERE employee_id = 102
   AND epoch_time_in_sec BETWEEN (EXTRACT(EPOCH FROM NOW())::BIGINT -3600) AND EXTRACT(EPOCH FROM NOW())::BIGINT
 ORDER BY epoch_time_in_sec ASC;
 ```  
+  
+  
+  
+# prepare/execute/remove query for getting employee attendance transitions records  
+  
+## preparee
+```sql  
+PREPARE find_employees_attendance_transitions (BIGINT, BIGINT, INT) AS
+SELECT *
+FROM employees_attendance_transitions 
+WHERE employee_id = $3
+  AND epoch_time_in_sec BETWEEN $1 AND $2
+ORDER BY epoch_time_in_sec ASC;
+```  
+  
+## execute  
+```sql  
+EXECUTE find_employees_attendance_transitions((EXTRACT(EPOCH FROM NOW())::BIGINT -3600), EXTRACT(EPOCH FROM NOW())::BIGINT, 102);
+```  
+  
+## free prepared query  
+```sql  
+DEALLOCATE find_employees_attendance_transitions;
+```
