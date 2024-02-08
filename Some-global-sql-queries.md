@@ -35,6 +35,17 @@ WHERE t.tgenabled = 'O' AND NOT t.tgisinternal;
 ```  
   
   
+# Remove a function from the DB  
+  
+```sql  
+DROP FUNCTION IF EXISTS check_employee_time_insertion();
+```  
+or  
+```sql  
+DROP FUNCTION any_other_function_name(argument_type [, ...]);  -- IF EXISTS can be skipped, arguments should be provided
+```  
+  
+  
 # List all functions in the DB  
   
 ```sql  
