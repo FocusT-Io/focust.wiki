@@ -111,7 +111,7 @@ BEGIN
     ELSIF NEW.record_type = 4 AND current_status = 3 THEN
         -- End break (return to working)
         UPDATE bound_user
-        SET current_attendance_status = 1
+        SET current_attendance_status = 1, last_attendance_switch_epoch_time_in_sec = NEW.epoch_time_in_sec 
         WHERE id = NEW.employee_id;
     ELSE
         -- If none of the conditions match, raise an exception
