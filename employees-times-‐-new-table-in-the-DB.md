@@ -140,3 +140,11 @@ CREATE TRIGGER trigger_on_before_insert_employees_attendance_transitions
 BEFORE INSERT ON employees_attendance_transitions 
 FOR EACH ROW EXECUTE FUNCTION check_employees_attendance_transitions_insertion();
 ```  
+  
+  
+# example of new user attendance transition insertion to employees_attendance_transitions table  
+  
+```sql  
+INSERT INTO employees_attendance_transitions (employee_id, epoch_time_in_sec, record_type)
+VALUES (102, 1704129992, 1);
+```  
