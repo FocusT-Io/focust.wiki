@@ -60,3 +60,14 @@ SET last_attendance_epoch_time_in_sec = EXTRACT(EPOCH FROM NOW())::BIGINT,
         ELSE 1  -- Clocked in
     END;
 ```  
+  
+  
+# Add constraint on the new columns  
+  
+```sql  
+ALTER TABLE bound_user
+ALTER COLUMN current_attendance_status SET NOT NULL,
+ADD CONSTRAINT check_attendance_status
+CHECK (current_attendance_status BETWEEN 1 AND 3),  -- 1<->clockedIn, 2<->clockedOut, 3<->InBreak
+ALTER COLUMN last_attendance_epoch_time_in_sec SET NOT NULL;
+```  
