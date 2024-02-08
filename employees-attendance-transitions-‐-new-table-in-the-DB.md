@@ -41,7 +41,7 @@ CREATE TABLE employees_attendance_transitions (
 ```  
   
   
-# Adding 2 extra fields (columns) fro employee (bound_user table)  
+# Adding 2 extra fields (columns) for employee (bound_user table)  
   
 ```sql  
 ALTER TABLE bound_user 
