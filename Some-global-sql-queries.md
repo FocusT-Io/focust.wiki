@@ -5,6 +5,11 @@ DEALLOCATE ALL;
 ```  
   
   
+# Remove a trigger from the DB  
+  
+```sql  
+DROP TRIGGER trigger_on_before_insert_employee_times ON employee_times;
+```  
 # list all triggers in the DB  
   
 ```sql  
