@@ -54,8 +54,9 @@ ADD COLUMN last_attendance_epoch_time_in_sec BIGINT;
   
 ```sql  
 UPDATE bound_user
-SET last_attendance_epoch_time_in_sec=now_in_epoch_seconds, current_attendance_status = CASE
-    WHEN current_app_id IS NULL THEN 2  -- Clocked out
-    ELSE 1  -- Clocked in
-END;
+SET last_attendance_epoch_time_in_sec = EXTRACT(EPOCH FROM NOW())::BIGINT, 
+    current_attendance_status = CASE
+        WHEN current_app_id IS NULL THEN 2  -- Clocked out
+        ELSE 1  -- Clocked in
+    END;
 ```  
