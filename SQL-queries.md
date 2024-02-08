@@ -1,19 +1,11 @@
-## Deallocate all prepared queries  
-  
-```sql  
-DEALLOCATE ALL;
-```  
-  
-  
 ## get organizations with parents. LEFT JOIN example    
-  
   
 ```sql  
 select childo.id as org_id, childo.parent_id, childo.title as org_name, parento.title as parent_name  from organization childo left join  organization parento on childo.parent_id=parento.id  join client on client.id=childo.client_id where client.id=24;
 ```  
   
   
-## To get whether the user has permission to download client specific installer  
+## To get whether the user has permission to download client-specific installer  
   
 #### Prepare query  
    
