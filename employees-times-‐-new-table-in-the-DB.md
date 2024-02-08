@@ -1,0 +1,50 @@
+# Introduction  
+  
+Currently in our system an employee (that is bound_user table in the DB) can have the following attendance statuses:  
+ 1. clocked-in and working (code is equal to 1)  
+ 2. clocked-out  (code is equal to 2)  
+ 3. clocked-in but in break (code is equal to 3)  
+  
+The commands to make a transition between this states the following 4 commands should be executed:  
+ 1. make clock-in (code is equal to 1)  
+ 2. make clock-out (code is equal to 2)  
+ 3. start break (code is equal to 3)  
+ 4. finish break (code is equal to 4)  
+  
+The history of these 4 commands will be kept in the table `employees_attendance_transitions`. This table should have the following columns:  
+ 1. id SERIAL PRIMARY KEY    
+ 2. employee_id INT NOT NULL  -- relation to bound_user  
+ 3. epoch_time_in_sec BIGINT NOT NULL  
+ 4. record_type INT NOT NULL CHECK (record_type BETWEEN 1 AND 4)  
+  
+Insertion to `employees_attendance_transitions` will be performed from "Bound User Check" REST call callback (current path in URL is: "api/bound-user-check"). Insertion to `employees_attendance_transitions` will have some restrictions. The following list is the restrictions:  
+ 1. make clock-in is possible if employees (bound_users) attendance status is clocked-out (code=2)  
+ 2. make clock-out is possible if employees (bound_users) attendance status is clocked-in (code=1) or in-break (code=3).  
+ 3. start break command is possible if employees (bound_users) attendance status is clocked-in (code=1)  
+ 4. stop break command is possible if employees (bound_users) attendance status is in-break (code=3)  
+ 5. any insertion to `employees_times` is possible if `epoch_time_in_sec` (that is the UNIX time of the command execution) is bigger or equal to employees (bound_users) last command execution epoch.  
+  
+We have to have these restrictions at the level of the DB. Here the corresponding queries are provided to have them at the level of DB.  
+Another important notice each employee should have 2 additional fields responsible for the employee's current attendance status as well there should be a BIGINT field responsible for the last attendance status transition command.   
+  
+  
+# Creation of employees_attendance_transitions table  
+  
+```sql  
+CREATE TABLE employees_attendance_transitions (
+    id SERIAL PRIMARY KEY,
+    employee_id INT NOT NULL,
+    epoch_time_in_sec BIGINT NOT NULL,
+    record_type INT NOT NULL CHECK (record_type BETWEEN 1 AND 4),
+    FOREIGN KEY (employee_id) REFERENCES bound_user(id)
+);
+```  
+  
+  
+# Adding 2 extra fields (columns) fro employee (bound_user table)  
+  
+```sql  
+ALTER TABLE bound_user 
+ADD COLUMN current_attendance_status INT, 
+ADD COLUMN last_attendance_epoch_time_in_sec BIGINT;
+```  
