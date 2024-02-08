@@ -49,15 +49,7 @@ ORDER BY n.nspname, p.proname;
 # Display the content of the interested function  
   
 ```sql  
-
-focust=# SELECT pg_get_functiondef(f.oid)
-FROM pg_proc f
-JOIN pg_namespace n ON (f.pronamespace = n.oid)
-WHERE n.nspname = 'schema_name' -- Replace 'schema_name' with your schema name
-  AND f.proname = 'function_name'; -- Replace 'function_name' with your function name
-(0 rows)
-
-focust=# SELECT pg_get_functiondef(f.oid)
+SELECT pg_get_functiondef(f.oid)
 FROM pg_proc f
 JOIN pg_namespace n ON (f.pronamespace = n.oid)
 WHERE n.nspname = 'public' -- Replace 'schema_name' with your schema name
