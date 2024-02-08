@@ -156,6 +156,6 @@ VALUES (102, 1704129992, 1);
 SELECT *
 FROM employees_attendance_transitions 
 WHERE employee_id = 102 
-  AND epoch_time_in_sec BETWEEN 1704129990 AND 1707326790
+  AND epoch_time_in_sec BETWEEN (EXTRACT(EPOCH FROM NOW())::BIGINT -3600) AND EXTRACT(EPOCH FROM NOW())::BIGINT
 ORDER BY epoch_time_in_sec ASC;
 ```  
