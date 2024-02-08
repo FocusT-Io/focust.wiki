@@ -1,3 +1,7 @@
+See:  
+ 1. https://chat.openai.com/share/d4b5a75f-889a-4a0d-92e8-f0e69cfe7798  
+  
+  
 # Deallocate all prepared queries  
   
 ```sql  
