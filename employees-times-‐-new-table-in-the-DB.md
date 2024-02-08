@@ -46,7 +46,7 @@ CREATE TABLE employees_attendance_transitions (
 ```sql  
 ALTER TABLE bound_user 
 ADD COLUMN current_attendance_status INT, 
-ADD COLUMN last_attendance_epoch_time_in_sec BIGINT;
+ADD COLUMN last_attendance_switch_epoch_time_in_sec BIGINT;
 ```  
   
   
@@ -54,7 +54,7 @@ ADD COLUMN last_attendance_epoch_time_in_sec BIGINT;
   
 ```sql  
 UPDATE bound_user
-SET last_attendance_epoch_time_in_sec = EXTRACT(EPOCH FROM NOW())::BIGINT, 
+SET last_attendance_switch_epoch_time_in_sec = EXTRACT(EPOCH FROM NOW())::BIGINT, 
     current_attendance_status = CASE
         WHEN current_app_id IS NULL THEN 2  -- Clocked out
         ELSE 1  -- Clocked in
@@ -74,7 +74,7 @@ ALTER TABLE bound_user
 ADD CONSTRAINT check_attendance_status CHECK (current_attendance_status BETWEEN 1 AND 3);
 
 ALTER TABLE bound_user
-ALTER COLUMN last_attendance_epoch_time_in_sec SET NOT NULL;
+ALTER COLUMN last_attendance_switch_epoch_time_in_sec SET NOT NULL;
 
 COMMIT;
 ```  
