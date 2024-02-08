@@ -131,3 +131,12 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 ```  
+  
+  
+# Trigger creation to be called before insertion into employees_attendance_transitions  
+  
+```sql  
+CREATE TRIGGER trigger_on_before_insert_employees_attendance_transitions
+BEFORE INSERT ON employees_attendance_transitions 
+FOR EACH ROW EXECUTE FUNCTION check_employees_attendance_transitions_insertion();
+```  
