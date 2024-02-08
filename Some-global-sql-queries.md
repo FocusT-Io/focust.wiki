@@ -1,3 +1,10 @@
+# Deallocate all prepared queries  
+  
+```sql  
+DEALLOCATE ALL;
+```  
+  
+  
 # list all triggers in the DB  
   
 ```sql  
