@@ -148,3 +148,14 @@ FOR EACH ROW EXECUTE FUNCTION check_employees_attendance_transitions_insertion()
 INSERT INTO employees_attendance_transitions (employee_id, epoch_time_in_sec, record_type)
 VALUES (102, 1704129992, 1);
 ```  
+  
+  
+# example of getting employee attendance transitions records  
+  
+```sql  
+SELECT *
+FROM employees_attendance_transitions 
+WHERE employee_id = 102 
+  AND epoch_time_in_sec BETWEEN 1704129990 AND 1707326790
+ORDER BY epoch_time_in_sec ASC;
+```  
