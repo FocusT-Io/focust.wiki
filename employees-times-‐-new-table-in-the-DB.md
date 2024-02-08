@@ -83,7 +83,7 @@ COMMIT;
 # Indexing of bound_user id  
   
 ```sql  
-CREATE INDEX bound_user_id_idx ON bound_user(id);
+CREATE INDEX bound_user_id_idx ON bound_user(id);  -- for now this is optional
 ```  
   
   
