@@ -28,3 +28,19 @@ JOIN pg_class c ON c.oid = t.tgrelid
 JOIN pg_namespace n ON n.oid = c.relnamespace
 WHERE t.tgenabled = 'O' AND NOT t.tgisinternal;
 ```  
+  
+  
+# List all functions in the DB  
+  
+```sql  
+SELECT
+  n.nspname AS schema_name,
+  p.proname AS function_name,
+  pg_get_function_arguments(p.oid) AS function_arguments,
+  pg_get_function_result(p.oid) AS result_type
+FROM pg_proc p
+JOIN pg_namespace n ON p.pronamespace = n.oid
+WHERE n.nspname NOT IN ('pg_catalog', 'information_schema')
+AND p.prokind = 'f'
+ORDER BY n.nspname, p.proname;
+```  
