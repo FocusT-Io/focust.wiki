@@ -78,3 +78,49 @@ ALTER COLUMN last_attendance_switch_epoch_time_in_sec SET NOT NULL;
 
 COMMIT;
 ```  
+  
+  
+# Function to check that a correct insertion to employees_attendance_transitions table is done  
+  
+```sql  
+CREATE OR REPLACE FUNCTION check_employees_attendance_transitions_insertion()
+RETURNS TRIGGER AS $$
+DECLARE
+    current_status INT;
+BEGIN
+    -- Retrieve the current attendance status for the employee
+    SELECT current_attendance_status INTO current_status
+    FROM bound_user
+    WHERE id = NEW.employee_id;
+
+    IF NEW.record_type = 1 AND current_status = 2 THEN
+        -- Clockin (from clocked out only)
+        UPDATE bound_user
+        SET current_attendance_status = 1, last_attendance_switch_epoch_time_in_sec = NEW.epoch_time_in_sec 
+        WHERE id = NEW.employee_id;
+    ELSIF NEW.record_type = 2 AND (current_status = 1 OR current_status = 3) THEN
+        -- Update status to clocked out
+        UPDATE bound_user
+        SET current_attendance_status = 2, last_attendance_switch_epoch_time_in_sec = NEW.epoch_time_in_sec 
+        WHERE id = NEW.employee_id;
+    ELSIF NEW.record_type = 3 AND current_status = 1 THEN
+        -- Go to break (from working)
+        UPDATE bound_user
+        SET current_attendance_status = 3, last_attendance_switch_epoch_time_in_sec = NEW.epoch_time_in_sec 
+        WHERE id = NEW.employee_id;
+    ELSIF NEW.record_type = 4 AND current_status = 3 THEN
+        -- End break (return to working)
+        UPDATE bound_user
+        SET current_attendance_status = 1
+        WHERE id = NEW.employee_id;
+    ELSE
+        -- If none of the conditions match, raise an exception
+        RAISE EXCEPTION 'Invalid operation for employee % based on current attendance status %', NEW.employee_id, current_status;
+        RETURN NULL; -- Stop the function execution and prevent the insert
+    END IF;
+
+    -- If all checks pass and operations succeed, allow the insert to proceed
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+```  
