@@ -9,4 +9,17 @@ Currently in our system an employee (that is bound_user table in the DB) can hav
  6. $\color{#CFB5DB}{\textsf{in break}}$     soft purple (RGB[207,181,219], #CFB5DB)  
  7. $\color{#FFC107}{\textsf{idle}}$         amber       (RGB[255,193,7], #FFC107)  
   
-We will have a new table in our DB, that will keep employees' attendance statuses switch time and the status that was started after switch 
+We will have a new table in our DB, that will keep employees' attendance statuses switch time and the status that was started after the switch  
+  
+  
+# Creation of employees_attendance_transitions table  
+  
+```sql  
+CREATE TABLE employees_attendance_transitions (
+    id SERIAL PRIMARY KEY,
+    employee_id INT NOT NULL,
+    epoch_time_in_sec BIGINT NOT NULL,
+    record_type INT NOT NULL CHECK (record_type BETWEEN 1 AND 7),
+    FOREIGN KEY (employee_id) REFERENCES bound_user(id)
+);
+```  
