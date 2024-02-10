@@ -2,7 +2,7 @@
   
 possible statuses after this call are $\color{#5DD05D}{\textsf{productive}}$, $\color{#ADD8E6}{\textsf{unknown}}$     
   
-## When productive app is provided with this call  
+## When $\color{#5DD05D}{\textsf{productive}}$ app is provided with this call  
   
 we will set employee status to $\color{#5DD05D}{\textsf{productive}}$ if the app provided with this call is $\color{#5DD05D}{\textsf{productive}}$
 
