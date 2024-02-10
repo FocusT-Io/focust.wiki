@@ -8,3 +8,5 @@ Currently in our system an employee (that is bound_user table in the DB) can hav
  5. $\color{#ADD8E6}{\textsf{unknown}}$      light blue  (RGB[173,216], #ADD8E6)  
  6. $\color{#CFB5DB}{\textsf{in break}}$     soft purple (RGB[207,181,219], #CFB5DB)  
  7. $\color{#FFC107}{\textsf{idle}}$         amber       (RGB[255,193,7], #FFC107)  
+  
+We will have a new table in our DB, that will keep employees' attendance statuses switch time and the status that was started after switch 
