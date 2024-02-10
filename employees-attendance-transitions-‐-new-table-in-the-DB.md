@@ -25,6 +25,17 @@ CREATE TABLE employees_attendance_transitions (
 ```  
   
   
+# Creation of employees_attendance_states_colors table  
+  
+```sql  
+CREATE TABLE employees_attendance_states_colors (
+    id SERIAL PRIMARY KEY,
+    attendance_status_int_value INT NOT NULL CHECK (record_type BETWEEN 1 AND 7),
+    attendance_status_color VARCHAR(20) NOT NULL
+);
+``` 
+  
+  
 # Adding 2 extra fields (columns) for employee (bound_user table)  
   
 ## Adding 2 extra fields  
