@@ -23,3 +23,25 @@ CREATE TABLE employees_attendance_transitions (
     FOREIGN KEY (employee_id) REFERENCES bound_user(id)
 );
 ```  
+  
+  
+# Adding 2 extra fields (columns) for employee (bound_user table)  
+  
+## Adding 2 extra fields  
+  
+```sql  
+ALTER TABLE bound_user 
+ADD COLUMN current_attendance_status INT, 
+ADD COLUMN last_attendance_switch_epoch_time_in_sec BIGINT;
+```  
+  
+## Set the correct value for newly added columns  
+  
+```sql  
+UPDATE bound_user
+SET last_attendance_switch_epoch_time_in_sec = EXTRACT(EPOCH FROM NOW())::BIGINT, 
+    current_attendance_status = CASE
+        WHEN current_app_id IS NULL THEN 1  -- offline
+        ELSE 5  -- unknown
+    END;
+```  
