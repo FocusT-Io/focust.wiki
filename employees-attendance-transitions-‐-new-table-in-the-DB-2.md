@@ -45,3 +45,28 @@ SET last_attendance_switch_epoch_time_in_sec = EXTRACT(EPOCH FROM NOW())::BIGINT
         ELSE 5  -- unknown
     END;
 ```  
+  
+  
+## Add constraints on the new columns  
+  
+```sql  
+BEGIN;
+
+ALTER TABLE bound_user
+ALTER COLUMN current_attendance_status SET NOT NULL;
+
+ALTER TABLE bound_user
+ADD CONSTRAINT check_attendance_status CHECK (current_attendance_status BETWEEN 1 AND 3);
+
+ALTER TABLE bound_user
+ALTER COLUMN last_attendance_switch_epoch_time_in_sec SET NOT NULL;
+
+COMMIT;
+```  
+  
+  
+# Indexing of bound_user id (optional)  
+  
+```sql  
+CREATE INDEX bound_user_id_idx ON bound_user(id);  -- for now this is optional
+```  
