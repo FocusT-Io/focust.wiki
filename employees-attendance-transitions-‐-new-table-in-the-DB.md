@@ -30,8 +30,8 @@ CREATE TABLE employees_attendance_transitions (
 ```sql  
 CREATE TABLE employees_attendance_states_colors (
     id SERIAL PRIMARY KEY,
-    attendance_status_int_value INT NOT NULL CHECK (record_type BETWEEN 1 AND 7),
-    attendance_status_color VARCHAR(20) NOT NULL
+    attendance_status_int_value UNIQUE INT NOT NULL CHECK (record_type BETWEEN 1 AND 7),
+    attendance_status_color UNIQUE VARCHAR(20) NOT NULL
 );
 ``` 
   
