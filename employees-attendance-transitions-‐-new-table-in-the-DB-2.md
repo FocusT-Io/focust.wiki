@@ -70,3 +70,35 @@ COMMIT;
 ```sql  
 CREATE INDEX bound_user_id_idx ON bound_user(id);  -- for now this is optional
 ```  
+  
+  
+# function  
+  
+```sql  
+CREATE OR REPLACE FUNCTION check_employees_attendance_transitions_insertion()
+RETURNS TRIGGER AS $$
+DECLARE
+    last_switch_time BIGINT;
+BEGIN
+    -- Retrieve the last attendance switch epoch time for the employee
+    SELECT last_attendance_switch_epoch_time_in_sec INTO last_switch_time
+    FROM bound_user
+    WHERE id = NEW.employee_id;
+
+    -- Check that the new record's epoch time is not before the last switch time
+    IF NEW.epoch_time_in_sec < last_switch_time THEN
+        RAISE EXCEPTION 'Invalid operation for employee %: new record time is before the last attendance switch time.', NEW.employee_id;
+        RETURN NULL; -- Prevent the insert
+    ELSE
+        -- Update the bound_user table with the new attendance status and time
+        UPDATE bound_user
+        SET current_attendance_status = NEW.record_type, 
+            last_attendance_switch_epoch_time_in_sec = NEW.epoch_time_in_sec
+        WHERE id = NEW.employee_id;
+    END IF;
+
+    -- Allow the insert to proceed if no exceptions were raised
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+```  
