@@ -72,7 +72,7 @@ CREATE INDEX bound_user_id_idx ON bound_user(id);  -- for now this is optional
 ```  
   
   
-# function  
+# Function to check that a correct insertion to employees_attendance_transitions table    
   
 ```sql  
 CREATE OR REPLACE FUNCTION check_employees_attendance_transitions_insertion()
