@@ -10,5 +10,9 @@ possible statuse after this call is $\color{#C2BFBB}{\textsf{offline}}$.
   
 ## In case of start break (type=3)  
   
-possible statuse after this call is $\color{#CFB5DB}{\textsf{in break}}$.
+possible statuse after this call is $\color{#CFB5DB}{\textsf{in break}}$.  
+  
+## In case of stop break (type=4)  
+  
+possible statuses after this call are $\color{#5DD05D}{\textsf{productive}}$, $\color{#F47A70}{\textsf{unproductive}}$, $\color{#FFDB4D}{\textsf{neutral}}$, $\color{#ADD8E6}{\textsf{unknown}}$. This depends on the category of the app provided with this call.  
   
