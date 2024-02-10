@@ -111,3 +111,45 @@ CREATE TRIGGER trigger_on_before_insert_employees_attendance_transitions
 BEFORE INSERT ON employees_attendance_transitions 
 FOR EACH ROW EXECUTE FUNCTION check_employees_attendance_transitions_insertion();
 ```  
+  
+  
+# Example of new user attendance transition insertion to employees_attendance_transitions table  
+  
+```sql  
+INSERT INTO employees_attendance_transitions (employee_id, epoch_time_in_sec, record_type)
+VALUES (102, 1704129992, 1);
+```  
+  
+  
+# Example of getting employee attendance transitions records  
+  
+```sql  
+SELECT *
+FROM employees_attendance_transitions 
+WHERE employee_id = 102 
+  AND epoch_time_in_sec BETWEEN (EXTRACT(EPOCH FROM NOW())::BIGINT -3600) AND EXTRACT(EPOCH FROM NOW())::BIGINT
+ORDER BY epoch_time_in_sec ASC;
+```  
+  
+  
+# prepare/execute/remove query for getting employee attendance transitions records  
+  
+## preparee
+```sql  
+PREPARE find_employees_attendance_transitions (BIGINT, BIGINT, INT) AS
+SELECT *
+FROM employees_attendance_transitions 
+WHERE employee_id = $3
+  AND epoch_time_in_sec BETWEEN $1 AND $2
+ORDER BY epoch_time_in_sec ASC;
+```  
+  
+## execute  
+```sql  
+EXECUTE find_employees_attendance_transitions((EXTRACT(EPOCH FROM NOW())::BIGINT -3600), EXTRACT(EPOCH FROM NOW())::BIGINT, 102);
+```  
+  
+## free prepared query  
+```sql  
+DEALLOCATE find_employees_attendance_transitions;
+```
