@@ -1,5 +1,9 @@
 # api/bound-user-check  
 
+<span style="color:green;font-weight:700;font-size:20px">
+    markdown color font styles
+</span>
+
 
 $\color{#C2BFBB}{{\textsf{offline}}}$
   
