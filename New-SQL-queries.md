@@ -54,7 +54,8 @@ JOIN access_token ON access_token.user_id=core_user.id
 WHERE bound_user.id=3 AND access_token.id=25013 FOR UPDATE;
   
 -- 3. Check if this bound user works from another session
-SELECT access_token.id FROM access_token JOIN bound_user ON bound_user.id=access_token.bound_user_id WHERE bound_user.id=3; 
+SELECT access_token.id FROM access_token 
+JOIN bound_user ON bound_user.id=access_token.bound_user_id WHERE bound_user.id=3 FOR UPDATE; 
 
 -- 4. Check if there is another bound user for this session
 SELECT bound_user_id FROM access_token WHERE id = 25013 FOR UPDATE;
