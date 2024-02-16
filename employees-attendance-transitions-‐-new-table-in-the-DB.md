@@ -67,7 +67,7 @@ ALTER TABLE bound_user
 ALTER COLUMN current_attendance_status SET NOT NULL;
 
 ALTER TABLE bound_user
-ADD CONSTRAINT check_attendance_status CHECK (current_attendance_status BETWEEN 1 AND 3);
+ADD CONSTRAINT check_attendance_status CHECK (current_attendance_status BETWEEN 1 AND 7);
 
 ALTER TABLE bound_user
 ALTER COLUMN last_attendance_switch_epoch_time_in_sec SET NOT NULL;
