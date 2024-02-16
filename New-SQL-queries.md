@@ -61,10 +61,11 @@ JOIN bound_user ON bound_user.id=access_token.bound_user_id WHERE bound_user.id=
 SELECT bound_user_id FROM access_token WHERE id = 25013 FOR UPDATE;
 
 -- In case necessary for clockout old bound user
-UPDATE bound_user SET current_app_id = NULL WHERE id = 10;
+UPDATE access_token SET bound_user_id = NULL WHERE bound_user_id = 3;
+UPDATE bound_user SET current_app_id = NULL WHERE id = 3;
 
 -- 5. Update bound_user_id for this access_token (session)
-UPDATE access_token SET bound_user_id = 11 WHERE id = 25013;
+UPDATE access_token SET bound_user_id = 4 WHERE id = 25013;
 
 COMMIT;
 ```
