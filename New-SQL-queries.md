@@ -7,8 +7,14 @@ select bound_user.id as buser_id, organization.title as org from bound_user join
   
 ## Get all access tokens of the user  
   
+### Only some fields  
 ```sql  
 select access_token.id as acc_token_id, access_token.login_type from access_token join core_user on core_user.id=access_token.user_id where core_user.email='davit.kalantaryan@gmail.com';
+```  
+  
+## All fields  
+```sql  
+select access_token.* from access_token join core_user on core_user.id=access_token.user_id where core_user.email='davit.kalantaryan@gmail.com';
 ```  
   
   
