@@ -19,7 +19,7 @@ CREATE TABLE app_categorization2 (
     id SERIAL PRIMARY KEY,
     app_id INT NOT NULL,
     organization_id INT NOT NULL,
-    category INT NOT NULL CHECK (record_type BETWEEN 1 AND 4),
+    category INT NOT NULL CHECK (category BETWEEN 1 AND 4),
     FOREIGN KEY (organization_id) REFERENCES organization(id),
     FOREIGN KEY (app_id) REFERENCES app(id)
 );
