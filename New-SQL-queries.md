@@ -35,3 +35,10 @@ select bound_user_id from access_token where access_token.id=25016;
 ```sql  
 select access_token.* from access_token where access_token.bound_user_id=3 and access_token.id!=25016;
 ```  
+  
+  
+## Clockout bound user  
+  
+```sql  
+UPDATE bound_user SET current_app_id = NULL WHERE id = 3;
+```  
