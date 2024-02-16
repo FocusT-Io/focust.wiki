@@ -68,8 +68,21 @@ UPDATE bound_user SET current_app_id = NULL WHERE id = 3;
 -- 5. Update bound_user_id for this access_token (session)
 UPDATE access_token SET bound_user_id = 4 WHERE id = 25013;
 
--- 6. Update new bound user
-UPDATE bound_user SET current_app_id = 21, SET current_attendance_status = 2, SET last_attendance_switch_epoch_time_in_sec = EXTRACT(EPOCH FROM NOW())::BIGINT WHERE id = 4;
+-- 6. First, find app provided from the field 'currentlyUsingAppStr', then 'currentlyUsingApp' of request body, then find the id
 
+-- 7. Get id of the currently used app
+SELECT id FROM app WHERE title='Google Chrome';
+
+-- if this title is missing then add it
+INSERT INTO app (title) VALUES ('Google Chrome') RETURNING id;
+
+-- 6. Update new bound user
+UPDATE bound_user 
+SET current_app_id = 21, 
+    current_attendance_status = 2, 
+    last_attendance_switch_epoch_time_in_sec = EXTRACT(EPOCH FROM NOW())::BIGINT 
+WHERE id = 4;
+
+-- 7. Commit
 COMMIT;
 ```
