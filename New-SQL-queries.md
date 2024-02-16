@@ -23,3 +23,15 @@ select access_token.* from access_token join core_user on core_user.id=access_to
 ```sql  
 delete from access_token using core_user where core_user.id=access_token.user_id and core_user.email='davit.kalantaryan@gmail.com' and access_token.login_type=1;
 ```  
+  
+  
+## Find bound user of this session  
+  
+```sql  
+select bound_user_id from access_token where access_token.id=25016;
+```  
+## Find a session where this bound_user works  
+  
+```sql  
+select access_token.* from access_token where access_token.bound_user_id=3 and access_token.id!=25016;
+```  
