@@ -42,3 +42,18 @@ select access_token.* from access_token where access_token.bound_user_id=3 and a
 ```sql  
 UPDATE bound_user SET current_app_id = NULL WHERE id = 3;
 ```  
+  
+### Find old and clockout to insert new one  
+```sql
+BEGIN;
+
+-- Lock the row in access_token to prevent other transactions from modifying it
+SELECT bound_user_id FROM access_token WHERE id = 25013 FOR UPDATE;
+
+-- Now, assuming you've determined bound_user_id is 10 (from application logic or the above SELECT)
+-- Proceed with your updates knowing the access_token row is locked
+UPDATE bound_user SET current_app_id = NULL WHERE id = 10;
+UPDATE access_token SET bound_user_id = 11 WHERE id = 25013;
+
+COMMIT;
+```
