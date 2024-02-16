@@ -12,6 +12,20 @@ Currently in our system an employee (that is bound_user table in the DB) can hav
 We will have a new table in our DB, that will keep employees' attendance statuses switch time and the status that was started after the switch  
   
   
+# Creation of new app categorization table     
+  
+```sql  
+CREATE TABLE app_categorization2 (
+    id SERIAL PRIMARY KEY,
+    app_id INT NOT NULL,
+    organization_id INT NOT NULL,
+    category INT NOT NULL CHECK (record_type BETWEEN 1 AND 4),
+    FOREIGN KEY (organization_id) REFERENCES organization(id),
+    FOREIGN KEY (app_id) REFERENCES app(id)
+);
+```  
+   
+  
 # Creation of employees_attendance_transitions table  
   
 ```sql  
