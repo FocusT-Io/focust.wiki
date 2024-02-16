@@ -51,7 +51,12 @@ BEGIN;
 SELECT true from core_user JOIN bound_user ON bound_user.user_id=core_user.id 
 JOIN access_token ON access_token.user_id=core_user.id 
 WHERE bound_user.id=3 AND access_token.id=25013 FOR UPDATE;
+
+-- check if has permission to access this bound user (id=3)
 SELECT bound_user_id FROM access_token WHERE id = 25013 FOR UPDATE;
+
+-- Check if this bound user works from another session
+SELECT access_token.id FROM access_token JOIN bound_user ON bound_user.id=access_token.bound_user_id WHERE bound_user.id=3;
 
 -- Now, assuming you've determined bound_user_id is 10 (from application logic or the above SELECT)
 -- Proceed with your updates knowing the access_token row is locked
