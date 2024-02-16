@@ -44,23 +44,25 @@ UPDATE bound_user SET current_app_id = NULL WHERE id = 3;
 ```  
   
 ### Find old and clockout to insert new one  
-```sql
+```sql  
+--- 1. Lock the DB  
 BEGIN;
 
--- Lock the row in access_token to prevent other transactions from modifying it
+-- 2. Check if correct bound_user is used
 SELECT true from core_user JOIN bound_user ON bound_user.user_id=core_user.id 
 JOIN access_token ON access_token.user_id=core_user.id 
 WHERE bound_user.id=3 AND access_token.id=25013 FOR UPDATE;
+  
+-- 3. Check if this bound user works from another session
+SELECT access_token.id FROM access_token JOIN bound_user ON bound_user.id=access_token.bound_user_id WHERE bound_user.id=3; 
 
--- check if has permission to access this bound user (id=3)
+-- 4. Check if there is another bound user for this session
 SELECT bound_user_id FROM access_token WHERE id = 25013 FOR UPDATE;
 
--- Check if this bound user works from another session
-SELECT access_token.id FROM access_token JOIN bound_user ON bound_user.id=access_token.bound_user_id WHERE bound_user.id=3;
-
--- Now, assuming you've determined bound_user_id is 10 (from application logic or the above SELECT)
--- Proceed with your updates knowing the access_token row is locked
+-- In case necessary for clockout old bound user
 UPDATE bound_user SET current_app_id = NULL WHERE id = 10;
+
+-- 5. Update bound_user_id for this access_token (session)
 UPDATE access_token SET bound_user_id = 11 WHERE id = 25013;
 
 COMMIT;
