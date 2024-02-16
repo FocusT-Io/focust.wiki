@@ -45,17 +45,18 @@ UPDATE bound_user SET current_app_id = NULL WHERE id = 3;
   
 ### Find old and clockout to insert new one  
 ```sql  
---- 1. Lock the DB  
+-- We assume that new bound user id = 4 and old was 3
+-- 1. Lock the DB  
 BEGIN;
 
 -- 2. Check if correct bound_user is used
 SELECT true from core_user JOIN bound_user ON bound_user.user_id=core_user.id 
 JOIN access_token ON access_token.user_id=core_user.id 
-WHERE bound_user.id=3 AND access_token.id=25013 FOR UPDATE;
+WHERE bound_user.id=4 AND access_token.id=25013 FOR UPDATE;
   
 -- 3. Check if this bound user works from another session
 SELECT access_token.id FROM access_token 
-JOIN bound_user ON bound_user.id=access_token.bound_user_id WHERE bound_user.id=3 FOR UPDATE; 
+JOIN bound_user ON bound_user.id=access_token.bound_user_id WHERE bound_user.id=4 FOR UPDATE; 
 
 -- 4. Check if there is another bound user for this session
 SELECT bound_user_id FROM access_token WHERE id = 25013 FOR UPDATE;
@@ -66,6 +67,9 @@ UPDATE bound_user SET current_app_id = NULL WHERE id = 3;
 
 -- 5. Update bound_user_id for this access_token (session)
 UPDATE access_token SET bound_user_id = 4 WHERE id = 25013;
+
+-- 6. Update new bound user
+UPDATE bound_user SET current_app_id = 21, SET current_attendance_status = 2, SET last_attendance_switch_epoch_time_in_sec = EXTRACT(EPOCH FROM NOW())::BIGINT WHERE id = 4;
 
 COMMIT;
 ```
