@@ -48,6 +48,7 @@ UPDATE bound_user SET current_app_id = NULL WHERE id = 3;
 BEGIN;
 
 -- Lock the row in access_token to prevent other transactions from modifying it
+SELECT true from core_user JOIN bound_user ON bound_user.user_id=core_user.id JOIN access_token ON access_token.user_id=core_user.id WHERE bound_user.id=3 AND access_token.id=25013;
 SELECT bound_user_id FROM access_token WHERE id = 25013 FOR UPDATE;
 
 -- Now, assuming you've determined bound_user_id is 10 (from application logic or the above SELECT)
