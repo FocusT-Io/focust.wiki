@@ -90,21 +90,33 @@ FROM bound_user
 WHERE bound_user.id = 11;  -- here 11 is bound_user.id
 
 
--- 6. Update new bound user
-UPDATE bound_user 
-SET 
-    last_attendance_switch_epoch_time_in_sec = CASE 
-                                                   WHEN current_attendance_status != 2 
-                                                   THEN 1708153197 
-                                                   ELSE last_attendance_switch_epoch_time_in_sec 
-                                               END,
-    current_app_id = 123, 
-    current_attendance_status = CASE 
-                                    WHEN current_attendance_status != 2 
-                                    THEN 2 
-                                    ELSE current_attendance_status 
-                                END
-WHERE id = 11;
+-- 6. Update bound user and in case current_attendance status is changed make insertion into 'employees_attendance_transitions'
+DO $$
+DECLARE
+    v_old_status SMALLINT;
+BEGIN
+    -- Get the current 'current_attendance_status' for comparison
+    SELECT current_attendance_status INTO v_old_status FROM bound_user WHERE id = 11;
+    
+    -- Update 'bound_user' table
+    UPDATE bound_user 
+    SET last_attendance_switch_epoch_time_in_sec = CASE 
+                                                       WHEN v_old_status != 2 THEN 1708153197 
+                                                       ELSE last_attendance_switch_epoch_time_in_sec 
+                                                   END,
+        current_app_id = 123, 
+        current_attendance_status = CASE 
+                                        WHEN v_old_status != 2 THEN 2 
+                                        ELSE current_attendance_status 
+                                    END
+    WHERE id = 11;
+    
+    -- If 'current_attendance_status' changes, insert into 'employees_attendance_transitions'
+    IF v_old_status != 2 THEN
+        INSERT INTO employees_attendance_transitions(employee_id, epoch_time_in_sec, record_type)
+        VALUES (11, 1708153197, 2); -- Assuming 'record_type' value is known and static for this operation
+    END IF;
+END $$;
 
 
 
