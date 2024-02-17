@@ -81,7 +81,7 @@ SELECT app_categorization2.category, bound_user.last_attendance_switch_epoch_tim
 FROM app_categorization2
 JOIN organization ON organization.id = app_categorization2.organization_id
 JOIN bound_user ON bound_user.organization_id = organization.id 
-WHERE bound_user.id = 11 and app_categorization2.app_id=123 FOR UPDATE; 
+WHERE bound_user.id = 11 AND app_categorization2.app_id=123 FOR UPDATE; 
 
 -- If this app is not categorized for this employee (bound user), then categorize it with an unknown category
 INSERT INTO app_categorization2 (app_id, organization_id, category)
