@@ -59,7 +59,7 @@ SELECT access_token.id FROM access_token
 JOIN bound_user ON bound_user.id=access_token.bound_user_id WHERE bound_user.id=4 FOR UPDATE; 
 
 -- 4. Check if there is another bound user for this session
-SELECT bound_user_id FROM access_token WHERE id = 25013 FOR UPDATE;
+SELECT bound_user_id FROM access_token WHERE id = 25013 AND bound_user_id IS NOT NULL FOR UPDATE;
 
 -- In case necessary for clockout old bound user
 UPDATE access_token SET bound_user_id = NULL WHERE bound_user_id = 3;
