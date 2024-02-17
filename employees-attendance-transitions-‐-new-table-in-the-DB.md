@@ -2,13 +2,13 @@
   
 See: https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3W6E/edit#slide=id.g2b9e4a895bc_0_0  
 Currently in our system an employee (that is bound_user table in the DB) can have the following attendance statuses:  
- 1. $\color{#C2BFBB}{\textsf{offline}}$      light grey  (RGB[194,191,187], #C2BFBB)  
- 2. $\color{#5DD05D}{\textsf{productive}}$   green       (RGB[93,208,93], #5DD05D)  
- 3. $\color{#F47A70}{\textsf{unproductive}}$ red         (RGB[244,122], #F47A70)  
- 4. $\color{#FFDB4D}{\textsf{neutral}}$      yellow      (RGB[255,219,77], #FFDB4D)  
- 5. $\color{#ADD8E6}{\textsf{unknown}}$      light blue  (RGB[173,216], #ADD8E6)  
- 6. $\color{#CFB5DB}{\textsf{in break}}$     soft purple (RGB[207,181,219], #CFB5DB)  
- 7. $\color{#FFC107}{\textsf{idle}}$         amber       (RGB[255,193,7], #FFC107)  
+ 1. $\color{#c2bfbb}{\textsf{offline}}$      light grey  (RGB[194,191,187], #c2bfbb)  
+ 2. $\color{#5dd05d}{\textsf{productive}}$   green       (RGB[93,208,93], #5dd05d)  
+ 3. $\color{#f47a70}{\textsf{unproductive}}$ red         (RGB[244,122], #f47a70)  
+ 4. $\color{#ffdb4d}{\textsf{neutral}}$      yellow      (RGB[255,219,77], #ffdb4d)  
+ 5. $\color{#add8e6}{\textsf{unknown}}$      light blue  (RGB[173,216], #add8e6)  
+ 6. $\color{#cfb5db}{\textsf{in break}}$     soft purple (RGB[207,181,219], #cfb5db)  
+ 7. $\color{#ffc107}{\textsf{idle}}$         amber       (RGB[255,193,7], #ffc107)  
   
 We will have a new table in our DB, that will keep employees' attendance statuses switch time and the status that was started after the switch  
   
