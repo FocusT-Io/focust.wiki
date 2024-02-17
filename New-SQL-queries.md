@@ -118,6 +118,12 @@ BEGIN
     END IF;
 END $$;
 
+-- 'app_full' table: insert entry and get id or simply get id
+INSERT INTO app_full (app_id, app_image_path, app_main_wnd_text, app_url)
+VALUES (10, 'Name of the App', 'wnd text', 'https://facebook.com')
+ON CONFLICT (app_id, app_image_path, app_main_wnd_text, app_url)
+DO UPDATE SET app_id = EXCLUDED.app_id
+RETURNING id;
 
 
 -- 7. Commit
