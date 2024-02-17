@@ -75,3 +75,13 @@ AFTER DELETE ON employees_apps_times
 FOR EACH ROW
 EXECUTE FUNCTION delete_app_full_if_unreferenced();
 ```  
+  
+  
+# Example of using these tables  
+  
+## Insert into app_full  
+  
+```sql  
+INSERT INTO app_full (app_id, app_image_path, app_main_wnd_text, app_url) 
+VALUES (61, '/path/to/image.jpg', 'wnd text', 'https://facebook.com');
+```  
