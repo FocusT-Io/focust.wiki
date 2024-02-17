@@ -52,7 +52,7 @@ CREATE TABLE employees_attendance_transitions (
     id SERIAL PRIMARY KEY,
     employee_id INT NOT NULL,
     epoch_time_in_sec BIGINT NOT NULL,
-    record_type INT NOT NULL CHECK (record_type BETWEEN 1 AND 7),
+    record_type SMALLINT NOT NULL CHECK (record_type BETWEEN 1 AND 7),
     FOREIGN KEY (employee_id) REFERENCES bound_user(id)
 );
 ```  
@@ -63,7 +63,7 @@ CREATE TABLE employees_attendance_transitions (
 ```sql  
 CREATE TABLE employees_attendance_states_colors (
     id SERIAL PRIMARY KEY,
-    attendance_status_int_value INT NOT NULL UNIQUE CHECK (attendance_status_int_value BETWEEN 1 AND 7),
+    attendance_status_int_value SMALLINT NOT NULL UNIQUE CHECK (attendance_status_int_value BETWEEN 1 AND 7),
     attendance_status_color VARCHAR(20) NOT NULL UNIQUE
 );
 ``` 
