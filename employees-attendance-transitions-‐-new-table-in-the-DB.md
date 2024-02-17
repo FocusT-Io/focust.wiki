@@ -61,15 +61,28 @@ CREATE TABLE employees_attendance_transitions (
 ```  
   
   
-# Creation of employees_attendance_states_colors table  
+# Creation of 'employee_attendance_state' table  
   
 ```sql  
-CREATE TABLE employees_attendance_states_colors (
-    id SERIAL PRIMARY KEY,
-    attendance_status_int_value SMALLINT NOT NULL UNIQUE CHECK (attendance_status_int_value BETWEEN 1 AND 7),
-    attendance_status_color VARCHAR(10) NOT NULL UNIQUE
+CREATE TABLE employee_attendance_state (
+    int_value SMALLINT PRIMARY KEY CHECK (attendance_status_int_value BETWEEN 1 AND 7),
+    name VARCHAR(20) NOT NULL UNIQUE,
+    color VARCHAR(10) NOT NULL UNIQUE
 );
 ``` 
+
+## Insert all data to the table 'employee_attendance_state'
+  
+```sql  
+INSERT INTO employee_attendance_state (int_value, name, color) VALUES 
+(1, 'offline', '#c2bfbb'), 
+(2, 'productive', '#5dd05d'), 
+(3, 'unproductive', '#f47a70'), 
+(4, 'neutral', '#ffdb4d'), 
+(5, 'unknown', '#add8e6'), 
+(6, 'in break', '#cfb5db'),
+(7, 'idle', '#ffc107');
+```  
   
   
 # Adding 2 extra fields (columns) for employee (bound_user table)  
