@@ -85,3 +85,11 @@ EXECUTE FUNCTION delete_app_full_if_unreferenced();
 INSERT INTO app_full (app_id, app_image_path, app_main_wnd_text, app_url) 
 VALUES (61, '/path/to/image.jpg', 'wnd text', 'https://facebook.com');
 ```  
+  
+  
+## Insert into employees_apps_times  
+  
+```sql  
+INSERT INTO employees_apps_times (employee_id, app_full_id, epoch_time_in_sec) 
+VALUES (11, 1, EXTRACT(EPOCH FROM NOW())::BIGINT);
+```  
