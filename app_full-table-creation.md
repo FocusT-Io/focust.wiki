@@ -108,7 +108,8 @@ ORDER BY epoch_time_in_sec ASC;
 or  
   
 ```sql  
-SELECT to_timestamp(employees_apps_times.epoch_time_in_sec), app_full.app_image_path as image_path, app_full.app_main_wnd_text as main_wnd_text, app_full.app_url as url
+SELECT to_timestamp(employees_apps_times.epoch_time_in_sec), 
+    app_full.app_image_path as image_path, app_full.app_main_wnd_text as main_wnd_text, app_full.app_url as url
 FROM employees_apps_times  
 JOIN app_full ON app_full.id=employees_apps_times.app_full_id 
 WHERE employees_apps_times.employee_id = 11 
