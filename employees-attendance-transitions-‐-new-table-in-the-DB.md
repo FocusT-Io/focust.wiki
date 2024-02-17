@@ -16,13 +16,23 @@ We will have a new table in our DB, that will keep employees' attendance statuse
   
 ```sql  
 CREATE TABLE app_categorization2 (
-    id SERIAL PRIMARY KEY,
+    id SERIAL PRIMARY KEY, 
     app_id INT NOT NULL,
     organization_id INT NOT NULL,
-    category INT NOT NULL CHECK (category BETWEEN 1 AND 4),
-    FOREIGN KEY (organization_id) REFERENCES organization(id),
-    FOREIGN KEY (app_id) REFERENCES app(id)
+    category SMALLINT NOT NULL CHECK (category BETWEEN 1 AND 4),
+    UNIQUE(app_id, organization_id) -- This ensures that the combination of app_id and organization_id is unique
 );
+
+-- Create an index on the app_id column for efficient searches and joins
+CREATE INDEX idx_app_categorization2_app_id ON app_categorization2(app_id);
+
+-- Create an index on the organization_id column for efficient searches and joins
+CREATE INDEX idx_app_categorization2_organization_id ON app_categorization2(organization_id);
+
+-- Optionally, create an index on the category column for efficient sorting
+CREATE INDEX idx_app_categorization2_category ON app_categorization2(category);
+
+
 ```  
    
   
