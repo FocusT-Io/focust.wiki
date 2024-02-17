@@ -67,7 +67,7 @@ CREATE TABLE employees_attendance_transitions (
 CREATE TABLE employees_attendance_states_colors (
     id SERIAL PRIMARY KEY,
     attendance_status_int_value SMALLINT NOT NULL UNIQUE CHECK (attendance_status_int_value BETWEEN 1 AND 7),
-    attendance_status_color VARCHAR(20) NOT NULL UNIQUE
+    attendance_status_color VARCHAR(10) NOT NULL UNIQUE
 );
 ``` 
   
