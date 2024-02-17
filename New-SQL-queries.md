@@ -92,10 +92,21 @@ WHERE bound_user.id = 11;  -- here 11 is bound_user.id
 
 -- 6. Update new bound user
 UPDATE bound_user 
-SET current_app_id = 21, 
-    current_attendance_status = 2, 
-    last_attendance_switch_epoch_time_in_sec = EXTRACT(EPOCH FROM NOW())::BIGINT 
-WHERE id = 4;
+SET 
+    last_attendance_switch_epoch_time_in_sec = CASE 
+                                                   WHEN current_attendance_status != 2 
+                                                   THEN 1708153197 
+                                                   ELSE last_attendance_switch_epoch_time_in_sec 
+                                               END,
+    current_app_id = 123, 
+    current_attendance_status = CASE 
+                                    WHEN current_attendance_status != 2 
+                                    THEN 2 
+                                    ELSE current_attendance_status 
+                                END
+WHERE id = 11;
+
+
 
 -- 7. Commit
 COMMIT;
