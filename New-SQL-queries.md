@@ -71,10 +71,20 @@ UPDATE access_token SET bound_user_id = 4 WHERE id = 25013;
 -- 6. First, find app provided from the field 'currentlyUsingAppStr', then 'currentlyUsingApp' of request body, then find the id
 
 -- 7. Get id of the currently used app
-SELECT id FROM app WHERE title='Google Chrome';
+SELECT id FROM app WHERE title='Google Chrome' FOR UPDATE;
 
 -- if this title is missing then add it
 INSERT INTO app (title) VALUES ('Google Chrome') RETURNING id;
+
+-- Get category for this app
+SELECT app_categorization2.category
+FROM app_categorization2
+JOIN organization ON organization.id = app_categorization2.organization_id
+JOIN bound_user ON bound_user.organization_id = organization.id
+WHERE bound_user.id = 11 FOR UPDATE;
+
+-- If this app is not categorized for this employee (bound user), then categorize it with unknown category
+
 
 -- 6. Update new bound user
 UPDATE bound_user 
