@@ -64,6 +64,21 @@ WHERE n.nspname NOT IN ('pg_catalog', 'information_schema')
 AND p.prokind = 'f'
 ORDER BY n.nspname, p.proname;
 ```  
+or  
+  
+```sql  
+SELECT
+  n.nspname AS schema_name,
+  p.proname AS function_name,
+  pg_get_function_arguments(p.oid) AS function_arguments,
+  pg_get_function_result(p.oid) AS result_type,
+  pg_get_functiondef(p.oid) AS source_code -- Retrieves the function definition/source code
+FROM pg_proc p
+JOIN pg_namespace n ON p.pronamespace = n.oid
+WHERE n.nspname NOT IN ('pg_catalog', 'information_schema')
+AND p.prokind = 'f'
+ORDER BY n.nspname, p.proname;
+```  
   
   
 # Display the content of the interested function  
