@@ -12,7 +12,15 @@ Currently in our system an employee (that is bound_user table in the DB) can hav
 We will have a new table in our DB, that will keep employees' attendance statuses switch time and the status that was started after the switch  
   
   
-# Creation of new app categorization table     
+# Creation of a new app categorization table  
+  
+We have the following categories for apps (@ArmenVardanyan I kept old values)   
+  
+ 1. $\color{#5DD05D}{\textsf{productive}}$   green       (RGB[93,208,93], #5DD05D)  
+ 2. $\color{#FFDB4D}{\textsf{neutral}}$      yellow      (RGB[255,219,77], #FFDB4D)  
+ 3. $\color{#F47A70}{\textsf{unproductive}}$ red         (RGB[244,122], #F47A70)  
+ 4. $\color{#ADD8E6}{\textsf{unknown}}$      light blue  (RGB[173,216], #ADD8E6)  
+
   
 ```sql  
 CREATE TABLE app_categorization2 (
