@@ -93,3 +93,14 @@ VALUES (61, '/path/to/image.jpg', 'wnd text', 'https://facebook.com');
 INSERT INTO employees_apps_times (employee_id, app_full_id, epoch_time_in_sec) 
 VALUES (11, 1, EXTRACT(EPOCH FROM NOW())::BIGINT);
 ```  
+  
+  
+## Example of getting employees apps for the last hour  
+  
+```sql  
+SELECT *
+FROM employees_apps_times  
+WHERE employee_id = 11 
+  AND epoch_time_in_sec BETWEEN (EXTRACT(EPOCH FROM NOW())::BIGINT -3600) AND EXTRACT(EPOCH FROM NOW())::BIGINT
+ORDER BY epoch_time_in_sec ASC;
+```  
