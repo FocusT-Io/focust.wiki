@@ -65,7 +65,7 @@ CREATE TABLE employees_attendance_transitions (
   
 ```sql  
 CREATE TABLE employee_attendance_state (
-    int_value SMALLINT PRIMARY KEY CHECK (attendance_status_int_value BETWEEN 1 AND 7),
+    int_value SMALLINT PRIMARY KEY CHECK (int_value BETWEEN 1 AND 7),
     name VARCHAR(20) NOT NULL UNIQUE,
     color VARCHAR(10) NOT NULL UNIQUE
 );
