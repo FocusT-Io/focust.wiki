@@ -1,5 +1,6 @@
 # Introduction  
   
+See: https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3W6E/edit#slide=id.g2b9e4a895bc_0_0  
 Currently in our system an employee (that is bound_user table in the DB) can have the following attendance statuses:  
  1. $\color{#C2BFBB}{\textsf{offline}}$      light grey  (RGB[194,191,187], #C2BFBB)  
  2. $\color{#5DD05D}{\textsf{productive}}$   green       (RGB[93,208,93], #5DD05D)  
