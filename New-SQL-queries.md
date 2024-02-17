@@ -76,12 +76,12 @@ SELECT id FROM app WHERE title='Google Chrome' FOR UPDATE;
 -- if this title is missing then add it
 INSERT INTO app (title) VALUES ('Google Chrome') RETURNING id;
 
--- Get category for this app
-SELECT app_categorization2.category
+-- find app category and employee's last time
+SELECT app_categorization2.category, bound_user.last_attendance_switch_epoch_time_in_sec 
 FROM app_categorization2
 JOIN organization ON organization.id = app_categorization2.organization_id
-JOIN bound_user ON bound_user.organization_id = organization.id
-WHERE bound_user.id = 11 and app.id=123 FOR UPDATE; 
+JOIN bound_user ON bound_user.organization_id = organization.id 
+WHERE bound_user.id = 11 and app_categorization2.app_id=123 FOR UPDATE; 
 
 -- If this app is not categorized for this employee (bound user), then categorize it with an unknown category
 INSERT INTO app_categorization2 (app_id, organization_id, category)
