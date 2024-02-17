@@ -15,7 +15,7 @@ CREATE TABLE app_full (
     app_image_path TEXT NOT NULL,
     app_main_wnd_text TEXT NOT NULL,
     app_url TEXT NOT NULL,
-    FOREIGN KEY (app_id) REFERENCES app(id)
+    FOREIGN KEY (app_id) REFERENCES app(id),
     UNIQUE(app_id, app_image_path, app_main_wnd_text,app_url) -- This ensures that the combination is unique
 );
 ```  
@@ -29,7 +29,7 @@ CREATE TABLE employees_apps_times (
     employee_id INT NOT NULL,
     app_full_id INT NOT NULL,
     epoch_time_in_sec BIGINT NOT NULL,
-    FOREIGN KEY (employee_id) REFERENCES bound_user(id)
+    FOREIGN KEY (employee_id) REFERENCES bound_user(id),
     FOREIGN KEY (app_full_id) REFERENCES app_full(id)
 );
 ```  
