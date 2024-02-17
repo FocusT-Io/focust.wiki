@@ -81,9 +81,13 @@ SELECT app_categorization2.category
 FROM app_categorization2
 JOIN organization ON organization.id = app_categorization2.organization_id
 JOIN bound_user ON bound_user.organization_id = organization.id
-WHERE bound_user.id = 11 FOR UPDATE;
+WHERE bound_user.id = 11 and app.id=123 FOR UPDATE; 
 
--- If this app is not categorized for this employee (bound user), then categorize it with unknown category
+-- If this app is not categorized for this employee (bound user), then categorize it with an unknown category
+INSERT INTO app_categorization2 (app_id, organization_id, category)
+SELECT 123, organization_id, 4  -- here 123 is app.id, and 4 is category (unknown)
+FROM bound_user
+WHERE bound_user.id = 11;  -- here 11 is bound_user.id
 
 
 -- 6. Update new bound user
