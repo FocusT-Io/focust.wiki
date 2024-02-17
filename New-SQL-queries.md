@@ -129,3 +129,14 @@ RETURNING id;
 -- 7. Commit
 COMMIT;
 ```
+
+
+### Clockout queries  
+  
+```sql
+UPDATE bound_user 
+SET current_app_id = NULL, 
+    current_attendance_status = 1, 
+    last_attendance_switch_epoch_time_in_sec = 1708190028 
+WHERE id = 11 AND current_attendance_status != 1;
+```
