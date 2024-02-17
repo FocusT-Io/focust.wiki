@@ -23,6 +23,9 @@ We have the following categories for apps (@ArmenVardanyan I kept old values)
  4. $\color{#ADD8E6}{\textsf{unknown}}$      light blue  (RGB[173,216], #ADD8E6)  
 
   
+See: https://github.com/focustm/focust/wiki/app_full-table-creation  
+  
+  
 ```sql  
 CREATE TABLE app_categorization2 (
     id SERIAL PRIMARY KEY, 
