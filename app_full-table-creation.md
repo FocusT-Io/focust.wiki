@@ -21,6 +21,13 @@ CREATE TABLE app_full (
 ```  
   
   
+## Indexing app_id  
+  
+```sql  
+CREATE INDEX idx_app_full_app_id ON app_full(app_id);
+```  
+  
+  
 ## Create employees_apps_times table  
   
 ```sql  
@@ -32,6 +39,14 @@ CREATE TABLE employees_apps_times (
     FOREIGN KEY (employee_id) REFERENCES bound_user(id),
     FOREIGN KEY (app_full_id) REFERENCES app_full(id)
 );
+```  
+  
+  
+## Indexing employee_id and app_full_id  
+  
+```sql  
+CREATE INDEX idx_employees_apps_times_employee_id ON employees_apps_times(employee_id);
+CREATE INDEX idx_employees_apps_times_app_full_id ON employees_apps_times(app_full_id);
 ```  
   
   
