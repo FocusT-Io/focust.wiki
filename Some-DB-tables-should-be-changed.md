@@ -32,3 +32,21 @@ CREATE TABLE access_token2 (
     FOREIGN KEY (notifier_id) REFERENCES notifier(id)
 );
 ```  
+  
+  
+## Insert entry to this table  
+  
+```sql  
+INSERT INTO access_token2 
+(user_id, bound_user_id, notifier_id, noty_address, noty_access_code, deletion_epoch_sec, login_type, parent_id) 
+VALUES 
+(1, -- user_id: An integer representing the ID of the user associated with this token
+ NULL, -- bound_user_id: An optional integer for the bound_user_id, NULL if not applicable
+ NULL, -- notifier_id: An optional integer for the notifier_id, NULL if not applicable
+ 12345, -- noty_address: An integer representing the notification address (must be a non-null value)
+ 'exampleAccessCode', -- noty_access_code: A string representing the access code (must be a non-null value)
+ NULL, -- deletion_epoch_sec: An optional bigint for the deletion epoch sec, NULL if the token is validated
+ NULL, -- login_type: An optional smallint for the login type, NULL if not applicable
+ NULL  -- parent_id: An optional integer for the parent token ID, NULL if this token has no parent
+);
+```  
