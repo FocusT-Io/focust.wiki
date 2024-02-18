@@ -27,7 +27,7 @@ CREATE TABLE access_token2 (
     deletion_epoch_sec BIGINT,  -- not null means this token is unvalidated (using logout or clockout)
     login_type SMALLINT,
     FOREIGN KEY (parent_id) REFERENCES access_token2(id) ON DELETE CASCADE,
-    FOREIGN KEY (user_id) REFERENCES core_user(id),
+    FOREIGN KEY (user_id) REFERENCES core_user(id) ON DELETE CASCADE,
     FOREIGN KEY (bound_user_id) REFERENCES bound_user(id),
     FOREIGN KEY (notifier_id) REFERENCES notifier(id)
 );
