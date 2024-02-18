@@ -85,14 +85,18 @@ INSERT INTO employee_attendance_state (int_value, name, color) VALUES
 ```  
   
   
-# Adding 2 extra fields (columns) for employee (bound_user table)  
+# Adding 3 extra fields (columns) for employee ('bound_user' table)  
   
-## Adding 2 extra fields  
+## Adding 3 extra fields and marking 'current_app_full_id' as reference to app_full
   
 ```sql  
 ALTER TABLE bound_user 
 ADD COLUMN current_attendance_status INT, 
-ADD COLUMN last_attendance_switch_epoch_time_in_sec BIGINT;
+ADD COLUMN last_attendance_switch_epoch_time_in_sec BIGINT,
+ADD COLUMN current_app_full_id INT,
+ADD CONSTRAINT fk_bound_user_app_full
+FOREIGN KEY (current_app_full_id) 
+REFERENCES app_full(id); 
 ```  
   
 ## Set the correct value for newly added columns  
