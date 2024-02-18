@@ -24,7 +24,7 @@ CREATE TABLE access_token2 (
     notifier_id INT, 
     noty_address INT NOT NULL,
     noty_access_code VARCHAR(32) NOT NULL,
-    deletion_epoch_sec BIGINT,  -- if this is not null, then this token is unvalidated (using logout or clockout), delete after 5 minutes
+    deletion_epoch_sec BIGINT,  -- not null means this token is unvalidated (using logout or clockout)
     login_type SMALLINT,
     FOREIGN KEY (user_id) REFERENCES core_user(id),
     FOREIGN KEY (parent_id) REFERENCES access_token2(id),
