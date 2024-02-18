@@ -2,6 +2,14 @@ See:
  1. https://chat.openai.com/share/d4b5a75f-889a-4a0d-92e8-f0e69cfe7798  
   
   
+# Drop NOT NULL statement  
+  
+```sql  
+ALTER TABLE employees_apps_times
+ALTER COLUMN app_full_id DROP NOT NULL;
+```  
+  
+  
 # Rename columns  
   
 ```sql  
