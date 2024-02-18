@@ -54,9 +54,9 @@ WITH RECURSIVE organization_hierarchy AS (
   FROM organization o
   INNER JOIN organization_hierarchy oh ON o.id = oh.parent_id
 )
-SELECT c.*
-FROM connection c
-INNER JOIN organization_hierarchy oh ON c.organization_id = oh.id;
+SELECT access_token.token FROM access_token
+JOIN connection on connection.access_token_id=access_token.id
+INNER JOIN organization_hierarchy oh ON connection.organization_id = oh.id;
 ```  
     
   
