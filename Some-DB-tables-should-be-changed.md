@@ -21,15 +21,14 @@ CREATE TABLE access_token2 (
     parent_id INT,
     user_id INT NOT NULL,
     bound_user_id INT,
-    notifier_id INT,
+    notifier_url VARCHAR(32),
     user_noty_address INT NOT NULL,
     user_noty_access_code VARCHAR(32) NOT NULL,
     deletion_epoch_sec BIGINT,  -- not null means this token is unvalidated (using logout or clockout)
     login_type SMALLINT,
     FOREIGN KEY (user_id) REFERENCES core_user(id),
     FOREIGN KEY (parent_id) REFERENCES access_token2(id) ON DELETE CASCADE,
-    FOREIGN KEY (bound_user_id) REFERENCES bound_user(id),
-    FOREIGN KEY (notifier_id) REFERENCES notifier(id)
+    FOREIGN KEY (bound_user_id) REFERENCES bound_user(id)
 );
 ```  
   
