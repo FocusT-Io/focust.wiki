@@ -40,7 +40,8 @@ CREATE TABLE access_token2 (
 INSERT INTO access_token2 
 (user_id, bound_user_id, notifier_id, noty_address, noty_access_code, deletion_epoch_sec, login_type, parent_id) 
 VALUES 
-(1, -- user_id: An integer representing the ID of the user associated with this token
+(
+ 1, -- user_id: An integer representing the ID of the user associated with this token
  NULL, -- bound_user_id: An optional integer for the bound_user_id, NULL if not applicable
  NULL, -- notifier_id: An optional integer for the notifier_id, NULL if not applicable
  12345, -- noty_address: An integer representing the notification address (must be a non-null value)
