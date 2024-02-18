@@ -22,8 +22,8 @@ CREATE TABLE access_token2 (
     user_id INT NOT NULL,
     bound_user_id INT,
     notifier_id INT,
-    noty_address INT NOT NULL,
-    noty_access_code VARCHAR(32) NOT NULL,
+    user_noty_address INT NOT NULL,
+    user_noty_access_code VARCHAR(32) NOT NULL,
     deletion_epoch_sec BIGINT,  -- not null means this token is unvalidated (using logout or clockout)
     login_type SMALLINT,
     FOREIGN KEY (user_id) REFERENCES core_user(id),
