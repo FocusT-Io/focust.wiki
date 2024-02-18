@@ -2,6 +2,15 @@ See:
  1. https://chat.openai.com/share/d4b5a75f-889a-4a0d-92e8-f0e69cfe7798  
   
   
+# Rename columns  
+  
+```sql  
+ALTER TABLE app_full RENAME COLUMN app_image_path TO image_path;
+ALTER TABLE app_full RENAME COLUMN app_main_wnd_text TO main_wnd_text;
+ALTER TABLE app_full RENAME COLUMN app_url TO url;
+```  
+  
+  
 # Deallocate all prepared queries  
   
 ```sql  
