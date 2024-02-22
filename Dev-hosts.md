@@ -1,6 +1,6 @@
 To set SSH tunnel when the certificate is available locally. https://chat.openai.com/share/3e0a68b1-aecc-4125-b238-e63b54a9379c  
 ```bash
-ssh -R *:13443:localhost:13443 -R *:14443:localhost:14443 kalantar@dev001.focust.io
+ssh -L localhost:5433:localhost:5432 -R *:11443:localhost:1443 -R *:12443:localhost:2443 -R *:13443:localhost:3443 kalantar@dev001.focust.io
 ```  
 Possible commands 
  1. ```ssh -R 1080:localhost:8080 armansargsyan@dev_and_test.focust.io```  
