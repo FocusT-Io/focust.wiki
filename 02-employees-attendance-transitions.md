@@ -1,0 +1,30 @@
+## Introduction  
+  
+Here some queries to get data will be presented. As well some queries used to add new columns of some related tables are presented.  
+  
+  
+## Adding end_time column to the table employees_attendance_transitions  
+  
+  
+### Add the column  
+
+```sql  
+ALTER TABLE employees_attendance_transitions
+ADD COLUMN end_time BIGINT;
+```  
+  
+  
+### Fill new column with proper values  
+  
+```sql  
+WITH cte AS (
+    SELECT
+        id,
+        LEAD(epoch_time_in_sec) OVER (PARTITION BY employee_id ORDER BY epoch_time_in_sec) AS next_epoch_time_in_sec
+    FROM employees_attendance_transitions
+)
+UPDATE employees_attendance_transitions
+SET end_time = cte.next_epoch_time_in_sec
+FROM cte
+WHERE employees_attendance_transitions.id = cte.id;
+```  
