@@ -63,6 +63,11 @@ CREATE TABLE employees_attendance_transitions (
 );
 ```  
   
+```sql  
+CREATE INDEX idx_employees_attendance_transitions_employee_id_epoch_time_in_sec_end_time
+ON employees_attendance_transitions (employee_id, epoch_time_in_sec, end_time);
+```  
+  
   
 # Creation of 'employee_attendance_state' table  
   
