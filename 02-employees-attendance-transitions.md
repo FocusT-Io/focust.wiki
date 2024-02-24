@@ -62,4 +62,13 @@ WHERE employees_apps_times.id = cte.id;
   
 ## Get Attendance from time1 to time2  
   
-### Prepare query
+### Example  
+  
+```sql  
+SELECT record_type
+FROM employees_attendances_times
+WHERE employee_id = 11
+  AND end_time >= (EXTRACT(EPOCH FROM NOW())::BIGINT - 7200)
+  AND epoch_time_in_sec <= (EXTRACT(EPOCH FROM NOW())::BIGINT - 3600);
+```  
+### Prepare query  
