@@ -84,8 +84,14 @@ WHERE end_time >= (EXTRACT(EPOCH FROM NOW()-INTERVAL '5 day')::BIGINT)
   
 ```sql  
 PREPARE prep_query_all_times(BIGINT,BIGINT) AS
-SELECT *
+SELECT id, employee_id, to_timestamp(epoch_time_in_sec) as start, to_timestamp(end_time) as end
 FROM employees_attendances_times
-WHERE end_time >= $2
-  AND epoch_time_in_sec <= $3;
+WHERE end_time >= $1
+  AND epoch_time_in_sec <= $2;
 ```  
+  
+### usage of above prepared query
+  
+```sql  
+EXECUTE prep_query_all_times(EXTRACT(EPOCH FROM NOW()-INTERVAL '5 day')::BIGINT,(EXTRACT(EPOCH FROM NOW())::BIGINT);
+```
