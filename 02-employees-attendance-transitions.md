@@ -73,7 +73,7 @@ WHERE employee_id = 11
 ```  
   
 ```sql  
-SELECT *
+SELECT id, employee_id, to_timestamp(epoch_time_in_sec) as start, to_timestamp(end_time) as end
 FROM employees_attendances_times
 WHERE end_time >= (EXTRACT(EPOCH FROM NOW()-INTERVAL '5 day')::BIGINT)
   AND epoch_time_in_sec <= (EXTRACT(EPOCH FROM NOW())::BIGINT);
@@ -83,10 +83,9 @@ WHERE end_time >= (EXTRACT(EPOCH FROM NOW()-INTERVAL '5 day')::BIGINT)
 ### Prepare query  
   
 ```sql  
-PREPARE demo_query1(INT,BIGINT,BIGINT) AS
+PREPARE prep_query_all_times(BIGINT,BIGINT) AS
 SELECT *
 FROM employees_attendances_times
-WHERE employee_id = $1
-  AND end_time >= $2
+WHERE end_time >= $2
   AND epoch_time_in_sec <= $3;
 ```  
