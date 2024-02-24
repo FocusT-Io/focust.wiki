@@ -36,6 +36,7 @@ CREATE TABLE employees_apps_times (
     employee_id INT NOT NULL,
     app_full_id INT NOT NULL,
     epoch_time_in_sec BIGINT NOT NULL,
+    end_time BIGINT,
     FOREIGN KEY (employee_id) REFERENCES bound_user(id),
     FOREIGN KEY (app_full_id) REFERENCES app_full(id)
 );
