@@ -33,7 +33,8 @@ BEGIN
   -- Update 'bound_user' table with new IDs if necessary
   UPDATE bound_user 
     SET current_attendance_time_id = COALESCE(v_new_attendance_time_id, current_attendance_time_id),
-        current_app_full_time_id = COALESCE(v_new_app_full_time_id, current_app_full_time_id)
+        current_app_full_time_id = COALESCE(v_new_app_full_time_id, current_app_full_time_id),
+        current_app_id=24  -- this is the current app id
     WHERE id = 11;
 END $$;
 ```  
