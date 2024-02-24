@@ -93,29 +93,45 @@ WHERE bound_user.id = 11;  -- here 11 is bound_user.id
 -- 6. Update bound user and in case current_attendance status is changed make insertion into 'employees_attendance_transitions'
 DO $$
 DECLARE
-    v_old_status SMALLINT;
+  v_old_status SMALLINT;
+  v_old_app_full_id INT;
 BEGIN
-    -- Get the current 'current_attendance_status' for comparison
-    SELECT current_attendance_status INTO v_old_status FROM bound_user WHERE id = 11;
+  -- Get the current 'current_attendance_status' for comparison
+  SELECT employees_attendances_times.record_type INTO v_old_status 
+    FROM employees_attendances_times 
+    JOIN bound_user ON bound_user.id=employees_attendances_times.employee_id 
+    WHERE employees_attendances_times.id=bound_user.current_attendance_time_id AND bound_user.id=11;
+
+  -- Get current app id
+  SELECT employees_apps_times.app_full_id INTO v_old_app_full_id 
+    FROM employees_apps_times 
+    JOIN bound_user on bound_user.id=employees_apps_times.employee_id 
+    WHERE employees_apps_times.id=bound_user.current_app_full_time_id AND bound_user.id=11;
     
-    -- Update 'bound_user' table
-    UPDATE bound_user 
-    SET last_attendance_switch_epoch_time_in_sec = CASE 
-                                                       WHEN v_old_status != 2 THEN 1708153197 
-                                                       ELSE last_attendance_switch_epoch_time_in_sec 
-                                                   END,
-        current_app_id = 123, 
-        current_attendance_status = CASE 
-                                        WHEN v_old_status != 2 THEN 2 
-                                        ELSE current_attendance_status 
-                                    END
-    WHERE id = 11;
+  -- Update 'bound_user' table
+  UPDATE bound_user 
+    SET current_attendance_time_id = CASE WHEN v_old_status != 2 
+                                     THEN 
+                                       -- In this case, I would like to make an insertion (like below)
+                                       -- INSERT INTO employees_attendances_times (employee_id,epoch_time_in_sec,record_type) VALUES(11,1708760472,2)
+                                       -- RETURNING id;
+                                       -- to the table `employees_attendances_times` get the id 
+                                       -- of the newly inserted record and set this to `current_attendance_time_id`
+                                     ELSE 
+                                       current_attendance_time_id  -- keep the same 
+                                     END,
+      current_app_full_time_id = CASE WHEN v_old_app_full_id != 123  -- here 123 is the new id off the app_full
+                                     THEN 
+                                       -- In this case, I would like to make an insertion (like below)
+                                       -- INSERT INTO employees_apps_times (employee_id,app_full_id,epoch_time_in_sec) VALUES(11,123,1708760472)
+                                       -- RETURNING id;
+                                       -- to the table `employees_attendances_times` get the id 
+                                       -- of the newly inserted record and set this to `current_app_full_time_id`
+                                     ELSE 
+                                       current_app_full_time_id  -- keep the same 
+                                     END
+    WHERE id = 11;  -- this is bound_user id to be updated
     
-    -- If 'current_attendance_status' changes, insert into 'employees_attendance_transitions'
-    IF v_old_status != 2 THEN
-        INSERT INTO employees_attendance_transitions(employee_id, epoch_time_in_sec, record_type)
-        VALUES (11, 1708153197, 2); -- Assuming 'record_type' value is known and static for this operation
-    END IF;
 END $$;
 
 -- 'app_full' table: insert entry and get id or simply get id
