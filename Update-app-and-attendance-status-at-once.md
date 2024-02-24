@@ -21,7 +21,8 @@ BEGIN
     WHERE bound_user.id = 10;
 
   -- Get the current_attendance_time_id and current_app_full_time_id for bound_user with id = 10
-  SELECT current_attendance_time_id, current_app_full_time_id INTO v_current_attendance_time_id, v_current_app_full_time_id
+  SELECT current_attendance_time_id, current_app_full_time_id 
+  INTO v_current_attendance_time_id, v_current_app_full_time_id
   FROM bound_user
   WHERE id = 10;
 
