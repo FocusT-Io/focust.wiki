@@ -64,7 +64,7 @@ CREATE TABLE employees_attendance_transitions (
 ```  
   
 ```sql  
-CREATE INDEX idx_employees_attendance_transitions_employee_id_epoch_time_in_sec_end_time
+CREATE INDEX idx_employees_attendance_transitions_index01
 ON employees_attendance_transitions (employee_id, epoch_time_in_sec, end_time);
 ```  
   
