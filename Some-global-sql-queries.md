@@ -9,6 +9,13 @@ ALTER TABLE old_table_name RENAME TO new_table_name;
 ```  
   
   
+# Rename index  
+  
+```sql  
+ALTER INDEX old_index_name RENAME TO new_index_name;
+```  
+  
+  
 # Drop NOT NULL statement  
   
 ```sql  
