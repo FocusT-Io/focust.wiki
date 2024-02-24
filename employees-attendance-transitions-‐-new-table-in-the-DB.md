@@ -50,6 +50,8 @@ CREATE INDEX idx_app_categorization2_category ON app_categorization2(category);
   
 # Creation of employees_attendance_transitions table  
   
+See: https://github.com/focustm/focust/wiki/02-employees-attendance-transitions#adding-end_time-column-to-the-table-employees_attendance_transitions  
+  
 ```sql  
 CREATE TABLE employees_attendance_transitions (
     id SERIAL PRIMARY KEY,
