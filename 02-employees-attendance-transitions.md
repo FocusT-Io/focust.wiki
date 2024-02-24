@@ -65,7 +65,7 @@ WHERE employees_apps_times.id = cte.id;
 ### Example queries  
   
 ```sql  
-SELECT record_type
+SELECT *
 FROM employees_attendances_times
 WHERE employee_id = 11
   AND end_time >= (EXTRACT(EPOCH FROM NOW()-INTERVAL '1 day')::BIGINT)
@@ -73,7 +73,7 @@ WHERE employee_id = 11
 ```  
   
 ```sql  
-SELECT record_type
+SELECT *
 FROM employees_attendances_times
 WHERE end_time >= (EXTRACT(EPOCH FROM NOW()-INTERVAL '5 day')::BIGINT)
   AND epoch_time_in_sec <= (EXTRACT(EPOCH FROM NOW())::BIGINT);
@@ -84,7 +84,7 @@ WHERE end_time >= (EXTRACT(EPOCH FROM NOW()-INTERVAL '5 day')::BIGINT)
   
 ```sql  
 PREPARE demo_query1(INT,BIGINT,BIGINT) AS
-SELECT record_type
+SELECT *
 FROM employees_attendances_times
 WHERE employee_id = $1
   AND end_time >= $2
