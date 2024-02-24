@@ -69,11 +69,17 @@ SELECT record_type
 FROM employees_attendances_times
 WHERE employee_id = 11
   AND end_time >= (EXTRACT(EPOCH FROM NOW()-INTERVAL '1 day')::BIGINT)
-  AND epoch_time_in_sec <= (EXTRACT(EPOCH FROM NOW())::BIGINT - 3600);
+  AND epoch_time_in_sec <= (EXTRACT(EPOCH FROM NOW())::BIGINT);
 ```  
   
 ```sql  
+SELECT record_type
+FROM employees_attendances_times
+WHERE end_time >= (EXTRACT(EPOCH FROM NOW()-INTERVAL '5 day')::BIGINT)
+  AND epoch_time_in_sec <= (EXTRACT(EPOCH FROM NOW())::BIGINT);
 ```  
+  
+  
 ### Prepare query  
   
 ```sql  
