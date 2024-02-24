@@ -58,3 +58,8 @@ SET end_time = cte.next_epoch_time_in_sec
 FROM cte
 WHERE employees_apps_times.id = cte.id;
 ```  
+  
+  
+## Get Attendance from time1 to time2  
+  
+### Prepare query
