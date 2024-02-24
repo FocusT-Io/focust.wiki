@@ -57,6 +57,7 @@ CREATE TABLE employees_attendance_transitions (
     id SERIAL PRIMARY KEY,
     employee_id INT NOT NULL,
     epoch_time_in_sec BIGINT NOT NULL,
+    end_time BIGINT,
     record_type SMALLINT NOT NULL CHECK (record_type BETWEEN 1 AND 7),
     FOREIGN KEY (employee_id) REFERENCES bound_user(id)
 );
