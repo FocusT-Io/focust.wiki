@@ -5,7 +5,7 @@ Here some queries to get data will be presented. As well some queries used to ad
   
 ## Adding end_time column to the table employees_attendance_transitions  
   
-https://github.com/focustm/focust/wiki/employees-attendance-transitions-%E2%80%90-new-table-in-the-DB#creation-of-employees_attendance_transitions-table
+see: https://github.com/focustm/focust/wiki/employees-attendance-transitions-%E2%80%90-new-table-in-the-DB#creation-of-employees_attendance_transitions-table
   
 ### Add the column  
 
