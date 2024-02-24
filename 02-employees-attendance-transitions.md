@@ -39,7 +39,7 @@ See: https://github.com/focustm/focust/wiki/app_full-table-creation#create-emplo
 ### Add the column  
   
 ```sql  
-ALTER TABLE employees_attendance_transitions
+ALTER TABLE employees_apps_times
 ADD COLUMN end_time BIGINT;
 ```  
   
@@ -51,10 +51,10 @@ WITH cte AS (
     SELECT
         id,
         LEAD(epoch_time_in_sec) OVER (PARTITION BY employee_id ORDER BY epoch_time_in_sec) AS next_epoch_time_in_sec
-    FROM employees_attendance_transitions
+    FROM employees_apps_times
 )
-UPDATE employees_attendance_transitions
+UPDATE employees_apps_times
 SET end_time = cte.next_epoch_time_in_sec
 FROM cte
-WHERE employees_attendance_transitions.id = cte.id;
+WHERE employees_apps_times.id = cte.id;
 ```  
