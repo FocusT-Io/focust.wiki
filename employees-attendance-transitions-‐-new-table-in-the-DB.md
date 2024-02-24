@@ -107,6 +107,20 @@ FOREIGN KEY (current_app_full_id)
 REFERENCES app_full(id); 
 ```  
   
+instead of this we will add 2 fields  
+  
+```sql  
+ALTER TABLE bound_user 
+ADD COLUMN current_attendance_time_id INT, 
+ADD COLUMN current_app_full_time_id INT,
+ADD CONSTRAINT fk_bound_user_employees_attendances_times
+FOREIGN KEY (current_attendance_time_id) 
+REFERENCES employees_attendances_times(id),
+ADD CONSTRAINT fk_bound_user_employees_apps_times
+FOREIGN KEY (current_app_full_time_id) 
+REFERENCES employees_apps_times(id),
+```  
+  
 ## Set the correct value for newly added columns  
   
 ```sql  
