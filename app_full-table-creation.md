@@ -30,6 +30,8 @@ CREATE INDEX idx_app_full_app_id ON app_full(app_id);
   
 ## Create employees_apps_times table  
   
+see: https://github.com/focustm/focust/wiki/02-employees-attendance-transitions#adding-end_time-column-to-the-table-employees_apps_times  
+  
 ```sql  
 CREATE TABLE employees_apps_times (
     id SERIAL PRIMARY KEY,
