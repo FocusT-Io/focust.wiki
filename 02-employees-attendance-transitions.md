@@ -93,5 +93,5 @@ WHERE end_time >= $1
 ### usage of above prepared query
   
 ```sql  
-EXECUTE prep_query_all_times(EXTRACT(EPOCH FROM NOW()-INTERVAL '5 day')::BIGINT,(EXTRACT(EPOCH FROM NOW())::BIGINT);
+EXECUTE prep_query_all_times(EXTRACT(EPOCH FROM NOW()-INTERVAL '5 day')::BIGINT,EXTRACT(EPOCH FROM NOW())::BIGINT);
 ```
