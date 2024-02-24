@@ -50,6 +50,8 @@ CREATE TABLE employees_apps_times (
 ```sql  
 CREATE INDEX idx_employees_apps_times_employee_id ON employees_apps_times(employee_id);
 CREATE INDEX idx_employees_apps_times_app_full_id ON employees_apps_times(app_full_id);
+CREATE INDEX idx_employees_apps_times_index01
+ON employees_apps_times (employee_id, app_full_id,epoch_time_in_sec, end_time);
 ```  
   
   
