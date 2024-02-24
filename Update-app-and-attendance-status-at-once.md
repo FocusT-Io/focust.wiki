@@ -23,8 +23,7 @@ BEGIN
     -- Update 'end_time' for the previous record
     UPDATE employees_attendances_times 
     SET end_time = 1708760472 
-    WHERE employee_id = 11 
-    AND id = bound_user.current_attendance_time_id;
+    WHERE employee_id = 11 AND id = bound_user.current_attendance_time_id;
 
     -- Insert new attendance time record
     INSERT INTO employees_attendances_times (employee_id, epoch_time_in_sec, record_type) 
@@ -36,8 +35,7 @@ BEGIN
     -- Update 'end_time' for the previous app time record
     UPDATE employees_apps_times 
     SET end_time = 1708760472 
-    WHERE employee_id = 11 
-    AND id = bound_user.current_app_full_time_id;
+    WHERE employee_id = 11 AND id = bound_user.current_app_full_time_id;
 
     -- Insert new app time record
     INSERT INTO employees_apps_times (employee_id, app_full_id, epoch_time_in_sec) 
