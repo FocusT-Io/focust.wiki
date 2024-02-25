@@ -14,6 +14,10 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
     data: {
         requestType: 100,   # Let's assume that 100 means a new bound user goes online  
         boundUserId: 3,     # Here we should provide information, that the frontend can find ...  
+        attendanceStatus: 2,  # values are in the range [1,4], 2 means productive
+        notyfierURL: "https://noty001.focust.io",
+        addressInNotifierSpace:  5555,
+        codeToAccessFromNotifier: "fafaffdkfff",
         app: {
             appCategoryInt: 1,  # values are in the range [1,4], 1 means productive 
             app: "youtube",
@@ -21,10 +25,6 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
             mainWndText: "(193) Charlie Puth, Ed Sheeran, Martin Garrix & Kygo, The Chainsmokers Style������Summer Nostalgia Mix #005 - YouTube - Google Chrome",
             url: "https://youtube.com/watch?v=pXG0kiLOekg"
         }
-        attendanceStatus: 2,  # values are in the range [1,4], 2 means productive
-        notyfierURL: "https://noty001.focust.io",
-        addressInNotifierSpace:  5555,
-        codeToAccessFromNotifier: "fafaffdkfff"
     }
 }
 ```  
@@ -59,6 +59,7 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
     data: {
         requestType: 100,   # Let's assume that 100 means a new bound user goes online  
         boundUserId: 3,     # Here we should provide information, that the frontend can find ...  
+        attendanceStatus: 2,  # values are in the range [1,4], 2 means productive
         app: {
             appCategoryInt: 1,  # values are in the range [1,4], 1 means productive 
             app: "youtube",
@@ -66,7 +67,6 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
             mainWndText: "(193) Charlie Puth, Ed Sheeran, Martin Garrix & Kygo, The Chainsmokers Style������Summer Nostalgia Mix #005 - YouTube - Google Chrome",
             url: "https://youtube.com/watch?v=pXG0kiLOekg"
         }
-        attendanceStatus: 2,  # values are in the range [1,4], 2 means productive
     }
 }
 ```  
