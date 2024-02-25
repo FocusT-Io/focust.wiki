@@ -128,3 +128,9 @@ WHERE n.nspname = 'public' -- Replace 'schema_name' with your schema name
 ```sql  
 ALTER TABLE table_name DROP COLUMN column_name1, DROP COLUMN column_name2;
 ```  
+
+# Adding column to the existing table  
+  
+```sql  
+ALTER TABLE table_name ADD COLUMN column_name data_type;
+```  
