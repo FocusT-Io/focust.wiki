@@ -21,7 +21,7 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
             mainWndText: "(193) Charlie Puth, Ed Sheeran, Martin Garrix & Kygo, The Chainsmokers Style������Summer Nostalgia Mix #005 - YouTube - Google Chrome",
             url: "https://youtube.com/watch?v=pXG0kiLOekg"
         }
-        attendance_category: 2,  # values are in the range [1,4], 2 means productive
+        attendanceCategory: 2,  # values are in the range [1,4], 2 means productive
         notyfierURL: "https://noty001.focust.io",
         addressInNotifierSpace:  5555,
         codeToAccessFromNotifier: "fafaffdkfff"
