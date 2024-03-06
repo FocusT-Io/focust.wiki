@@ -12,11 +12,11 @@ This table contains full info about an app used by employees.
 CREATE TABLE app_full (
     id SERIAL PRIMARY KEY, 
     app_id INT NOT NULL,
-    app_image_path TEXT NOT NULL,
-    app_main_wnd_text TEXT NOT NULL,
-    app_url TEXT NOT NULL,
+    image_path TEXT NOT NULL,
+    main_wnd_text TEXT NOT NULL,
+    url TEXT NOT NULL,
     FOREIGN KEY (app_id) REFERENCES app(id),
-    UNIQUE(app_id, app_image_path, app_main_wnd_text,app_url) -- This ensures that the combination is unique
+    UNIQUE(app_id, image_path, main_wnd_text,url) -- This ensures that the combination is unique
 );
 ```  
   
