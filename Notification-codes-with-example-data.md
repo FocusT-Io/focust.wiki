@@ -89,7 +89,7 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
 ```  
   
   
-## 104 -> employee finishes break  
+## 104 -> employee finishes break (data is similar to clockin data)   
   
 ```js  
 {
