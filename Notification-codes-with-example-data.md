@@ -89,7 +89,7 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
 ```  
   
   
-## 104 -> employee finishes break (data is similar to clockin data)   
+## 104 -> employee finishes break (data is similar to clockin data without notifications details)   
   
 ```js  
 {
@@ -102,9 +102,6 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
         requestType: 104,   # Let's assume that 104 means finishing break by employee  
         boundUserId: 3,     # Here we should provide information, that the frontend can find ...  
         attendanceStatus: 2,  # values are in the range [1,4], 2 means productive
-        notyfierURL: "https://noty001.focust.io",
-        addressInNotifierSpace:  5555,
-        codeToAccessFromNotifier: "fafaffdkfff",
         app: {
             appCategoryInt: 1,  # values are in the range [1,4], 1 means productive 
             app: "youtube",
