@@ -112,3 +112,20 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
     }
 }
 ``` 
+  
+  
+## 105 -> Employee goes to idle    
+
+```sql  
+{
+    recipients: [
+        {ua: 1436782, uc: "EH9e4oftyB52ET8"}, 
+        {ua: 1567322, uc: "e4BvMn2ygTqCbxM"}
+        {ua: 1657437, uc: "dmfZp8dKIFBb1S5"}
+    ], 
+    data: {
+        requestType: 105,   # Let's assume that 105 means the employee goes to idle  
+        boundUserId: 3      # Here we should provide information, that the frontend can find ...  
+    }
+}
+```  
