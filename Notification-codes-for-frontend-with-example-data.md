@@ -14,7 +14,7 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
     data: {
         requestType: 100,   # Let's assume that 100 means a new bound user goes online  
         boundUserId: 3,     # Here we should provide information, that the frontend can find ...  
-        attendanceStatus: 2,  # values are in the range [1,4], 2 means productive
+        attendanceStatus: 2,  # values are in the range [1,7], 2 means productive
         notyfierURL: "https://noty001.focust.io",
         addressInNotifierSpace:  5555,
         codeToAccessFromNotifier: "fafaffdkfff",
@@ -59,7 +59,7 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
     data: {
         requestType: 100,   # Let's assume that 100 means a new bound user goes online  
         boundUserId: 3,     # Here we should provide information, that the frontend can find ...  
-        attendanceStatus: 2,  # values are in the range [1,4], 2 means productive
+        attendanceStatus: 2,  # values are in the range [1,7], 2 means productive
         app: {
             appCategoryInt: 1,  # values are in the range [1,4], 1 means productive 
             app: "youtube",
@@ -101,7 +101,7 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
     data: {
         requestType: 104,   # Let's assume that 104 means finishing break by employee  
         boundUserId: 3,     # Here we should provide information, that the frontend can find ...  
-        attendanceStatus: 2,  # values are in the range [1,4], 2 means productive
+        attendanceStatus: 2,  # values are in the range [1,7], 2 means productive
         app: {
             appCategoryInt: 1,  # values are in the range [1,4], 1 means productive 
             app: "youtube",
@@ -142,7 +142,8 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
     ], 
     data: {
         requestType: 106,   # Let's assume that 105 means the employee exits idle  
-        boundUserId: 3      # Here we should provide information, that the frontend can find ...  
+        boundUserId: 3,     # Here we should provide information, that the frontend can find ...  
+        attendanceStatus: 2 # values are in the range [1,7], 2 means productive
     }
 }
 ```  
