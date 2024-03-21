@@ -3,7 +3,7 @@
 ```sql
 CREATE TABLE notifications(
   id SERIAL PRIMARY KEY,
-  type SMALLINT, -- see:  
+  type SMALLINT, -- see: https://github.com/focustm/focust/wiki/notifications-table#notification-types  
   app_id INT, -- foreign key app table
   employee_id INT, -- an employee who created notification (manual time for example)
   user_id INT,  -- person who takes action
@@ -12,6 +12,7 @@ CREATE TABLE notifications(
   end_epoch  BIGINT,  -- if manual time request
   creation_epoch BIGINT NOT NULL,  -- time when this notification 
   action_done_epoch BIGINT,  -- time when this notification confirmed or declined
+  content TEXT,  -- the explanation of manual time 
   is_confirmed BOOLEAN,
   FOREIGN KEY (app_id) REFERENCES app(id) ON DELETE CASCADE,
   FOREIGN KEY (employee_id) REFERENCES bound_user(id) ON DELETE CASCADE,
