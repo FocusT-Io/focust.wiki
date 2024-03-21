@@ -3,7 +3,7 @@
 ```sql
 CREATE TABLE notifications(
   id SERIAL PRIMARY KEY,
-  type SMALLINT, -- not categorized app 1, 2, 
+  type SMALLINT, -- see:  
   app_id INT, -- foreign key app table
   employee_id INT, -- an employee who created notification (manual time for example)
   user_id INT,  -- person who takes action
@@ -18,4 +18,9 @@ CREATE TABLE notifications(
   FOREIGN KEY (user_id) REFERENCES core_user(id), ON DELETE CASCADE,
   FOREIGN KEY (organization_id) REFERENCES organization(id) ON DELETE CASCADE,
 );
-```
+```  
+  
+  
+## notification types  
+  
+aa
