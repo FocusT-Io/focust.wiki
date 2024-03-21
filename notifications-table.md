@@ -1,0 +1,21 @@
+### SQL query to create  
+  
+```sql
+CREATE TABLE notifications(
+  id SERIAL PRIMARY KEY,
+  type SMALLINT, -- not categorized app 1, 2, 
+  app_id INT, -- foreign key app table
+  employee_id INT, -- an employee who created notification (manual time for example)
+  user_id INT,  -- person who takes action
+  organization_id INT,  -- organization related to this notification
+  start_epoch  BIGINT,  -- if manual time request, then start time of this request
+  end_epoch  BIGINT,  -- if manual time request
+  creation_epoch BIGINT NOT NULL,  -- time when this notification 
+  action_done_epoch BIGINT,  -- time when this notification confirmed or declined
+  is_confirmed BOOLEAN,
+  FOREIGN KEY (app_id) REFERENCES app(id) ON DELETE CASCADE,
+  FOREIGN KEY (employee_id) REFERENCES bound_user(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES core_user(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES core_user(id) ON DELETE CASCADE,
+);
+```
