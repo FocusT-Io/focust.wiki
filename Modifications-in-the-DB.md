@@ -57,7 +57,8 @@ see: https://github.com/focustm/focust/wiki/notifications-table
 ```js
 1. has_permission_for_personal_dashboard  BOOLEAN, -- platform default is true
 2. has_permission_for_own_screenshots BOOLEAN,  -- platform default is false
-3. has_permission_for_own_times  BOOLEAN,    -- platform default is true
-4. has_permission_for_manual_time_request  BOOLEAN  -- platform default is true
+3. has_permission_for_own_screenshots_delete BOOLEAN,  -- platform default is false
+4. has_permission_for_own_times  BOOLEAN,    -- platform default is true
+5. has_permission_for_manual_time_request  BOOLEAN  -- platform default is true
 ```
 
