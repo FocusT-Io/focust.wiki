@@ -26,6 +26,8 @@ CREATE TABLE notifications(
   
 ## notification types  
   
+Important is that these codes should never change. We can add new codes but always in the end  
+  
 ```js
 1. ask_for_manual_time
 2. reply_to_manual_time
