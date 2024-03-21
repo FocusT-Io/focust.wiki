@@ -10,8 +10,9 @@ CREATE TABLE notifications(
   organization_id INT,  -- organization related to this notification
   start_epoch  BIGINT,  -- if manual time request, then start time of this request
   end_epoch  BIGINT,  -- if manual time request
+  record_type SSMALLINT, -- in case notification is for manual time, record_type assigned by coordinator
   creation_epoch BIGINT NOT NULL,  -- time when this notification 
-  action_done_epoch BIGINT,  -- time when this notification confirmed or declined
+  action_done_epoch BIGINT,  -- the time when this notification confirmed or declined
   content TEXT,  -- the explanation of manual time 
   is_confirmed BOOLEAN,
   FOREIGN KEY (app_id) REFERENCES app(id) ON DELETE CASCADE,
@@ -24,4 +25,8 @@ CREATE TABLE notifications(
   
 ## notification types  
   
-aa
+```js
+1. ask_for_manual_time
+2. reply_to_manual_time
+3. new_app_for_organization
+```  
