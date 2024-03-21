@@ -13,8 +13,8 @@ This table should be deleted
 Here we should have 2 more columns   
   
 ```js
-1. record_type_initial  -- in case if manual record, this record can differ from final record_type
-2. notification_id   -- relation to notification that made this record manual (for manual records)
+1. record_type_initial SMALLINT -- in case of manual record, this record can differ from final record_type
+2. notification_id INT  -- relation to notification that made this record manual (for manual records)
 ```
 
 ## access_token  
@@ -47,5 +47,16 @@ see: https://github.com/focustm/focust/wiki/notifications-table
   
 ```js
 1. access_token_id
+```  
+  
+  
+## settings  
+  
+### add following fields  
+  
+```js
+1. has_permission_for_personal_dashboard  BOOLEAN, -- platform default is true
+2. has_permission_for_own_screenshots BOOLEAN,  -- platform default is false
+3. has_permission_for_own_times  BOOLEAN    -- platform default is true
 ```
 
