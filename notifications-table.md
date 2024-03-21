@@ -15,7 +15,7 @@ CREATE TABLE notifications(
   is_confirmed BOOLEAN,
   FOREIGN KEY (app_id) REFERENCES app(id) ON DELETE CASCADE,
   FOREIGN KEY (employee_id) REFERENCES bound_user(id) ON DELETE CASCADE,
-  FOREIGN KEY (user_id) REFERENCES core_user(id) ON DELETE CASCADE,
-  FOREIGN KEY (user_id) REFERENCES core_user(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES core_user(id), ON DELETE CASCADE,
+  FOREIGN KEY (organization_id) REFERENCES organization(id) ON DELETE CASCADE,
 );
 ```
