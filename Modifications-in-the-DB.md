@@ -41,4 +41,11 @@ see: https://github.com/focustm/focust/wiki/notifications-table
 1. current_app_id
 2. current_app_full_time_id
 ```
+  
+  
+### Colum to add  
+  
+```js
+1. access_token_id
+```
 
