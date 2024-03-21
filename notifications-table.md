@@ -3,7 +3,7 @@
 ```sql
 CREATE TABLE notifications(
   id SERIAL PRIMARY KEY,
-  reply_id INT,  -- in case if this notification is reply to other notification (employee asked for time and team lead action taken)
+  related_notification_id INT,  -- in case if this notification is reply to other notification (employee asked for time and team lead action taken)
   type SMALLINT, -- see: https://github.com/focustm/focust/wiki/notifications-table#notification-types  
   app_id INT, -- foreign key app table
   employee_id INT, -- an employee who created notification (manual time for example)
