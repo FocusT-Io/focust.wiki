@@ -66,6 +66,15 @@ ALTER TABLE access_token ADD COLUMN pc_unique_id TEXT;
 1. access_token_id
 ```  
   
+```sql
+ALTER TABLE bound_user
+ADD COLUMN access_token_id INT;
+
+ALTER TABLE bound_user
+ADD CONSTRAINT fk_bound_user_access_token_id
+FOREIGN KEY (access_token_id) REFERENCES access_token(id) ON DELETE SET NULL;
+```
+  
   
 ## settings  
   
