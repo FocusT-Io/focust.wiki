@@ -19,7 +19,12 @@ Here we should have 2 more columns
 
 ## access_token  
   
-Here we will have one more extra field `pc_unique_id`  
+Here we will have 2 more extra fields  
+  
+```js  
+1. pc_unique_id
+2. noty_client_address
+```  
   
 ### SQL query to add this column  
   
