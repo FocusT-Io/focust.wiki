@@ -59,6 +59,10 @@ ALTER TABLE access_token ADD COLUMN pc_unique_id TEXT;
 2. current_app_full_time_id
 ```
   
+```sql
+ALTER TABLE bound_user DROP COLUMN current_app_full_time_id;
+```
+  
   
 ### Colum to add  
   
