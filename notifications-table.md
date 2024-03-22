@@ -14,7 +14,7 @@ CREATE TABLE notifications(
   record_type SSMALLINT, -- in case notification is for manual time, record_type assigned by the coordinator
   creation_epoch BIGINT NOT NULL,  -- time when this notification 
   action_done_epoch BIGINT,  -- the time when this notification confirmed or declined
-  content TEXT,  -- the explanation of manual time 
+  content VARCHAR(512),  -- the explanation of manual time 
   is_confirmed BOOLEAN,
   FOREIGN KEY (app_id) REFERENCES app(id) ON DELETE CASCADE,
   FOREIGN KEY (employee_id) REFERENCES bound_user(id) ON DELETE CASCADE,
