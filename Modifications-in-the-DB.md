@@ -16,6 +16,12 @@ Here we should have 2 more columns
 1. record_type_initial SMALLINT -- in case of manual record, this record can differ from final record_type
 2. notification_id INT  -- relation to notification that made this record manual (for manual records)
 ```
+  
+### SQL query  
+  
+```sql
+ALTER TABLE employees_attendances_times ADD COLUMN record_type_initial SMALLINT, ADD COLUMN notification_id INT;
+```
 
 ## access_token  
   
