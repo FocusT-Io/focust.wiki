@@ -3,6 +3,11 @@
 To complete the salary calculation system we need some new tables and sometimes some new columns for already existing tables  
   
   
+## Table notifications  
+  
+see: https://github.com/focustm/focust/wiki/notifications-table  
+  
+  
 ## table `employees_apps_times`
   
 This table should be deleted  
@@ -23,6 +28,10 @@ Here we should have 2 more columns
 ALTER TABLE employees_attendances_times 
 ADD COLUMN record_type_initial SMALLINT, 
 ADD COLUMN notification_id INT;
+
+ALTER TABLE employees_attendances_times
+ADD CONSTRAINT fk_notification_id
+FOREIGN KEY (notification_id) REFERENCES notifications(id) ON DELETE SET NULL;
 ```
 
 ## access_token  
@@ -39,11 +48,6 @@ Here we will have 2 more extra fields
 ```sql  
 ALTER TABLE access_token ADD COLUMN pc_unique_id TEXT;
 ```  
-  
-  
-## Table notifications  
-  
-see: https://github.com/focustm/focust/wiki/notifications-table  
   
   
 ## table bound_user  
