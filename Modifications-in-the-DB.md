@@ -20,7 +20,9 @@ Here we should have 2 more columns
 ### SQL query  
   
 ```sql
-ALTER TABLE employees_attendances_times ADD COLUMN record_type_initial SMALLINT, ADD COLUMN notification_id INT;
+ALTER TABLE employees_attendances_times 
+ADD COLUMN record_type_initial SMALLINT, 
+ADD COLUMN notification_id INT;
 ```
 
 ## access_token  
