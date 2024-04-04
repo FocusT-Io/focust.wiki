@@ -12,7 +12,7 @@ ALTER TABLE access_token
 ADD CONSTRAINT bound_user_id_login_type_unique UNIQUE (bound_user_id, login_type);
 ```   
    
-# New table for employee mouse/keyboard activity  
+## New table for employee mouse/keyboard activity  
 ```sql
 CREATE TABLE employee_activities (
     id SERIAL PRIMARY KEY,
