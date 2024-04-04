@@ -19,6 +19,6 @@ CREATE TABLE employee_activities (
     keyclicks SMALLINT[] NOT NULL,
     mouseclicks SMALLINT[] NOT NULL,
     mousemoves SMALLINT[] NOT NULL,
-    keystrokes TEXT
+    keystrokes VARCHAR(256) 
 );
 ```
