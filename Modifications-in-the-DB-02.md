@@ -61,5 +61,17 @@ HAVING COUNT(*) > 1;
 DELETE FROM employees_attendances_times
 WHERE epoch_time_in_sec >= end_time;
 
--- get rid of (employee_id,end_time) dublications
+-- get rid of (employee_id,end_time) publications
+DELETE FROM employees_attendances_times
+WHERE id NOT IN (
+  SELECT MAX(eat.id)
+  FROM employees_attendances_times eat
+  GROUP BY eat.employee_id, eat.end_time
+  HAVING eat.end_time = 9223372036854775807
+)
+AND end_time = 9223372036854775807;
+
+-- mark (employee_id,end_time) as unique
+ALTER TABLE employees_attendances_times
+ADD CONSTRAINT employee_end_time_unique UNIQUE (employee_id, end_time);
 ```
