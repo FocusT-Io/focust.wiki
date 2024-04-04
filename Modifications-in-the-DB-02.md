@@ -57,5 +57,9 @@ FROM employees_attendances_times
 GROUP BY employee_id, end_time
 HAVING COUNT(*) > 1;
 
+-- some cleanup
+DELETE FROM employees_attendances_times
+WHERE epoch_time_in_sec >= end_time;
+
 -- get rid of (employee_id,end_time) dublications
 ```
