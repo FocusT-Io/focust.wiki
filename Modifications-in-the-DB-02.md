@@ -40,4 +40,22 @@ ADD CONSTRAINT fk_employee_activities_id
 FOREIGN KEY (employee_activities_id)
 REFERENCES employee_activities (id)
 ON DELETE SET NULL;
+
+-- assign value to all record_type_initia
+UPDATE employees_attendances_times
+SET record_type_initial = record_type
+WHERE record_type_initial IS NULL;
+
+-- assign values to all null end_times
+UPDATE employees_attendances_times
+SET end_time = 9223372036854775807
+WHERE end_time IS NULL;
+
+-- check for bad publications
+SELECT employee_id, end_time, COUNT(*)
+FROM employees_attendances_times
+GROUP BY employee_id, end_time
+HAVING COUNT(*) > 1;
+
+-- get rid of (employee_id,end_time) dublications
 ```
