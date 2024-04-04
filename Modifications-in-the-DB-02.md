@@ -74,4 +74,16 @@ AND end_time = 9223372036854775807;
 -- mark (employee_id,end_time) as unique
 ALTER TABLE employees_attendances_times
 ADD CONSTRAINT employee_end_time_unique UNIQUE (employee_id, end_time);
+
+-- assign default value for end_time
+ALTER TABLE employees_attendances_times
+ALTER COLUMN end_time SET DEFAULT 9223372036854775807;
+
+-- declare end_time as not null
+ALTER TABLE employees_attendances_times
+ALTER COLUMN end_time SET NOT NULL;
+
+-- mark record_type_initial as not null
+ALTER TABLE employees_attendances_times
+ALTER COLUMN record_type_initial SET NOT NULL;
 ```
