@@ -1,3 +1,12 @@
+## Summary  
+ 1. Add a new table `employee_activities` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-02#new-table-for-employee-mousekeyboard-activity)  
+ 2. Add a new unique constraint on (bound_user_id, login_type)  for the table `access_token` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-02#add-unique-constraint-on-access_token-table)  
+ 3. Add a new column `employee_activities_id` to the table `employees_attendances_times` that will be relation to the newly added table `employee_activities`  
+ 4. Make default value 9223372036854775807 for the column `end_time` of the table `employees_attendances_times`  
+ 5. Make the column `end_time` of the table `employees_attendances_times` not nulable  
+ 6. Make the column `record_type_initial` of the table `employees_attendances_times` not nulable  
+ 7. Add a new unique constraint on (employee_id, end_time)  for the table `employees_attendances_times`   
+
 ## Introduction  
 We have to make some more modifications in order  
  1. In the DB level make sure that there is only 1 clock-in ``access_token``  
