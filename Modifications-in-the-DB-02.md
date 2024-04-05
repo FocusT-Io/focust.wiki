@@ -6,6 +6,7 @@
  5. Make the column `end_time` of the table `employees_attendances_times` not nulable  
  6. Make the column `record_type_initial` of the table `employees_attendances_times` not nulable  
  7. Add a new unique constraint on (employee_id, end_time)  for the table `employees_attendances_times`   
+ 8. make the field `current_attendance_time_id` of the table `bound_user` not nulable. This means that creating new bound user means creating one offline attendance time for this bound user.  
 
 ## Introduction  
 We have to make some more modifications in order  
