@@ -116,7 +116,7 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
   
 ## 105 -> Employee goes to idle    
 
-```sql  
+```js  
 {
     recipients: [
         {ua: 1436782, uc: "EH9e4oftyB52ET8"}, 
@@ -133,7 +133,7 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
   
 ## 106 -> Employee exits from idle    
 
-```sql  
+```js  
 {
     recipients: [
         {ua: 1436782, uc: "EH9e4oftyB52ET8"}, 
@@ -141,7 +141,24 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
         {ua: 1657437, uc: "dmfZp8dKIFBb1S5"}
     ], 
     data: {
-        requestType: 106,   # Let's assume that 105 means the employee exits idle  
+        requestType: 106,   # Let's assume that 106 means the employee exits idle  
+        boundUserId: 3,     # Here we should provide information, that the frontend can find ...  
+        attendanceStatus: 2 # values are in the range [1,7], 2 means productive
+    }
+}
+```  
+  
+## 110 -> Employee created manual time request     
+
+```js  
+{
+    recipients: [
+        {ua: 1436782, uc: "EH9e4oftyB52ET8"}, 
+        {ua: 1567322, uc: "e4BvMn2ygTqCbxM"}
+        {ua: 1657437, uc: "dmfZp8dKIFBb1S5"}
+    ], 
+    data: {
+        requestType: 110,   # Let's assume that 110 means that the employee created a manual time request  
         boundUserId: 3,     # Here we should provide information, that the frontend can find ...  
         attendanceStatus: 2 # values are in the range [1,7], 2 means productive
     }
