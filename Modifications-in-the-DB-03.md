@@ -4,6 +4,7 @@
  3. Make default value for `record_type` from the table `employees_attendances_times` equal to corresponding `record_type_initial`.    
  4. Add a new column to the `settings` table with the name `max_idle_time` with the type BIGINT. When an employee is idle and this time is elapsed then system will do automatic clockout   
  5. Add new table `plan` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-plan)  
+ 6. Add the column `plan_id` that is reference to the table `plan` in the table `client`  
   
   
 ## table `plan`  
