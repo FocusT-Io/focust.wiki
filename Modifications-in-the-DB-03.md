@@ -16,7 +16,7 @@ CREATE TABLE plan (
     id SERIAL PRIMARY KEY,
     currency_code VARCHAR(8) NOT NULL,  --- https://www.iban.com/currency-codes
     current_price NUMERIC(10, 2) NOT NULL, -- This can store numbers with up to 8 digits before the decimal and 2 digits after the decimal 
-    current_price_with_action numeric(10, 2) NOT NULL, -- This can be less than current_price
+    current_price_with_action NUMERIC(10, 2) NOT NULL, -- This can be less than current_price
     default_settings_id INT NOT NULL 
 );
 ```  
