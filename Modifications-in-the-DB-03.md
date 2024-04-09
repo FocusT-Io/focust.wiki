@@ -8,6 +8,7 @@
   
 ## More wishes, can be skipped  
  1. Make the default value for `record_type` from the table `employees_attendances_times` equal to the corresponding `record_type_initial`.  
+ 2. Make the default value for `current_price_with_action` from the table `plan` equal to the corresponding `current_price`.  
   
   
 ## table `plan`  
