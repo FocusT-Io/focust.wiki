@@ -14,9 +14,10 @@ To understand currency codes: look https://www.iban.com/currency-codes
 ```sql  
 CREATE TABLE plan (
     id SERIAL PRIMARY KEY,
-    currency_code VARCHAR(8) NOT NULL,  --- https://www.iban.com/currency-codes
-    current_price NUMERIC(10, 2) NOT NULL, -- numbers with up to 8 digits before and 2 digits after the decimal 
-    current_price_with_action NUMERIC(10, 2) NOT NULL DEFAULT current_price, -- This can be less than current_price
-    default_settings_id INT NOT NULL 
+    currency_code VARCHAR(8) NOT NULL,  -- https://www.iban.com/currency-codes
+    current_price NUMERIC(10, 2) NOT NULL, -- numbers with up to 8 digits before and 2 digits after the decimal point
+    current_price_with_action NUMERIC(10, 2) NOT NULL, -- This can be less than current_price, will be set via a trigger
+    default_settings_id INT NOT NULL,
+    FOREIGN KEY (default_settings_id) REFERENCES settings(id)
 );
 ```  
