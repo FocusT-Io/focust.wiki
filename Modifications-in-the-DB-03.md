@@ -1,5 +1,5 @@
 ## Summary  
- 1. Add a new table column `socket_disconnect_epoch` in the table `access_token` with the type BIGINT.     
+ 1. Add a new column `socket_disconnect_epoch` in the table `access_token` with the type BIGINT.     
  2. Add a new constraint in the table `employees_attendances_times` to have `app_full_id` NULL only for `record_type_initial` is 1 and 6 (offline and break) and for other values of `record_type_initial` the `app_full_id` is not null (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#add-new-constraint-for-the-table-employees_attendances_times).   
  3. Add a new column to the `settings` table with the name `max_idle_time` with the type BIGINT. When an employee is idle and this time has elapsed then the system will do automatic clockout   
  4. Add new table `plan` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-plan)  
@@ -8,9 +8,8 @@
  7. Add a column `last_software_id` to the table `bound_user`  (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#new-column-in-the-table-bound_user)   
  8. Add table `platform_settings` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#platform_settings-table)   
  9. Make sure that `record_type_initial` column of the table `employees_attendances_times` has the same check for values like `record_type` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#record_type_initial-check)  
- 10. Add a new column `socket_disconnect_epoch` with the type BIGINT to the table `access_token`   
- 11. Add a new column `restrict_dublicate` with the type BOOLEAN to the table `access_token`  
- 12. Remove the UNIQUE constraint (bound_user_id, login_type) and add instead a new UNIQUE constraint with the following values (bound_user_id, login_type, restrict_dublicate). This will help to have more than one login to the personal dashboard.    
+ 10. Add a new column `restrict_dublicate` with the type BOOLEAN to the table `access_token`  
+ 11. Remove the UNIQUE constraint (bound_user_id, login_type) and add instead a new UNIQUE constraint with the following values (bound_user_id, login_type, restrict_dublicate). This will help to have more than one login to the personal dashboard.    
   
   
 ## More wishes (can be skipped for now)  
