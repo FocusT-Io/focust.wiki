@@ -4,6 +4,7 @@
  3. Add a new column to the `settings` table with the name `max_idle_time` with the type BIGINT. When an employee is idle and this time is elapsed then system will do automatic clockout   
  4. Add new table `plan` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-plan)  
  5. Add the column `plan_id` that is reference to the table `plan` in the table `client`  
+ 6. Create table `software`  
   
   
 ## More wishes, can be skipped  
@@ -24,5 +25,21 @@ CREATE TABLE plan (
     current_price_with_action NUMERIC(10, 2) NOT NULL, -- This can be less than current_price, will be set via a trigger
     default_settings_id INT NOT NULL,
     FOREIGN KEY (default_settings_id) REFERENCES settings(id)
+);
+```  
+  
+  
+## table `software`  
+  
+
+
+```sql  
+CREATE TABLE software (
+    id SERIAL PRIMARY KEY,
+    version VARCHAR(32) NOT NULL,
+    host_unique_id VARCHAR(128) NOT NULL,
+    host_ip VARCHAR(32) NOT NULL,
+    host_name VARCHAR(64) NOT NULL,
+    time_zone_iana_id VARCHAR(64) NOT NULL
 );
 ```  
