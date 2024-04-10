@@ -9,6 +9,8 @@
  8. Add table `platform_settings` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#platform_settings-table)   
  9. Make sure that `record_type_initial` column of the table `employees_attendances_times` has the same check for values like `record_type` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#record_type_initial-check)  
  10. Add a new column `socket_disconnect_epoch` with the type BIGINT to the table `access_token`   
+ 11. Add a new column `restrict_dublicate` with the type BOOLEAN to the table `access_token`  
+ 12. Remove the UNIQUE constraint (bound_user_id, login_type) and add instead a new UNIQUE constraint with the following values (bound_user_id, login_type, restrict_dublicate)  
   
   
 ## More wishes (can be skipped for now)  
