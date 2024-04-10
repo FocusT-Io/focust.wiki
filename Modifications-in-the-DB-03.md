@@ -52,4 +52,14 @@ CREATE TABLE software (
 ALTER TABLE bound_user
 ADD COLUMN last_software_id INT,
 ADD CONSTRAINT fk_bound_user_software FOREIGN KEY (last_software_id) REFERENCES software(id) ON DELETE SET NULL;
+```  
+  
+  
+## `platform_settings` table  
+```sql
+CREATE TABLE platform_settings (
+    id SERIAL PRIMARY KEY CHECK (id = 1), -- Ensure ID is always 1
+    backend_url TEXT NOT NULL,
+    second_backend_url TEXT NOT NULL
+);  
 ```
