@@ -1,6 +1,6 @@
 ## Summary  
  1. Add a new table column `socket_disconnect_epoch` in the table `access_token` with the type BIGINT.     
- 2. Add trigger function and trigger to have `app_full_id`   in the table `employees_attendances_times` NULL only for `record_type_initial` is 1 and 6 (offline and break) and in this function make sure that for other values of `record_type_initial` `app_full_id` is not null. This trigger will be called during insertion and update to `employees_attendances_times`.  
+ 2. Add a new constraint in the table `employees_attendances_times` to have `app_full_id` NULL only for `record_type_initial` is 1 and 6 (offline and break) and for other values of `record_type_initial` the `app_full_id` is not null (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#add-new-constraint-for-the-table-employees_attendances_times).   
  3. Add a new column to the `settings` table with the name `max_idle_time` with the type BIGINT. When an employee is idle and this time has elapsed then the system will do automatic clockout   
  4. Add new table `plan` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-plan)  
  5. Add the column `plan_id` that is reference to the table `plan` in the table `client`  
