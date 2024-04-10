@@ -24,7 +24,7 @@ CREATE TABLE plan (
     currency_code VARCHAR(8) NOT NULL,  -- https://www.iban.com/currency-codes
     current_price NUMERIC(10, 2) NOT NULL, -- 8 digits before and 2 digits after the decimal point
     current_price_with_action NUMERIC(10, 2) NOT NULL, -- Less or equal than current_price
-    default_settings_id INT NOT NULL,
+    default_settings_id INT NOT NULL,  -- default employee settings id. Also maximums for some params
     FOREIGN KEY (default_settings_id) REFERENCES settings(id)
 );
 ```  
