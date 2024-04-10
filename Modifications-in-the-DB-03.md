@@ -70,4 +70,16 @@ CREATE TABLE platform_settings (
 ```sql
 ALTER TABLE employees_attendances_times
 ADD CONSTRAINT record_type_initial_check CHECK (record_type_initial >= 1 AND record_type_initial <= 7);
-```
+```  
+  
+  
+## Add new constraint for the table `employees_attendances_times`   
+```sql  
+ALTER TABLE employees_attendances_times
+ADD CONSTRAINT app_full_id_nullability_check
+CHECK (
+  (record_type_initial IN (1, 6) AND app_full_id IS NULL)
+  OR
+  (record_type_initial NOT IN (1, 6) AND app_full_id IS NOT NULL)
+);
+```  
