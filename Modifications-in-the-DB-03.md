@@ -49,6 +49,6 @@ CREATE TABLE software (
 ## New column in the table bound_user  
 ```sql
 ALTER TABLE bound_user
-ADD COLUMN last_software_id INTEGER,
+ADD COLUMN last_software_id INT,
 ADD CONSTRAINT fk_bound_user_software FOREIGN KEY (last_software_id) REFERENCES software(id) ON DELETE SET NULL;
 ```
