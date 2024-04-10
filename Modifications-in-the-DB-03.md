@@ -7,6 +7,7 @@
  6. Create table `software` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-software)   
  7. Add a column `last_software_id` to the table `bound_user`  (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#new-column-in-the-table-bound_user)   
  8. Add table `platform_settings` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#platform_settings-table)   
+ 9. Make sure that `record_type_initial` column of the table `employees_attendances_times` has the same check for values like `record_type` (see: )
   
   
 ## More wishes (can be skipped for now)  
@@ -62,4 +63,11 @@ CREATE TABLE platform_settings (
     backend_url TEXT NOT NULL,
     second_backend_url TEXT NOT NULL
 );  
+```  
+  
+  
+## `record_type_initial` check  
+```sql
+ALTER TABLE employees_attendances_times
+ADD CONSTRAINT record_type_initial_check CHECK (record_type_initial >= 1 AND record_type_initial <= 7);
 ```
