@@ -6,7 +6,7 @@
  5. Add the column `plan_id` that is reference to the table `plan` in the table `client`  
  6. Create table `software` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-software)   
  7. Add a column `last_software_id` to the table `bound_user`  (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#new-column-in-the-table-bound_user)   
- 8. Add table `platform_settings`  
+ 8. Add table `platform_settings` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#platform_settings-table)   
   
   
 ## More wishes, can be skipped  
