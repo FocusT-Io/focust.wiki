@@ -104,7 +104,11 @@ CREATE TABLE host_user (
     user_sid VARCHAR(128),
     user_id INT,
     username VARCHAR(32) NOT NULL,
-    full_name VARCHAR(128) NOT NULL
+    full_name VARCHAR(128) NOT NULL,
+    FOREIGN KEY (host_id) REFERENCES host(id),
+    FOREIGN KEY (last_used_software_id) REFERENCES software(id),
+    UNIQUE (host_id, user_sid),
+    UNIQUE (host_id, user_id)
 );
 ```  
   
