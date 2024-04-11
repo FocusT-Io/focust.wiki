@@ -4,12 +4,13 @@
  3. Add a new column to the `settings` table with the name `max_idle_time` with the type BIGINT. When an employee is idle and this time has elapsed then the system will do automatic clockout   
  4. Add new table `plan` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-plan)  
  5. Add the column `plan_id` that is reference to the table `plan` in the table `client`  
- 6. Create table `software` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-software)   
- 7. Add a column `last_software_id` to the table `bound_user`  (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#new-column-in-the-table-bound_user)   
- 8. Add table `platform_settings` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#platform_settings-table)   
- 9. Make sure that `record_type_initial` column of the table `employees_attendances_times` has the same check for values like `record_type` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#record_type_initial-check)  
- 10. Add a new column `restrict_dublicate` with the type BOOLEAN to the table `access_token`  
- 11. Remove the UNIQUE constraint (bound_user_id, login_type) and add instead a new UNIQUE constraint with the following values (bound_user_id, login_type, restrict_dublicate). This will help to have more than one login to the personal dashboard per employee.    
+ 6. Create table `software_version` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-software)   
+ 7. Create table `software` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-software)   
+ 8. Add a column `last_software_id` to the table `bound_user`  (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#new-column-in-the-table-bound_user)   
+ 9. Add table `platform_settings` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#platform_settings-table)   
+ 10. Make sure that `record_type_initial` column of the table `employees_attendances_times` has the same check for values like `record_type` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#record_type_initial-check)  
+ 11. Add a new column `restrict_dublicate` with the type BOOLEAN to the table `access_token`  
+ 12. Remove the UNIQUE constraint (bound_user_id, login_type) and add instead a new UNIQUE constraint with the following values (bound_user_id, login_type, restrict_dublicate). This will help to have more than one login to the personal dashboard per employee.    
   
   
 ## More wishes (can be skipped for now)  
@@ -35,19 +36,53 @@ CREATE TABLE plan (
 ```  
   
   
-## table `software`  
+## table `software_version`  
+```sql  
+CREATE TABLE software_version (
+    id SERIAL PRIMARY KEY,
+    major INT NOT NULL,
+    minor INT NOT NULL,
+    patch INT NOT NULL,
+    comment VARCHAR(128)
+);
+```  
   
-
-
+  
+## table `host`  
+```sql  
+CREATE TABLE host (
+    id SERIAL PRIMARY KEY,
+    unique_id VARCHAR(128) NOT NULL UNIQUE,
+    ipv4 VARCHAR(32) NOT NULL,
+    ipv6 VARCHAR(32) NOT NULL,
+    hostname VARCHAR(64) NOT NULL,
+    os INT NOT NULL, -- win_x64 = 1, macos = 2, deb_linux = 3
+    time_zone_iana_id VARCHAR(64) NOT NULL
+);
+```  
+  
+  
+## table `software`  
 ```sql  
 CREATE TABLE software (
     id SERIAL PRIMARY KEY,
-    version VARCHAR(32) NOT NULL,
-    host_unique_id VARCHAR(128) NOT NULL UNIQUE,
-    host_ipv4 VARCHAR(32) NOT NULL,
-    host_ipv6 VARCHAR(32) NOT NULL,
-    host_name VARCHAR(64) NOT NULL,
-    time_zone_iana_id VARCHAR(64) NOT NULL
+    version_id INT NOT NULL,
+    type INT NOT NULL  -- dev_version = 1, manual_login = 2, auto_login = 3, auto_login_minimal = 4, auto_login_hidden = 5
+    os INT NOT NULL, -- win_x64 = 1, macos = 2, deb_linux = 3
+);
+```  
+  
+  
+## table `host_user`  
+```sql  
+CREATE TABLE host_user (
+    id SERIAL PRIMARY KEY,
+    host_id INT NOT NULL,
+    last_used_software_id INT NOT NULL,
+    is_network  BOOLEAN NOT NULL,
+    sid VARCHAR(128) NOT NULL,
+    username VARCHAR(32) NOT NULL,
+    full_name VARCHAR(128) NOT NULL
 );
 ```  
   
@@ -55,8 +90,8 @@ CREATE TABLE software (
 ## New column in the table bound_user  
 ```sql
 ALTER TABLE bound_user
-ADD COLUMN last_software_id INT,
-ADD CONSTRAINT fk_bound_user_software FOREIGN KEY (last_software_id) REFERENCES software(id) ON DELETE SET NULL;
+ADD COLUMN last_host_user_id INT,
+ADD CONSTRAINT fk_bound_user_host_user FOREIGN KEY (last_host_user_id) REFERENCES host_user(id) ON DELETE SET NULL;
 ```  
   
   
