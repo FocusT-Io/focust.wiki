@@ -44,7 +44,8 @@ CREATE TABLE software (
     id SERIAL PRIMARY KEY,
     version VARCHAR(32) NOT NULL,
     host_unique_id VARCHAR(128) NOT NULL UNIQUE,
-    host_ip VARCHAR(32) NOT NULL,
+    host_ipv4 VARCHAR(32) NOT NULL,
+    host_ipv6 VARCHAR(32) NOT NULL,
     host_name VARCHAR(64) NOT NULL,
     time_zone_iana_id VARCHAR(64) NOT NULL
 );
