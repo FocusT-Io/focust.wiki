@@ -25,6 +25,7 @@ To understand currency codes: look https://www.iban.com/currency-codes
 ```sql  
 CREATE TABLE plan (
     id SERIAL PRIMARY KEY,
+    name VARCHAR(32) NOT NULL, -- for example 'basic'
     currency_code VARCHAR(8) NOT NULL,  -- https://www.iban.com/currency-codes
     current_price NUMERIC(10, 2) NOT NULL, -- 8 digits before and 2 digits after the decimal point
     current_price_with_action NUMERIC(10, 2) NOT NULL, -- Less or equal than current_price
