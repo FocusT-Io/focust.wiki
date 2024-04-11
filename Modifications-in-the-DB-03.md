@@ -47,7 +47,8 @@ CREATE TABLE software_version (
     major INT NOT NULL,
     minor INT NOT NULL,
     patch INT NOT NULL,
-    comment VARCHAR(128)
+    comment VARCHAR(128),
+    UNIQUE (major,minor,patch)
 );
 ```  
   
