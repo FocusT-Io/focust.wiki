@@ -101,7 +101,8 @@ CREATE TABLE host_user (
     host_id INT NOT NULL,
     last_used_software_id INT NOT NULL,
     is_network  BOOLEAN NOT NULL,
-    sid VARCHAR(128) NOT NULL,
+    user_sid VARCHAR(128),
+    user_id INT,
     username VARCHAR(32) NOT NULL,
     full_name VARCHAR(128) NOT NULL
 );
