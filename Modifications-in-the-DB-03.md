@@ -159,6 +159,7 @@ CHECK (
 CREATE TABLE software_version (
     id SERIAL PRIMARY KEY,
     file_path VARCHAR(1024) NOT NULL,
+    url_path VARCHAR(128) NOT NULL,
     expire_epoch  BIGINT NOT NULL
 );
 ```  
