@@ -48,17 +48,35 @@ CREATE TABLE software_version (
 ```  
   
   
-## table `host`  
+## table `os`  
 ```sql  
-CREATE TABLE host (
-    id SERIAL PRIMARY KEY,
-    unique_id VARCHAR(128) NOT NULL UNIQUE,
-    ipv4 VARCHAR(32) NOT NULL,
-    ipv6 VARCHAR(32) NOT NULL,
-    hostname VARCHAR(64) NOT NULL,
-    os INT NOT NULL, -- win_x64 = 1, macos = 2, deb_linux = 3
-    time_zone_iana_id VARCHAR(64) NOT NULL
+CREATE TABLE os (
+    id INT PRIMARY KEY,
+    name VARCHAR(32) NOT NULL UNIQUE
 );
+
+INSERT INTO os (id, name)
+VALUES
+  (1, 'win_x64'),
+  (2, 'macos'),
+  (3, 'deb_linux');
+```  
+  
+  
+## table `software_type`  
+```sql  
+CREATE TABLE software_type (
+    id INT PRIMARY KEY,
+    name VARCHAR(32) NOT NULL UNIQUE
+);
+
+INSERT INTO software_type (id, name)
+VALUES
+  (1, 'dev_version'),
+  (2, 'manual_login'),
+  (3, 'auto_login'),
+  (4, 'auto_login_minimal'),
+  (5, 'auto_login_hidden');
 ```  
   
   
@@ -67,8 +85,11 @@ CREATE TABLE host (
 CREATE TABLE software (
     id SERIAL PRIMARY KEY,
     version_id INT NOT NULL,
-    type INT NOT NULL  -- dev_version = 1, manual_login = 2, auto_login = 3, auto_login_minimal = 4, auto_login_hidden = 5
-    os INT NOT NULL, -- win_x64 = 1, macos = 2, deb_linux = 3
+    type_id INT NOT NULL, -- dev_version = 1, manual_login = 2, auto_login = 3, auto_login_minimal = 4, auto_login_hidden = 5
+    os_id INT NOT NULL, -- win_x64 = 1, macos = 2, deb_linux = 3
+    FOREIGN KEY (version_id) REFERENCES software_version(id),
+    FOREIGN KEY (type_id) REFERENCES software_type(id),
+    FOREIGN KEY (os_id) REFERENCES os(id)
 );
 ```  
   
