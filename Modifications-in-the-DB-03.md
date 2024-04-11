@@ -6,12 +6,12 @@
  5. Add the column `plan_id` that is reference to the table `plan` in the table `client`  
  6. Create table `software_version` (https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-software_version)   
  7. Create table `os` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-os)  
- 7. Create table `software` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-software)   
- 8. Add a column `last_software_id` to the table `bound_user`  (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#new-column-in-the-table-bound_user)   
- 9. Add table `platform_settings` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#platform_settings-table)   
- 10. Make sure that `record_type_initial` column of the table `employees_attendances_times` has the same check for values like `record_type` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#record_type_initial-check)  
- 11. Add a new column `restrict_dublicate` with the type BOOLEAN to the table `access_token`  
- 12. Remove the UNIQUE constraint (bound_user_id, login_type) and add instead a new UNIQUE constraint with the following values (bound_user_id, login_type, restrict_dublicate). This will help to have more than one login to the personal dashboard per employee.    
+ 8. Create table `software` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-software)   
+ 9. Add a column `last_software_id` to the table `bound_user`  (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#new-column-in-the-table-bound_user)   
+ 10. Add table `platform_settings` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#platform_settings-table)   
+ 11. Make sure that `record_type_initial` column of the table `employees_attendances_times` has the same check for values like `record_type` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#record_type_initial-check)  
+ 12. Add a new column `restrict_dublicate` with the type BOOLEAN to the table `access_token`  
+ 13. Remove the UNIQUE constraint (bound_user_id, login_type) and add instead a new UNIQUE constraint with the following values (bound_user_id, login_type, restrict_dublicate). This will help to have more than one login to the personal dashboard per employee.    
   
   
 ## More wishes (can be skipped for now)  
