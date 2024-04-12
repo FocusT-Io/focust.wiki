@@ -16,6 +16,7 @@
  15. Add a new column `restrict_dublicate` with the type BOOLEAN to the table `access_token`  
  16. Remove the UNIQUE constraint (bound_user_id, login_type) and add instead a new UNIQUE constraint with the following values (bound_user_id, login_type, restrict_dublicate). This will help to have more than one login to the personal dashboard per employee.    
  17. Add table `installer_url`  (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-installer_url)  
+ 18. Remove the `settings_id` column from the table `client`. Instead of this use `plan_id`->`settings_id`.  
   
   
 ## More wishes (can be skipped for now)  
