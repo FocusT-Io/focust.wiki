@@ -33,7 +33,7 @@
 ```  
   
   
-## 2007 -> Send log file    
+## 2007 -> Send current log file    
   
 ```js  
 {
@@ -44,6 +44,23 @@
     ], 
     data: {
         requestType: 2007
+    }
+}
+```  
+  
+  
+## 2008 -> Send log file with the date   
+  
+```js  
+{
+    recipients: [
+        {ua: 1436782, uc: "EH9e4oftyB52ET8"}, 
+        {ua: 1567322, uc: "e4BvMn2ygTqCbxM"}
+        {ua: 1657437, uc: "dmfZp8dKIFBb1S5"}
+    ], 
+    data: {
+        requestType: 2007,
+        date: "2024 Apr 12"
     }
 }
 ```  
