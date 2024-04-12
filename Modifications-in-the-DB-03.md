@@ -97,7 +97,8 @@ CREATE TABLE software (
     os_id INT NOT NULL, -- win_x64 = 1, macos = 2, deb_linux = 3
     FOREIGN KEY (version_id) REFERENCES software_version(id),
     FOREIGN KEY (type_id) REFERENCES software_type(id),
-    FOREIGN KEY (os_id) REFERENCES os(id)
+    FOREIGN KEY (os_id) REFERENCES os(id),
+    UNIQUE (version_id,type_id,os_id)
 );
 ```  
   
