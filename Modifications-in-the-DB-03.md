@@ -110,7 +110,7 @@ CREATE TABLE host (
     ipv4 VARCHAR(64) NOT NULL,
     ipv6 VARCHAR(64) NOT NULL,
     hostname VARCHAR(64) NOT NULL,
-    os_id INT,
+    os_id INT NOT NULL,
     time_zone_iana_id VARCHAR(64) NOT NULL,
     FOREIGN KEY (os_id) REFERENCES os(id)
 );
