@@ -175,7 +175,7 @@ CHECK (
   
 ## table `installer_url`  
 ```sql  
-CREATE TABLE software_version (
+CREATE TABLE installer_url (
     id SERIAL PRIMARY KEY,
     file_path VARCHAR(1024) NOT NULL,
     url_path VARCHAR(128) NOT NULL,
