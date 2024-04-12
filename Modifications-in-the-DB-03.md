@@ -3,7 +3,7 @@
  2. Add a new constraint in the table `employees_attendances_times` to have `app_full_id` NULL only for `record_type_initial` is 1 and 6 (offline and break) and for other values of `record_type_initial` the `app_full_id` is not null (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#add-new-constraint-for-the-table-employees_attendances_times).   
  3. Add new columns to the `settings` table with the names `max_idle_time` with the type BIGINT and `data_keep_duration_in_seconds` again with the type BIGINT (this column should not be nullable). When an employee is idle and more than `max_idle_time` time has elapsed then the system will do automatic lockout. Second filed is responsible for deleting old data.     
  4. Add new table `plan` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-plan)  
- 5. Add the column `plan_id` that is reference to the table `plan` in the table `client`  
+ 5. Add the column `plan_id` that is reference to the table `plan` in the table `client`. This column should not be nullable.    
  6. Create table `software_version` (https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-software_version)   
  7. Create table `os` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-os)  
  8. Create table `software_type` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-software_type)   
