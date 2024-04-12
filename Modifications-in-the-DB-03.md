@@ -31,6 +31,7 @@ To understand currency codes: look https://www.iban.com/currency-codes
 ```sql  
 CREATE TABLE plan (
     id SERIAL PRIMARY KEY,
+    duration_in_seconds BIGINT,
     name VARCHAR(32) NOT NULL, -- for example 'basic'
     currency_code VARCHAR(8) NOT NULL,  -- https://www.iban.com/currency-codes
     current_price NUMERIC(10, 2) NOT NULL, -- 8 digits before and 2 digits after the decimal point
@@ -180,3 +181,13 @@ CREATE TABLE software_version (
     expire_epoch  BIGINT NOT NULL
 );
 ```  
+  
+  
+## column `plan_id` in the table `client`  
+```sql
+ALTER TABLE client ADD COLUMN plan_id INT;
+
+ALTER TABLE client
+ADD CONSTRAINT fk_client_plan_id
+FOREIGN KEY (plan_id) REFERENCES plan(id) ON DELETE SET NULL;
+```
