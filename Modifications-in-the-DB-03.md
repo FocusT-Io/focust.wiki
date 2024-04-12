@@ -125,14 +125,12 @@ CREATE TABLE host_user (
     host_id INT NOT NULL,
     last_used_software_id INT NOT NULL,
     is_network  BOOLEAN NOT NULL,
-    user_sid VARCHAR(128),
-    user_id INT,
+    user_sid VARCHAR(128) NOT NULL,
     username VARCHAR(32) NOT NULL,
     full_name VARCHAR(128) NOT NULL,
     FOREIGN KEY (host_id) REFERENCES host(id),
     FOREIGN KEY (last_used_software_id) REFERENCES software(id),
-    UNIQUE (host_id, user_sid),
-    UNIQUE (host_id, user_id)
+    UNIQUE (host_id, user_sid)
 );
 ```  
   
