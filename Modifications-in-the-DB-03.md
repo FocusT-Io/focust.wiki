@@ -113,7 +113,9 @@ CREATE TABLE host (
     hostname VARCHAR(64) NOT NULL,
     os_id INT NOT NULL,
     time_zone_iana_id VARCHAR(64) NOT NULL,
-    FOREIGN KEY (os_id) REFERENCES os(id)
+    client_id INT,
+    FOREIGN KEY (os_id) REFERENCES os(id),
+    FOREIGN KEY (client_id) REFERENCES client(id)
 );
 ```  
   
@@ -128,8 +130,10 @@ CREATE TABLE host_user (
     user_sid VARCHAR(128) NOT NULL,
     username VARCHAR(32) NOT NULL,
     full_name VARCHAR(128) NOT NULL,
+    organization_id INT,
     FOREIGN KEY (host_id) REFERENCES host(id),
     FOREIGN KEY (last_used_software_id) REFERENCES software(id),
+    FOREIGN KEY (organization_id) REFERENCES organization(id),
     UNIQUE (host_id, user_sid)
 );
 ```  
