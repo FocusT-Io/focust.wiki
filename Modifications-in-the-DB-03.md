@@ -130,6 +130,7 @@ CREATE TABLE host_user (
     user_sid VARCHAR(128) NOT NULL,
     username VARCHAR(32) NOT NULL,
     full_name VARCHAR(128) NOT NULL,
+    last_apperance_epoch BIGINT NOT NULL,
     organization_id INT,
     FOREIGN KEY (host_id) REFERENCES host(id),
     FOREIGN KEY (last_used_software_id) REFERENCES software(id),
