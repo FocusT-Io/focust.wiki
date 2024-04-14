@@ -17,6 +17,7 @@
  16. Remove the UNIQUE constraint (bound_user_id, login_type) and add instead a new UNIQUE constraint with the following values (bound_user_id, login_type, restrict_dublicate). This will help to have more than one login to the personal dashboard per employee.    
  17. Add table `installer_url`  (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-03#table-installer_url)  
  18. Remove the `settings_id` column from the table `client`. Instead of this use `plan_id`->`settings_id`.  
+ 19. Create table `host_user_user_stat` (see: )  
   
   
 ## More wishes (can be skipped for now)  
@@ -186,6 +187,19 @@ CREATE TABLE installer_url (
     expire_epoch  BIGINT NOT NULL
 );
 ```  
+  
+  
+## table `host_user_user_stat`  
+```sql  
+CREATE TABLE host_user_user_stat (
+    id INT PRIMARY KEY,
+    host_user_id INT NOT NULL,
+    user_id INT NOT NULL,
+    last_apperance_epoch BIGINT NOT NULL,
+    FOREIGN KEY (host_user_id) REFERENCES host_user(id),
+    FOREIGN KEY (user_id) REFERENCES core_user(id),
+);
+```
   
   
 ## column `plan_id` in the table `client`  
