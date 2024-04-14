@@ -52,6 +52,8 @@ CREATE TABLE software_version (
     minor INT NOT NULL,
     patch INT NOT NULL,
     comment VARCHAR(128),
+    commit_hash VARCHAR(64),
+    note VARCHAR(64),
     UNIQUE (major,minor,patch)
 );
 ```  
