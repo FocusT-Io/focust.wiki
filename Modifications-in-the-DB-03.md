@@ -192,7 +192,7 @@ CREATE TABLE installer_url (
 ## table `host_user_user_stat`  
 ```sql  
 CREATE TABLE host_user_user_stat (
-    id INT PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     host_user_id INT NOT NULL,
     user_id INT NOT NULL,
     last_apperance_epoch BIGINT NOT NULL,
