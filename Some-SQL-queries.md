@@ -43,4 +43,10 @@ join bound_user on bound_user.user_id=core_user.id
 join organization on organization.id=bound_user.organization_id
 join client on client.id=organization.client_id
 where client.id=24 and bound_user.last_host_user_id is not null;
+```  
+  
+  
+## Users with different SIDs  
+```sql
+select * from host_user;
 ```
