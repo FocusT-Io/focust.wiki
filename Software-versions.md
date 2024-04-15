@@ -1,0 +1,1 @@
+Odd versions are development versions and even versions are release versions
