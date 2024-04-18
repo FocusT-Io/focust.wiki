@@ -64,8 +64,8 @@ SELECT ROW_NUMBER() OVER (ORDER BY core_user.id) AS num,
     CASE
         WHEN core_user.is_auto_register = false THEN core_user.email
         ELSE 'autoregistered'
-    END AS email
-    to_timestamp(host_user_user_stat.last_apperance_epoch),
+    END AS email,
+    to_timestamp(host_user_user_stat.last_apperance_epoch) AS last_appearance
 FROM host_user
 JOIN host_user_user_stat ON host_user_user_stat.host_user_id = host_user.id
 JOIN core_user ON core_user.id = host_user_user_stat.user_id
