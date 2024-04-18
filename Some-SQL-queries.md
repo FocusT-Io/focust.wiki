@@ -56,7 +56,7 @@ select * from host_user;
 ```sql
 SELECT ROW_NUMBER() OVER (ORDER BY core_user.id) AS num,
     core_user.id AS user_id,
-    host_user.id AS host_user_id, 
+    host_user.id AS huser_id, 
     host_user.username AS host_username, 
     core_user.first_name, 
     core_user.last_name,
@@ -65,6 +65,7 @@ SELECT ROW_NUMBER() OVER (ORDER BY core_user.id) AS num,
         WHEN core_user.is_auto_register = false THEN core_user.email
         ELSE 'autoregistered'
     END AS email
+    to_timestamp(host_user_user_stat.last_apperance_epoch),
 FROM host_user
 JOIN host_user_user_stat ON host_user_user_stat.host_user_id = host_user.id
 JOIN core_user ON core_user.id = host_user_user_stat.user_id
