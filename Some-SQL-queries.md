@@ -50,3 +50,24 @@ where client.id=24 and bound_user.last_host_user_id is not null;
 ```sql
 select * from host_user;
 ```
+  
+  
+## List of users with normal software 
+```sql
+SELECT ROW_NUMBER() OVER (ORDER BY core_user.id) AS num,
+       host_user.id AS host_user_id, 
+       core_user.id AS user_id, 
+       host.hostname, 
+       host_user.username AS host_username, 
+       core_user.first_name, 
+       core_user.last_name,
+       CASE
+           WHEN core_user.is_auto_register = false THEN core_user.email
+           ELSE 'autoregistered'
+       END AS email
+FROM host_user
+JOIN host_user_user_stat ON host_user_user_stat.host_user_id = host_user.id
+JOIN core_user ON core_user.id = host_user_user_stat.user_id
+JOIN host ON host.id = host_user.host_id
+ORDER BY core_user.id;
+```
