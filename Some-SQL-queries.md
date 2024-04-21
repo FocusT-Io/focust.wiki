@@ -72,3 +72,30 @@ JOIN core_user ON core_user.id = host_user_user_stat.user_id
 JOIN host ON host.id = host_user.host_id
 ORDER BY core_user.id;
 ```
+  
+  
+## List of software to be updated  
+```sql
+SELECT
+    cu.first_name,
+    cu.last_name,
+    cu.is_auto_register,
+    COALESCE(sv.major || '.' || sv.minor || '.' || sv.patch, 'Not Available') AS "soft version"
+FROM
+    core_user cu
+JOIN
+    bound_user bu ON bu.user_id = cu.id
+JOIN
+    organization org ON org.id = bu.organization_id
+JOIN
+    client cl ON cl.id = org.client_id
+LEFT JOIN
+    host_user hu ON hu.id = (SELECT host_user_id FROM host_user_user_stat WHERE user_id = cu.id ORDER BY last_apperance_epoch DESC LIMIT 1)
+LEFT JOIN
+    software sw ON sw.id = hu.last_used_software_id
+LEFT JOIN
+    software_version sv ON sv.id = sw.version_id
+WHERE
+    cl.id = 24
+    AND (sv.major IS NULL OR (sv.major || '.' || sv.minor || '.' || sv.patch < '9.0.30'));
+```
