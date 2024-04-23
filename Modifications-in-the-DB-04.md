@@ -1,2 +1,2 @@
 ## Summary  
- 1. Add a new column `username` in the table `core_user`  
+ 1. Column `title` of the table `app` should be unique.  
