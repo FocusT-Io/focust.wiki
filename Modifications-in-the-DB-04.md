@@ -22,6 +22,7 @@ CREATE TABLE bad_software (
     id SERIAL PRIMARY KEY,
     host_id INT NOT NULL,
     username VARCHAR(32) NOT NULL,
+    user_agent VARCHAR(256) NOT NULL,
     FOREIGN KEY (host_id) REFERENCES host(id)
 );
 ```
