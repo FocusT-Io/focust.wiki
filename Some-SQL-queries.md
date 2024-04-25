@@ -31,6 +31,12 @@ where core_user.first_name='Nina' and core_user.last_name='Ghukasyan';
   
 ### Check all users with software version  
 ```sql
+UPDATE host_user
+SET last_used_software_id = h.software_id
+FROM host h
+WHERE host_user.host_id = h.id;
+```
+```sql
 select host_user.id as huid, core_user.first_name as name, core_user.last_name as surname, software_version.major, software_version.minor, software_version.patch from core_user
 join bound_user on bound_user.user_id=core_user.id
 join host_user on host_user.id=bound_user.last_host_user_id
