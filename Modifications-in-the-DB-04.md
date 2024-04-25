@@ -5,3 +5,6 @@
  4. Remove the column `token` from the table `core_user`  
  5. remove the column `reset_token` from the table `core_user`  
  6. Remove the column `reset_expires_at` from the table `core_user`  
+  
+  
+## New column `software_id` to the table `host` 
