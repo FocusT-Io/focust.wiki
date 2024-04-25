@@ -88,6 +88,11 @@ ORDER BY core_user.id;
   
 ## List of software to be updated  
 ```sql
+select host.hostname, bad_software.username, bad_software.user_agent, to_timestamp(bad_software.last_access) as lastAccess
+from host
+join bad_software on bad_software.host_id=host.id;
+```
+```sql
 SELECT
     cu.first_name,
     cu.last_name,
