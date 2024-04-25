@@ -7,4 +7,9 @@
  6. Remove the column `reset_expires_at` from the table `core_user`  
   
   
-## New column `software_id` to the table `host` 
+## New column `software_id` to the table `host`  
+```sql
+ALTER TABLE host
+ADD COLUMN software_id INT,
+ADD CONSTRAINT fk_host_software FOREIGN KEY (software_id) REFERENCES software(id) ON DELETE SET NULL;
+```
