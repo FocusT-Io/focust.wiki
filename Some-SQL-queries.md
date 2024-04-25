@@ -20,10 +20,10 @@ HAVING
     COUNT(*) > 1;
 ```
 ```sql
-select core_user.id as uid, bound_user.id as buid, core_user.is_auto_register
+select core_user.id as uid, bound_user.id as buid, core_user.is_auto_register, core_user.email
 from core_user
 join bound_user on bound_user.user_id=core_user.id
-where core_user.first_name='Bagrat' and core_user.last_name='Matinyan';
+where core_user.first_name='Nina' and core_user.last_name='Ghukasyan';
 ```
   
   
