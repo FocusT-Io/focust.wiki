@@ -37,10 +37,15 @@ FROM host h
 WHERE host_user.host_id = h.id;
 ```
 ```sql
-select host_user.id as huid, core_user.first_name as name, core_user.last_name as surname, software_version.major, software_version.minor, software_version.patch from core_user
+select 
+    host_user.id as huid, core_user.first_name as name, 
+    core_user.last_name as surname, software_version.major, 
+    software_version.minor, software_version.patch 
+from core_user
 join bound_user on bound_user.user_id=core_user.id
 join host_user on host_user.id=bound_user.last_host_user_id
-join software on software.id=host_user.last_used_software_id
+join host on host.id=host_user.host_id
+join software on software.id=host.software_id
 join software_version on software_version.id=software.version_id
 join organization on organization.id=bound_user.organization_id
 join client on client.id=organization.client_id
