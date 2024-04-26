@@ -104,6 +104,7 @@ SELECT
     cu.first_name,
     cu.last_name,
     cu.is_auto_register,
+    host.hostname,
     COALESCE(sv.major || '.' || sv.minor || '.' || sv.patch, 'Not Available') AS "soft version"
 FROM
     core_user cu
