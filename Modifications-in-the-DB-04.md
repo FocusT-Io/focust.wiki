@@ -32,3 +32,43 @@ CREATE TABLE bad_software (
     UNIQUE (host_id, username)
 );
 ```
+  
+  
+## Creating new `bound_user` 
+ 1. start transaction  
+ 2. Remove not null constraint for `current_attendance_time_id` of the `bound_user`  
+ 3. Create a new `bound_user` with null `current_attendance_time_id`  
+ 4. Create new `employees_attendances_times` fro this bound_user  
+ 5. set `current_attendance_time_id` of the recently created bound user to the id of recently created `employees_attendances_times`  
+ 6. Again set not null constraint for `current_attendance_time_id` of the `bound_user`  
+ 7. commit the transaction   
+```sql
+-- Start the transaction
+BEGIN;
+
+-- 1. Temporarily remove the NOT NULL constraint from `current_attendance_time_id` in `bound_user`
+ALTER TABLE bound_user ALTER COLUMN current_attendance_time_id DROP NOT NULL;
+
+-- 2. Insert a new row into `bound_user` with `current_attendance_time_id` as NULL
+--    Note: Replace the values in the VALUES list with the actual data you want to insert.
+INSERT INTO bound_user (organization_id, user_id, color, created_at, updated_at)
+VALUES (your_org_id, your_user_id, 'your_color', NOW(), NOW())
+RETURNING id INTO new_bound_user_id;
+
+-- 3. Create a new entry in `employees_attendances_times` for this new bound user
+--    Again, replace placeholders with actual data needed for your setup.
+INSERT INTO employees_attendances_times (employee_id, epoch_time_in_sec, record_type, end_time, record_type_initial)
+VALUES (new_bound_user_id, your_epoch_time_in_sec, your_record_type, your_end_time, your_record_type_initial)
+RETURNING id INTO new_attendance_time_id;
+
+-- 4. Update the `current_attendance_time_id` in `bound_user` with the new `employees_attendances_times` id
+UPDATE bound_user
+SET current_attendance_time_id = new_attendance_time_id
+WHERE id = new_bound_user_id;
+
+-- 5. Reapply the NOT NULL constraint to `current_attendance_time_id` in `bound_user`
+ALTER TABLE bound_user ALTER COLUMN current_attendance_time_id SET NOT NULL;
+
+-- 6. Commit the transaction
+COMMIT;
+```
