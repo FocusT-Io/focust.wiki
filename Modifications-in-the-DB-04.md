@@ -6,6 +6,10 @@
  5. Remove the column `token` from the table `core_user`  
  6. remove the column `reset_token` from the table `core_user`  
  7. Remove the column `reset_expires_at` from the table `core_user`  
+ 8. Remove the table `ll_ft_test04` (I think this was used by me for some tests, so remove should be safe)  
+ 9. Remove the table `ll_notifier` (I think this was used by me for some tests, so remove should be safe)  
+ 10. Remove the table `not_implemented`  
+ 11. Remove the column `access_token_id` from the table `bound_user`  
   
   
 ## New column `software_id` to the table `host`  
