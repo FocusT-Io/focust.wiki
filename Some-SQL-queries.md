@@ -93,7 +93,9 @@ ORDER BY core_user.id;
   
 ## List of software to be updated  
 ```sql
-select host.hostname, bad_software.username, bad_software.user_agent, to_timestamp(bad_software.last_access) as lastAccess
+select 
+    host.hostname, bad_software.username, 
+    bad_software.user_agent, to_timestamp(bad_software.last_access) as lastAccess
 from host
 join bad_software on bad_software.host_id=host.id;
 ```
@@ -114,7 +116,9 @@ JOIN
 LEFT JOIN
     host_user hu ON hu.id = (SELECT host_user_id FROM host_user_user_stat WHERE user_id = cu.id ORDER BY last_apperance_epoch DESC LIMIT 1)
 LEFT JOIN
-    software sw ON sw.id = hu.last_used_software_id
+    host ON host.id=hu.host_id
+LEFT JOIN
+    software sw ON sw.id = host.software_id
 LEFT JOIN
     software_version sv ON sv.id = sw.version_id
 WHERE
