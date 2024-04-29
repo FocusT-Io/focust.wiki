@@ -179,7 +179,7 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
 ```  
   
   
-## 111 -> Vector notification  
+## Vector notification  
 ```js 
 {
     recipients: [
