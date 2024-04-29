@@ -57,7 +57,7 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
         {ua: 1657437, uc: "dmfZp8dKIFBb1S5"}
     ], 
     data: {
-        requestType: 100,   # Let's assume that 100 means a new bound user goes online  
+        requestType: 102,   # Let's assume that 102 means new app by employee  
         boundUserId: 3,     # Here we should provide information, that the frontend can find ...  
         attendanceStatus: 2,  # values are in the range [1,7], 2 means productive
         app: {
