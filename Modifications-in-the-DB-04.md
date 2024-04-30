@@ -74,4 +74,12 @@ ALTER TABLE bound_user ALTER COLUMN current_attendance_time_id SET NOT NULL;
 
 -- 6. Commit the transaction
 COMMIT;
+```  
+  
+  
+## Make the columns `type`, `app_id`, `organization_id` unique   
+```sql
+ALTER TABLE public.notifications
+ADD CONSTRAINT unique_type_app_org_is_confirmed
+UNIQUE (type, app_id, organization_id,is_confirmed);
 ```
