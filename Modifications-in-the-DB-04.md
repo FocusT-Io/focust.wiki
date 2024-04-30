@@ -12,6 +12,7 @@
  11. Remove the column `access_token_id` from the table `bound_user`  
  12. There should be no null constraint for the column `current_attendance_time_id` of the table `bound_user`. This will lead to difficulty in creating a new bound_user. To create new bound_user, please follow this steps (https://github.com/focustm/focust/wiki/Modifications-in-the-DB-04#creating-new-bound_user), or make REST call to ``https://api.focust.io:1443/`` server for creation.  
  13. The column `noty_client_address` of the table `access_token` should have the type `BIGINGT` instead of `INT`  
+ 14. Make the columns `type`, `app_id`, `organization_id` unique  
   
   
 ## New column `software_id` to the table `host`  
