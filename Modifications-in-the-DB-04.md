@@ -79,7 +79,7 @@ COMMIT;
   
 ## Make the columns `type`, `app_id`, `organization_id`, `is_confirmed` unique     
 ```sql
-ALTER TABLE public.notifications
+ALTER TABLE notifications
 ADD CONSTRAINT unique_type_app_org_is_confirmed
 UNIQUE (type, app_id, organization_id,is_confirmed);
 ```
