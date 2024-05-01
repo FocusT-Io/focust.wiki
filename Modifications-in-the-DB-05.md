@@ -1,2 +1,2 @@
 ## Summary 
- 1. Create table notification_read_status. Columns read_epoch bigint, user_id int, notification_id int
+ 1. Create table `notification_read_status`. Columns read_epoch bigint, user_id int, notification_id int
