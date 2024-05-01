@@ -1,5 +1,5 @@
 ## Summary 
- 1. Create table `notification_read_status`    
+ 1. Create table `notification_read_status` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-05#create-table-notification_read_status)     
   
   
 ## Create table `notification_read_status`  
