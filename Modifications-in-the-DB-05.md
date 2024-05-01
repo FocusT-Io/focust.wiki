@@ -1,2 +1,16 @@
 ## Summary 
- 1. Create table `notification_read_status`. Columns read_epoch bigint, user_id int, notification_id int
+ 1. Create table `notification_read_status`    
+  
+  
+## Create table `notification_read_status`  
+```sql
+CREATE TABLE bad_software (
+    id SERIAL PRIMARY KEY,
+    notification_id INT NOT NULL,
+    user_id INT NOT NULL,
+    read_epoch BIGINT,
+    FOREIGN KEY (notification_id) REFERENCES notifications(id),
+    FOREIGN KEY (user_id) REFERENCES core_user(id),
+    UNIQUE (notification_id, user_id)
+);
+```
