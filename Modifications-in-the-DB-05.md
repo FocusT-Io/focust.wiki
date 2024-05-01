@@ -4,7 +4,7 @@
   
 ## Create table `notification_read_status`  
 ```sql
-CREATE TABLE bad_software (
+CREATE TABLE notification_read_status (
     id SERIAL PRIMARY KEY,
     notification_id INT NOT NULL,
     user_id INT NOT NULL,
