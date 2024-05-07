@@ -12,30 +12,19 @@ ADD CONSTRAINT fk_screenshot_app_full_id FOREIGN KEY (app_full_id) REFERENCES ap
   
 #### Fill the column  
 ```sql
-WITH screenshots AS (
-    SELECT *
-    FROM screenshot
-)
-UPDATE screenshots
-SET app_full_id = COALESCE(
-    (
-        SELECT e.employee_id
-        FROM employees_attendances_times e
-        JOIN bound_user b ON e.employee_id = b.id
-        WHERE b.id = screenshots.bound_user_id
-        AND EXTRACT(EPOCH FROM TIMESTAMP screenshot.date) BETWEEN e.epoch_time_in_sec AND e.end_time
-        LIMIT 1
-    ),
-    3840  -- Set to 3840 if no corresponding app_full_id is found
+UPDATE screenshot SET app_full_id = (
+    SELECT e.app_full_id
+    FROM employees_attendances_times e
+    WHERE e.employee_id = screenshot.bound_user_id
+      AND EXTRACT(EPOCH FROM screenshot.date) >= e.epoch_time_in_sec
+      AND EXTRACT(EPOCH FROM screenshot.date) <= e.end_time
+    LIMIT 1  -- Limits to the first found record if multiple are possible
 )
 WHERE EXISTS (
     SELECT 1
-    FROM (
-        SELECT *
-        FROM employees_attendances_times e
-        JOIN bound_user b ON e.employee_id = b.id
-    ) AS subquery
-    WHERE subquery.id = screenshots.bound_user_id
-    AND EXTRACT(EPOCH FROM TIMESTAMP screenshot.date) BETWEEN subquery.epoch_time_in_sec AND subquery.end_time
+    FROM employees_attendances_times e
+    WHERE e.employee_id = screenshot.bound_user_id
+      AND EXTRACT(EPOCH FROM screenshot.date) >= e.epoch_time_in_sec
+      AND EXTRACT(EPOCH FROM screenshot.date) <= e.end_time
 );
 ```
