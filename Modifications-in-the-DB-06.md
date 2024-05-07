@@ -28,3 +28,8 @@ WHERE EXISTS (
       AND EXTRACT(EPOCH FROM screenshot.date) <= e.end_time
 );
 ```
+```sql
+UPDATE screenshot
+SET app_full_id = 3840
+WHERE app_full_id IS NULL;
+```
