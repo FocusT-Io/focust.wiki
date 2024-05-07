@@ -1,5 +1,5 @@
 ## Summary  
- 1. Add a new column `app_full_id` to the table `screenshot`  
+ 1. Add a new column `app_full_id` to the table `screenshot` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-06#add-a-new-column-app_full_id-to-the-table-screenshot)    
   
   
 ## Add a new column `app_full_id` to the table `screenshot`  
