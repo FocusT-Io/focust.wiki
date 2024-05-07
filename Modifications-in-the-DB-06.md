@@ -32,4 +32,10 @@ WHERE EXISTS (
 UPDATE screenshot
 SET app_full_id = 3840  -- this is fictive app with the name 'unknown'
 WHERE app_full_id IS NULL;
+```  
+  
+#### Make column not nulable  
+```sql
+ALTER TABLE screenshot
+ALTER COLUMN app_full_id SET NOT NULL;
 ```
