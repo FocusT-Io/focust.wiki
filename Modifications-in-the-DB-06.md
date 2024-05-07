@@ -3,8 +3,31 @@
   
   
 ## Add a new column `app_full_id` to the table `screenshot`  
+#### add the column  
 ```sql
 ALTER TABLE screenshot
 ADD COLUMN app_full_id INT,
 ADD CONSTRAINT fk_screenshot_app_full_id FOREIGN KEY (app_full_id) REFERENCES app_full(id) ON DELETE SET NULL;
+```  
+  
+#### Fill the column  
+```sql
+UPDATE screenshot
+SET app_full_id = COALESCE(
+    (
+        SELECT e.employee_id
+        FROM employees_attendances_times e
+        JOIN bound_user b ON e.employee_id = b.id
+        WHERE b.bound_user_id = screenshot.bound_user_id
+        AND screenshot.date BETWEEN TO_TIMESTAMP(e.epoch_time_in_sec) AND TO_TIMESTAMP(e.end_time)
+    ),
+    3840  -- Set to 3840 if no corresponding app_full_id is found
+)
+WHERE EXISTS (
+    SELECT 1
+    FROM employees_attendances_times e
+    JOIN bound_user b ON e.employee_id = b.id
+    WHERE b.bound_user_id = screenshot.bound_user_id
+    AND screenshot.date BETWEEN TO_TIMESTAMP(e.epoch_time_in_sec) AND TO_TIMESTAMP(e.end_time)
+);
 ```
