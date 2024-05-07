@@ -36,6 +36,6 @@ WHERE EXISTS (
         JOIN bound_user b ON e.employee_id = b.id
     ) AS subquery
     WHERE subquery.id = screenshots.bound_user_id
-    AND EXTRACT(EPOCH FROM TIMESTAMP screenshots.date) BETWEEN subquery.epoch_time_in_sec AND subquery.end_time
+    AND EXTRACT(EPOCH FROM TIMESTAMP screenshot.date) BETWEEN subquery.epoch_time_in_sec AND subquery.end_time
 );
 ```
