@@ -30,6 +30,6 @@ WHERE EXISTS (
 ```
 ```sql
 UPDATE screenshot
-SET app_full_id = 3840
+SET app_full_id = 3840  -- this is fictive app with the name 'unknown'
 WHERE app_full_id IS NULL;
 ```
