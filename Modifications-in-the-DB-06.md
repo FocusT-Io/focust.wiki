@@ -19,7 +19,7 @@ SET app_full_id = COALESCE(
         FROM employees_attendances_times e
         JOIN bound_user b ON e.employee_id = b.id
         WHERE b.id = screenshot.bound_user_id
-        AND screenshot.date BETWEEN TO_TIMESTAMP(e.epoch_time_in_sec) AND TO_TIMESTAMP(e.end_time)
+        AND EXTRACT(EPOCH FROM TIMESTAMP screenshot.date) BETWEEN e.epoch_time_in_sec AND e.end_time
         LIMIT 1
     ),
     3840  -- Set to 3840 if no corresponding app_full_id is found
@@ -29,6 +29,6 @@ WHERE EXISTS (
     FROM employees_attendances_times e
     JOIN bound_user b ON e.employee_id = b.id
     WHERE b.id = screenshot.bound_user_id
-    AND screenshot.date BETWEEN TO_TIMESTAMP(e.epoch_time_in_sec) AND TO_TIMESTAMP(e.end_time)
+    AND EXTRACT(EPOCH FROM TIMESTAMP screenshot.date) BETWEEN e.epoch_time_in_sec AND e.end_time
 );
 ```
