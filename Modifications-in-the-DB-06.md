@@ -26,9 +26,12 @@ SET app_full_id = COALESCE(
 )
 WHERE EXISTS (
     SELECT 1
-    FROM employees_attendances_times e
-    JOIN bound_user b ON e.employee_id = b.id
-    WHERE b.id = screenshot.bound_user_id
-    AND EXTRACT(EPOCH FROM TIMESTAMP screenshot.date) BETWEEN e.epoch_time_in_sec AND e.end_time
+    FROM (
+        SELECT *
+        FROM employees_attendances_times e
+        JOIN bound_user b ON e.employee_id = b.id
+    ) AS subquery
+    WHERE subquery.id = screenshot.bound_user_id
+    AND EXTRACT(EPOCH FROM TIMESTAMP screenshot.date) BETWEEN subquery.epoch_time_in_sec AND subquery.end_time
 );
 ```
