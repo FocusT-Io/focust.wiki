@@ -6,14 +6,14 @@
 #### add the column  
 ```sql
 ALTER TABLE screenshot
-ADD COLUMN app_full_id INT,
-ADD CONSTRAINT fk_screenshot_app_full_id FOREIGN KEY (app_full_id) REFERENCES app_full(id) ON DELETE SET NULL;
+ADD COLUMN attendance_id INT,
+ADD CONSTRAINT fk_screenshot_employees_attendances_times_id FOREIGN KEY (attendance_id) REFERENCES employees_attendances_times(id) ON DELETE SET NULL;
 ```  
   
 #### Fill the column  
 ```sql
-UPDATE screenshot SET app_full_id = (
-    SELECT e.app_full_id
+UPDATE screenshot SET attendance_id = (
+    SELECT e.id
     FROM employees_attendances_times e
     WHERE e.employee_id = screenshot.bound_user_id
       AND EXTRACT(EPOCH FROM screenshot.date) >= e.epoch_time_in_sec
