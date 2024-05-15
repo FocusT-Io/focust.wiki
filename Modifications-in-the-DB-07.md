@@ -29,13 +29,12 @@ WHERE EXISTS (
 );
 ```
 ```sql
-UPDATE screenshot
-SET app_full_id = 3840  -- this is fictive app with the name 'unknown'
-WHERE app_full_id IS NULL;
+DELETE FROM screenshot
+WHERE attendance_id IS NULL;
 ```  
   
 #### Make column not nulable  
 ```sql
 ALTER TABLE screenshot
-ALTER COLUMN app_full_id SET NOT NULL;
+ALTER COLUMN attendance_id SET NOT NULL;
 ```
