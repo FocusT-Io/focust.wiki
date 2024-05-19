@@ -11,7 +11,8 @@ CREATE TABLE partner (
     title VARCHAR(120) NOT NULL,
     add_client_url VARCHAR(256) NOT NULL,
     partners_interest_percentage SMALLINT NOT NULL,
-    UNIQUE (title)
+    UNIQUE (title),
+    UNIQUE (add_client_url)
 );
 ```  
   
