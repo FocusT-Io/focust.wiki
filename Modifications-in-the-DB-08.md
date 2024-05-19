@@ -1,6 +1,7 @@
 ## Summary  
  1. Add a new table `partner`  
  2. Add a new table `partner_role`  
+ 3. Add a new column `partner_id` in the table `client` that will be a reference to the table `partner`  
   
   
 ## 1. Add a new table `partner`  
@@ -25,4 +26,12 @@ CREATE TABLE partner_role (
     FOREIGN KEY (user_id) REFERENCES core_user(id),
     UNIQUE (partner_id, user_id)
 );
+```  
+  
+  
+## 3. Add a new column `partner_id` in the table `client` that will be a reference to the table `partner`  
+```sql  
+ALTER TABLE client
+ADD COLUMN partner_id INT,
+ADD CONSTRAINT fk_client_partner_id FOREIGN KEY (partner_id) REFERENCES partner(id) ON DELETE SET NULL;
 ```
