@@ -1,5 +1,5 @@
 ## Summary  
- 1. Add a new column `client_id` in the table `core_user`.   
+ 1. Add a new column `client_id` in the table `core_user`. See: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-09#1-add-a-new-column-client_id-in-the-table-core_user   
   
   
 ## 1. Add a new column `client_id` in the table `core_user`  
