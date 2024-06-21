@@ -32,5 +32,6 @@ Important is that these codes should never change. We can add new codes but alwa
 ```js
 1. ask_for_manual_time
 2. reply_to_manual_time
-3. new_app_for_organization
+3. new_app_for_organization  
+4. app rated  
 ```  
