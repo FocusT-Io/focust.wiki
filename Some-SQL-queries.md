@@ -13,7 +13,7 @@ JOIN
 JOIN
     client ON client.id = organization.client_id
 WHERE
-    client.id = 24
+    client.id = 24 AND core_user.is_auto_register = true
 GROUP BY
     core_user.first_name, core_user.last_name
 HAVING
