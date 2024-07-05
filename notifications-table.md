@@ -36,3 +36,6 @@ Important is that these codes should never change. We can add new codes but alwa
 4. app rated  
 5. blacklisted application is used  
 ```  
+  
+  
+## notification about blacklisted application  
