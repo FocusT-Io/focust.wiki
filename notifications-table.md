@@ -34,4 +34,5 @@ Important is that these codes should never change. We can add new codes but alwa
 2. reply_to_manual_time
 3. new_app_for_organization  
 4. app rated  
+5. blacklisted application is used  
 ```  
