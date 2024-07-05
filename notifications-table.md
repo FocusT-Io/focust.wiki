@@ -35,7 +35,31 @@ Important is that these codes should never change. We can add new codes but alwa
 3. new_app_for_organization  
 4. app rated  
 5. blacklisted application is used  
+6. Reply to blackisted app used notification
 ```  
   
   
 ## notification about blacklisted application  
+  
+#### What we will have in the DB  
+```js
+type=5,
+app_id= 11,   // let's assume that this is youtube
+employee_id=3, // this is me
+creation_epoch=1720159821,
+content='employee Davit Kalantaryan used youtube - amot iran'
+is_confirmed=false
+```
+  
+#### Reply notification  
+```js
+type=6, 
+related_notification_id=14,
+employee_id=3,
+user_id=1,
+creation_epoch=1720259821,
+content='akanjner@ dgel em'
+is_confirmed=true
+```  
+  
+@ArmenVardanyan, @armansargsyan, ես մտածում եմ, եթե `related_notification_id` null չի, ուրեմն confirmed notification է, դաժե եթե պատահմամբ `is_confirmen` false ենք թողել
