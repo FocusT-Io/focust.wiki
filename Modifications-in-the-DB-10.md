@@ -1,6 +1,6 @@
 ## Summary  
  1. Change the ranges for the columns `record_type` and `record_type_initial` in the table `employees_attendances_times`. See: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-10#1-change-the-ranges-for-the-columns-record_type-and-record_type_initial-in-the-table-employees_attendances_times   
- 2. Add field `is_software_visible` in the table `settings`  
+ 2. Add the field `is_software_visible` in the table `settings`  
   
   
 ## 1. Change the ranges for the columns `record_type` and `record_type_initial` in the table `employees_attendances_times`  
@@ -21,3 +21,9 @@ ADD CONSTRAINT employees_attendance_transitions_record_type_check CHECK (record_
 ALTER TABLE employees_attendances_times
 ADD CONSTRAINT record_type_initial_check CHECK (record_type_initial >= 1 AND record_type_initial <= 11);
 ```  
+  
+  
+## 2. Add the field `is_software_visible` in the table `settings`   
+  
+```sql
+```
