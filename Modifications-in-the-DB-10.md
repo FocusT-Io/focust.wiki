@@ -1,5 +1,6 @@
 ## Summary  
- 1. Change the ranges for the columns `record_type` and `record_type_initial` in the table `employees_attendances_times`. See: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-10#1-change-the-ranges-for-the-columns-record_type-and-record_type_initial-in-the-table-employees_attendances_times     
+ 1. Change the ranges for the columns `record_type` and `record_type_initial` in the table `employees_attendances_times`. See: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-10#1-change-the-ranges-for-the-columns-record_type-and-record_type_initial-in-the-table-employees_attendances_times   
+ 2. Add field `is_software_visible` in the table `settings`  
   
   
 ## 1. Change the ranges for the columns `record_type` and `record_type_initial` in the table `employees_attendances_times`  
