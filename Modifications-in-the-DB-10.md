@@ -26,4 +26,6 @@ ADD CONSTRAINT record_type_initial_check CHECK (record_type_initial >= 1 AND rec
 ## 2. Add the field `is_software_visible` in the table `settings`   
   
 ```sql
+ALTER TABLE settings
+ADD COLUMN is_software_visible boolean;
 ```
