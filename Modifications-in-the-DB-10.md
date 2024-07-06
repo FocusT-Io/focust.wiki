@@ -1,0 +1,22 @@
+## Summary  
+ 1. Change the ranges for the columns `record_type` and `record_type_initial` in the table `employees_attendances_times`. See: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-09#1-add-a-new-column-client_id-in-the-table-core_user   
+  
+  
+## 1. Change the ranges for the columns `record_type` and `record_type_initial` in the table `employees_attendances_times`  
+  
+#### Introduction  
+we need to have [1-11]   instead of [1-7]
+  
+#### sql  
+```sql  
+-- Drop the existing check constraints
+ALTER TABLE employees_attendances_times DROP CONSTRAINT employees_attendance_transitions_record_type_check;
+ALTER TABLE employees_attendances_times DROP CONSTRAINT record_type_initial_check;
+
+-- Add the new check constraints
+ALTER TABLE employees_attendances_times
+ADD CONSTRAINT employees_attendance_transitions_record_type_check CHECK (record_type >= 1 AND record_type <= 11);
+
+ALTER TABLE employees_attendances_times
+ADD CONSTRAINT record_type_initial_check CHECK (record_type_initial >= 1 AND record_type_initial <= 11);
+```  
