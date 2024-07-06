@@ -59,8 +59,26 @@
         {ua: 1657437, uc: "dmfZp8dKIFBb1S5"}
     ], 
     data: {
-        requestType: 2007,
+        requestType: 2008,
         date: "2024 Apr 12"
+    }
+}
+```  
+
+## 2009 -> New employee settings     
+  
+```js  
+{
+    recipients: [
+        {ua: 1436782, uc: "EH9e4oftyB52ET8"}, 
+        {ua: 1567322, uc: "e4BvMn2ygTqCbxM"}
+        {ua: 1657437, uc: "dmfZp8dKIFBb1S5"}
+    ], 
+    data: {
+        requestType: 2009,
+        //
+        break_time: 3600,
+        idle_time: 180
     }
 }
 ```  
