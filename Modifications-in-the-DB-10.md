@@ -1,7 +1,7 @@
 ## Summary  
  1. Change the ranges for the columns `record_type` and `record_type_initial` in the table `employees_attendances_times`. See: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-10#1-change-the-ranges-for-the-columns-record_type-and-record_type_initial-in-the-table-employees_attendances_times   
  2. Add the field `is_software_visible` in the table `settings`. See: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-10#2-add-the-field-is_software_visible-in-the-table-settings   
- 3. Add a new `BIGINT` field `creation_epoch` in the table `screenshot` this will be a replacement of the field `date`.   
+ 3. Add a new `BIGINT` field `creation_epoch` in the table `screenshot` this will be a replacement for the field `date`.   
   
   
 ## 1. Change the ranges for the columns `record_type` and `record_type_initial` in the table `employees_attendances_times`  
