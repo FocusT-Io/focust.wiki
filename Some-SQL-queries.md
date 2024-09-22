@@ -38,7 +38,7 @@ WHERE host_user.host_id = h.id;
 ```
 ```sql
 select 
-    host_user.id as huid, core_user.first_name as name, 
+    host_user.id as huid, host.hostname, core_user.first_name as name, 
     core_user.last_name as surname, software_version.major, 
     software_version.minor, software_version.patch 
 from core_user
