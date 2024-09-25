@@ -3,8 +3,8 @@ We should add 5 fields to the table `employee_activities`. The fields are the fo
   
   
 ## Summary  
- 1. Add field (column) `fakeactivities`  
- 2. Delete the column `last_apperance_epoch` of the table `host_user_user_stat`.   
+ 1. Add field (column) `fakeactivities` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-13#add-field-column-fakeactivities)    
+ 2. Add field (column) `keyclickscount` (see: https://github.com/focustm/focust/wiki/Modifications-in-the-DB-13#add-field-column-fakeactivities)   
   
   
 ## SQL queries  
@@ -13,5 +13,11 @@ We should add 5 fields to the table `employee_activities`. The fields are the fo
 ```sql
 ALTER TABLE employee_activities 
 ADD COLUMN fakeactivities integer[] NOT NULL;
+```  
+  
+#### Add field (column) `keyclickscount`  
+```sql
+ALTER TABLE employee_activities 
+ADD COLUMN keyclickscount smallint NOT NULL;
 ```
   
