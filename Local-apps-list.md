@@ -1,7 +1,7 @@
 | N     | App Name                                                  | has icon?
 | ------|-----------------------------------------------------------|-----------
-| 1     |                                                           | &#x2611;
-| 2     | Adobe CEP HTML Engine                                     | &#x2610;
+| 1     |                                                           | &#x2610;
+| 2     | Adobe CEP HTML Engine                                     | &#x2611;
 | 3     | Adobe Illustrator 2024                                    | &#x2610;
 | 4     | Adobe Photoshop 2024                                      | &#x2610;
 | 5     | Adobe Reader and Acrobat Manager                          | &#x2610;
