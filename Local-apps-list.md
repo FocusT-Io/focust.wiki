@@ -1,78 +1,78 @@
 | N  | App name                              | has icon? 
 |----|---------------------------------------|-----------
-|  1 | Windows Explorer                      | <ul><li>- [x] item1</li><li>- [ ] item2</li></ul>
-|  2 | MobaXterm                             | :heavy_check_mark:
+|  1 | Windows Explorer                      | &#x2610;
+|  2 | MobaXterm                             | &#x2611;
 |  3 | Google Chrome                         | &#x2610;
-|  4 | focust_analyze                        | &#x2611;
-|  5 | Task Manager                          | []
-|  6 | Slack                                 | []
-|  7 | Microsoft Management Console          | []
-|  8 | LockApp.exe                           | []
-|  9 | SearchHost.exe                        | []
-| 10 | Windows Start Experience Host         | []
-| 11 |                                       | []
-| 12 | Opera Internet Browser                | []
-| 13 | Windows Shell Experience Host         | []
-| 14 | Microsoft Calculator                  | []
-| 15 | Application Frame Host                | []
-| 16 | WhatsApp.exe                          | []
-| 17 | Firefox                               | - [x]
-| 18 | Telegram Desktop                      | []
-| 19 | TextInputHost.exe                     | []
-| 20 | Microsoft Office                      | []
-| 21 | Notepad.exe                           | []
-| 22 | Qt Creator                            | []
-| 23 | XWin_MobaX.exe                        | []
-| 24 | Notepad++                             | []
-| 25 | Microsoft� Visual Studio�            | []
-| 26 | Search application                    | []
-| 27 | StartMenuExperienceHost.exe           | []
-| 28 | SnippingTool.exe                      | []
-| 29 | iVMS-4200.Framework.C.exe             | []
-| 30 | iVMS-4200.Video.C.exe                 | []
-| 31 | Workpuls                              | []
-| 32 | Vonage Business                       | []
-| 33 | Settings                              | []
-| 34 | Brave Browser                         | []
-| 35 | Microsoft OneDrive                    | []
-| 36 | Intel(R) Arc(TM) Control              | []
-| 37 | Notepad                               | []
-| 38 | Pick an app                           | []
-| 39 | Microsoft 365 (Office)                | []
-| 40 | Microsoft Edge WebView2               | []
-| 41 | Windows Store                         | []
-| 42 | Outlook                               | []
-| 43 | Google Chrome(local file)             | []
-| 44 | Photos.exe                            | []
-| 45 | WindowsTerminal.exe                   | []
-| 46 | mspaint.exe                           | []
-| 47 | Microsoft Edge                        | []
-| 48 | PhotosApp.exe                         | []
-| 49 | ScreenClippingHost.exe                | []
-| 50 | ScreenSketch.exe                      | []
-| 51 | File Picker UI Host                   | []
-| 52 | Viber                                 | []
-| 53 | Windows Command Processor             | []
-| 54 | VNC�                                 | []
-| 55 | Paint                                 | []
-| 56 | Microsoft Edge(local file)            | []
-| 57 | Dell Peripheral Manager               | []
-| 58 | Microsoft Office 2016                 | []
-| 59 | Figma                                 | []
-| 60 | Snipping Tool                         | []
-| 61 | Adobe Illustrator 2024                | []
-| 62 | Adobe CEP HTML Engine                 | []
-| 63 | PaintStudio.View.exe                  | []
-| 64 | tawk.to                               | []
-| 65 | TeamViewer                            | []
-| 66 | UserAccountControlSettings            | []
-| 67 | COM Surrogate                         | []
-| 68 | Microsoft WWA Host                    | []
-| 69 | Input Switch Toast Handler            | []
-| 70 | Adobe Photoshop 2024                  | []
-| 71 | Widgets.exe                           | []
-| 72 | PilotshubApp.exe                      | []
-| 73 | CortanaApp.Stub                       | []
-| 74 | VLC media player                      | []
-| 75 | Adobe Reader and Acrobat Manager      | []
-| 76 | Microsoft Teams (personal)            | []
+|  4 | focust_analyze                        | &#x2610;
+|  5 | Task Manager                          | &#x2610;
+|  6 | Slack                                 | &#x2610;
+|  7 | Microsoft Management Console          | &#x2610;
+|  8 | LockApp.exe                           | &#x2610;
+|  9 | SearchHost.exe                        | &#x2610;
+| 10 | Windows Start Experience Host         | &#x2610;
+| 11 |                                       | &#x2610;
+| 12 | Opera Internet Browser                | &#x2610;
+| 13 | Windows Shell Experience Host         | &#x2610;
+| 14 | Microsoft Calculator                  | &#x2610;
+| 15 | Application Frame Host                | &#x2610;
+| 16 | WhatsApp.exe                          | &#x2610;
+| 17 | Firefox                               | &#x2610;]
+| 18 | Telegram Desktop                      | &#x2610;
+| 19 | TextInputHost.exe                     | &#x2610;
+| 20 | Microsoft Office                      | &#x2610;
+| 21 | Notepad.exe                           | &#x2610;
+| 22 | Qt Creator                            | &#x2610;
+| 23 | XWin_MobaX.exe                        | &#x2610;
+| 24 | Notepad++                             | &#x2610;
+| 25 | Microsoft� Visual Studio�            | &#x2610;
+| 26 | Search application                    | &#x2610;
+| 27 | StartMenuExperienceHost.exe           | &#x2610;
+| 28 | SnippingTool.exe                      | &#x2610;
+| 29 | iVMS-4200.Framework.C.exe             | &#x2610;
+| 30 | iVMS-4200.Video.C.exe                 | &#x2610;
+| 31 | Workpuls                              | &#x2610;
+| 32 | Vonage Business                       | &#x2610;
+| 33 | Settings                              | &#x2610;
+| 34 | Brave Browser                         | &#x2610;
+| 35 | Microsoft OneDrive                    | &#x2610;
+| 36 | Intel(R) Arc(TM) Control              | &#x2610;
+| 37 | Notepad                               | &#x2610;
+| 38 | Pick an app                           | &#x2610;
+| 39 | Microsoft 365 (Office)                | &#x2610;
+| 40 | Microsoft Edge WebView2               | &#x2610;
+| 41 | Windows Store                         | &#x2610;
+| 42 | Outlook                               | &#x2610;
+| 43 | Google Chrome(local file)             | &#x2610;
+| 44 | Photos.exe                            | &#x2610;
+| 45 | WindowsTerminal.exe                   | &#x2610;
+| 46 | mspaint.exe                           | &#x2610;
+| 47 | Microsoft Edge                        | &#x2610;
+| 48 | PhotosApp.exe                         | &#x2610;
+| 49 | ScreenClippingHost.exe                | &#x2610;
+| 50 | ScreenSketch.exe                      | &#x2610;
+| 51 | File Picker UI Host                   | &#x2610;
+| 52 | Viber                                 | &#x2610;
+| 53 | Windows Command Processor             | &#x2610;
+| 54 | VNC�                                 | &#x2610;
+| 55 | Paint                                 | &#x2610;
+| 56 | Microsoft Edge(local file)            | &#x2610;
+| 57 | Dell Peripheral Manager               | &#x2610;
+| 58 | Microsoft Office 2016                 | &#x2610;
+| 59 | Figma                                 | &#x2610;
+| 60 | Snipping Tool                         | &#x2610;
+| 61 | Adobe Illustrator 2024                | &#x2610;
+| 62 | Adobe CEP HTML Engine                 | &#x2610;
+| 63 | PaintStudio.View.exe                  | &#x2610;
+| 64 | tawk.to                               | &#x2610;
+| 65 | TeamViewer                            | &#x2610;
+| 66 | UserAccountControlSettings            | &#x2610;
+| 67 | COM Surrogate                         | &#x2610;
+| 68 | Microsoft WWA Host                    | &#x2610;
+| 69 | Input Switch Toast Handler            | &#x2610;
+| 70 | Adobe Photoshop 2024                  | &#x2610;
+| 71 | Widgets.exe                           | &#x2610;
+| 72 | PilotshubApp.exe                      | &#x2610;
+| 73 | CortanaApp.Stub                       | &#x2610;
+| 74 | VLC media player                      | &#x2610;
+| 75 | Adobe Reader and Acrobat Manager      | &#x2610;
+| 76 | Microsoft Teams (personal)            | &#x2610;
