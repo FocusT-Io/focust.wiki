@@ -1,6 +1,6 @@
 | N  | App name                              | has icon? 
 |----|---------------------------------------|-----------
-|  1 | Windows Explorer                      | - []
+|  1 | Windows Explorer                      | - [ ]
 |  2 | MobaXterm                             | []
 |  3 | Google Chrome                         | []
 |  4 | focust_analyze                        | []
@@ -16,7 +16,7 @@
 | 14 | Microsoft Calculator                  | []
 | 15 | Application Frame Host                | []
 | 16 | WhatsApp.exe                          | []
-| 17 | Firefox                               | [x]
+| 17 | Firefox                               | - [x]
 | 18 | Telegram Desktop                      | []
 | 19 | TextInputHost.exe                     | []
 | 20 | Microsoft Office                      | []
