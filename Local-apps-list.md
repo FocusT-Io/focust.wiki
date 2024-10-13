@@ -1,6 +1,6 @@
 | N  | App name                              | has icon? 
 |----|---------------------------------------|-----------
-|  1 | Windows Explorer                      | - [ ]
+|  1 | Windows Explorer                      | <ul><li>- [x] item1</li><li>- [ ] item2</li></ul>
 |  2 | MobaXterm                             | []
 |  3 | Google Chrome                         | []
 |  4 | focust_analyze                        | []
