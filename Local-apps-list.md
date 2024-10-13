@@ -1,7 +1,7 @@
 | N  | App name                              | has icon? 
 |----|---------------------------------------|-----------
 |  1 | Windows Explorer                      | <ul><li>- [x] item1</li><li>- [ ] item2</li></ul>
-|  2 | MobaXterm                             | []
+|  2 | MobaXterm                             | :heavy_check_mark:
 |  3 | Google Chrome                         | []
 |  4 | focust_analyze                        | []
 |  5 | Task Manager                          | []
