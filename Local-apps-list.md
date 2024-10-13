@@ -2,7 +2,7 @@
 |----|---------------------------------------|-----------
 |  1 | Windows Explorer                      | <ul><li>- [x] item1</li><li>- [ ] item2</li></ul>
 |  2 | MobaXterm                             | :heavy_check_mark:
-|  3 | Google Chrome                         | []
+|  3 | Google Chrome                         | &#x2610;
 |  4 | focust_analyze                        | []
 |  5 | Task Manager                          | []
 |  6 | Slack                                 | []
