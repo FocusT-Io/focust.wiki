@@ -126,4 +126,5 @@
  |124    | Workpuls                                                   | &#x2610;
  |125    | WPS Office                                                 | &#x2610;
  |126    | XWin_MobaX.exe                                             | &#x2610;
- |127    | Yand 128 | Zoom                                            | &#x2610;
+ |127    | Yandex                                                     |  &#x2610;
+ |128    | Zoom                                                       | &#x2610;
