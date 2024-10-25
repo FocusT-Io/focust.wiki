@@ -11,3 +11,4 @@ We should make the following modifications:
  3. Add boolean field ``is_payable`` to the table ``core_user``. In the end, when our code is ready, this field should be  ``not null``.  
  4. Add a new field ``username`` to the table ``core_user``. Finally, this will be a unique, and unique constraint on the ``email`` field should be removed.  
  5. Add a new field ``client_id`` to the table ``core_user``. Finally, when our codes are ready we will make this non nullable. This field will be used for payment unit count calculation.  
+ 6. Add a new field ``payable_fee`` on the table ``client``. The type of this field should be ``numeric(10,2)``. In the end, when our codes are ready, this field should be  ``not null``.  
