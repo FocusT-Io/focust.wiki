@@ -1,6 +1,11 @@
- 1. 443 (standard SSL) -> backend prepared using Symphony PHP. The main part responsible for offering data to frontend  
- 2. 1443 -> Port to accept REST call sockets connections for the old LL backend server prepared using C++/qt6. Next will be used for special notifier servers  
- 3. 2443 -> LL backend server responsible for getting data from software. Getting data via REST calls done by this port  
- 4. 3443 -> This port is used by icon_server. The server is responsible for providing icons for local applications and URLs.  
- 5. 4443 -> This port is used to setup the RAW TCP server. This is used to push some data from the software to the backend. Data encription is done extra in the code.  
- 6. 5443 -> This port is used to accept REST call in the server for signing FocusT applications. This server is running in real PC (not cloud one) with USB token attached.  
+| N     | Name                             | ports used                  | technologie                         | can be selfhosted
+ |-------|----------------------------------|-----------------------------|-------------------------------------|--------------------
+ |  1    | login                            | 1443                        | C++ & Qt httpserver                 | &#x2611;
+ |  2    | backend                          | 443 (nginx)                 | PhP symfony                         | &#x2611;
+ |  3    | organizations admins dashboard   | 443 (nginx)                 | Javascript                          | &#x2611;
+ |  4    | employees dashboard              | 443 (nginx)                 | Javascript                          | &#x2611;
+ |  5    | platform admins dashboard        | 7443 (later 443 with nginx) | C++ WASM (will be replaced with JS) | &#x2611;
+ |  6    | LL backend                       | 2443, 4443                  | C++ & Qt httpserver                 | &#x2611;
+ |  7    | Notifier                         | 2443, 4443                  | C++ & Qt httpserver                 | &#x2611;
+ |  8    | icons server                     | 3443                        | C++ & Qt httpserver                 | &#x2611;
+ |  9    | app signing server               | 5443                        | C++ & Qt httpserver                 | &#x2610;
