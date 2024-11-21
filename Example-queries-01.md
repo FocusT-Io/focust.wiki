@@ -1,7 +1,7 @@
 
-## query to find all clock records of employee  
+## 1. query to find all clock records of employee  
   
-#### query itself  
+#### a) query itself  
 ```sql  
 SELECT 
   (core_user.first_name || ' ' || core_user.last_name) as fullname,
@@ -20,7 +20,7 @@ WHERE clock_records.bound_user_id = 2155
 ORDER BY clock_records.start_epoch;
 ```   
   
-#### preparation of query  
+#### b) preparation of query  
 ```sql  
 PREPARE employee_clock_records(int) AS
 SELECT
@@ -38,4 +38,9 @@ JOIN bound_user ON bound_user.id = clock_records.bound_user_id
 JOIN core_user ON core_user.id = bound_user.user_id
 WHERE clock_records.bound_user_id = $1
 ORDER BY clock_records.start_epoch;
+```  
+  
+#### c) execution of query  
+```sql 
+EXECUTE employee_clock_records(2155);  
 ```  
