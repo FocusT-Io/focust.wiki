@@ -5,6 +5,7 @@
  2. add a new column `created_at_epoch` to the table `client` that has type bigint and is not nulable  
  3. add a new column `max_number_of_users` to the table `plan` that will have type int  
  4. add a new column `max_number_of_users_soft` to the table `client` that will have type int and that can not be bigger than `max_number_of_users` from corresponding plan  
+ 5. Add new boolean field to client the name can be `is_enabled`  
   
 ## Creation of the table `clock_records`  
   
