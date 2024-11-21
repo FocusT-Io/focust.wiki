@@ -44,5 +44,5 @@ ADD COLUMN max_number_of_users int;
 
 ```sql
 ALTER TABLE client
-ADD COLUMN `max_number_of_users_soft int;
+ADD COLUMN max_number_of_users_soft int;
 ```
