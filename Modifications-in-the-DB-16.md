@@ -19,7 +19,7 @@ CREATE TABLE partners_tokens (
 );
 ```
 
-## Adding a new unique constraint in the access_token field  
+## Adding a new column `created_at_epoch`  to the table `client`  
 
 ```sql
 ALTER TABLE client
