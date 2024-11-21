@@ -44,3 +44,8 @@ ORDER BY clock_records.start_epoch;
 ```sql 
 EXECUTE employee_clock_records(2155);  
 ```  
+  
+#### d) deallocation of query  
+```sql  
+DEALLOCATE employee_clock_records;
+```  
