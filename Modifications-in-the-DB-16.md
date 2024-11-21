@@ -2,7 +2,9 @@
 ## Introduction  
 
  1. We will have a new table `partners_tokens` (I already created it)       
- 2. add new column created_at_epoch that has type bigint and is not nulable  
+ 2. add a new column `created_at_epoch` to the table `client` that has type bigint and is not nulable  
+ 3. add a new column `max_number_of_users` to the table `plan` that will have type int  
+ 4. add a new column `max_number_of_users_soft` to the table `client` that will have type int and that can not be bigger than `max_number_of_users` from corresponding plan  
   
 ## Creation of the table `clock_records`  
   
@@ -28,4 +30,18 @@ UPDATE client
 SET created_at_epoch = EXTRACT(EPOCH FROM created_at)::bigint;
 ALTER TABLE client
 ALTER COLUMN created_at_epoch SET NOT NULL;
+```
+
+## Adding a new column `max_number_of_users`  to the table `plan`  
+
+```sql
+ALTER TABLE plan
+ADD COLUMN `max_number_of_users int;
+```
+
+## Adding a new column `max_number_of_users_soft`  to the table `client`  
+
+```sql
+ALTER TABLE client
+ADD COLUMN `max_number_of_users_soft int;
 ```
