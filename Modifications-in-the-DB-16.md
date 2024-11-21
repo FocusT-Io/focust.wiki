@@ -2,8 +2,7 @@
 ## Introduction  
 
  1. We will have a new table `partners_tokens` (I already created it)       
- 2. add a new unique constraint (user_id, login_type, restrict_duplicate, host_user_id) in the table `access_token` (I already did it, take into account on your code)  
- 2. delete the field `last_host_user_id` from the `bound_user` table  
+ 2. add new column created_at_epoch that has type bigint and is not nulable  
   
 ## Creation of the table `clock_records`  
   
