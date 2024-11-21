@@ -37,7 +37,7 @@ ALTER COLUMN created_at_epoch SET NOT NULL;
 
 ```sql
 ALTER TABLE plan
-ADD COLUMN `max_number_of_users int;
+ADD COLUMN max_number_of_users int;
 ```
 
 ## Adding a new column `max_number_of_users_soft`  to the table `client`  
