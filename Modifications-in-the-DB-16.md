@@ -22,7 +22,10 @@ CREATE TABLE partners_tokens (
 ## Adding a new unique constraint in the access_token field  
 
 ```sql
-ALTER TABLE access_token
-ADD CONSTRAINT access_token_user_login_host_unique
-UNIQUE (user_id, login_type, restrict_duplicate, host_user_id);
+ALTER TABLE client
+ADD COLUMN created_at_epoch bigint;
+UPDATE client
+SET created_at_epoch = EXTRACT(EPOCH FROM created_at)::bigint;
+ALTER TABLE client
+ALTER COLUMN created_at_epoch SET NOT NULL;
 ```
