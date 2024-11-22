@@ -1,16 +1,17 @@
 ## REST calls returns  
   
 ### existing returns table  
- | N     | Call Name                        | Possible returns            | comments on returns
- |-------|----------------------------------|-----------------------------|-------------------------------------
- |  1    | login                            | Unauthorized (401)          | Password is wrong                 
- |       |                                  | Forbidden (403)			  | username/email is wrong
- |       |                                  | InternalServerError (500)   | Some internal error (for example DB)
- |-------|----------------------------------|-----------------------------|--------------------------------------
- |  2    | directSocketCall (instant)       | Unauthorized                | token is invalid                         
- |       |                                  | Forbidden                   | employee socket access code is wrong                          
- |       |                                  | ServiceUnavailable          | employee does not have socket
- |       |                                  | NotImplemented              | Bad function call
+ | N   | Call Name           | Possible returns          | Comments on returns                           |
+|-----|---------------------|---------------------------|-----------------------------------------------|
+| 1   | login               | Unauthorized (401)       | Password is wrong                             |
+|     |                     | Forbidden (403)          | username/email is wrong                       |
+|     |                     | InternalServerError (500)| Some internal error (for example DB)          |
+|-----|---------------------|---------------------------|-----------------------------------------------|
+| 2   | directSocketCall    | Unauthorized             | token is invalid                              |
+|     | (instant)           | Forbidden                | employee socket access code is wrong          |
+|     |                     | ServiceUnavailable       | employee does not have socket                 |
+|     |                     | NotImplemented           | Bad function call                             |
+
   
 ### Complete list of all REST statuses  
 ```cpp  
