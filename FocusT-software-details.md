@@ -5,7 +5,7 @@
  |  3    | organizations admins dashboard   | 443 (nginx)                 | Javascript                          | &#x2611;
  |  4    | employees dashboard              | 443 (nginx)                 | Javascript                          | &#x2611;
  |  5    | platform admins dashboard        | 7443 (later 443 with nginx) | C++ WASM (will be replaced with JS) | &#x2611;
- |  6    | LL backend                       | 2443, 4443                  | C++ & Qt httpserver                 | &#x2611;
- |  7    | Notifier                         | 2443, 4443                  | C++ & Qt httpserver                 | &#x2611;
+ |  6    | LL backend                       | 2443, 1030                  | C++ & Qt httpserver                 | &#x2611;
+ |  7    | Notifier                         | 4443, 2030                  | C++ & Qt httpserver                 | &#x2611;
  |  8    | icons server                     | 3443                        | C++ & Qt httpserver                 | &#x2611;
  |  9    | app signing server               | 5443                        | C++ & Qt httpserver                 | &#x2610;
