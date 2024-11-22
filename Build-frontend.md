@@ -10,6 +10,6 @@ See: https://chat.openai.com/share/3cced138-9b29-41c9-b70d-74eb813ae078
  9.  scp -r dist/focust armansargsyan@apps.focust.io:/home/focustrunner/backend/p01/frontend/.  
  10. ssh armansargsyan@apps.focust.io 'sudo systemctl restart nginx'  # All our developers have right to call this command  
  
-The name of the host can vary
+The name of the hostname (apps.focust.io) can vary
   
 If everything is ok, then steps [1-4] should be done once per developer host.  
