@@ -17,6 +17,7 @@ CREATE TABLE partners_tokens (
     plan_id INT NOT NULL,
     max_count INT NOT NULL CHECK (max_count > 0),
     used_count INT NOT NULL DEFAULT 0 CHECK ((used_count >= 0) AND (used_count<=max_count)),
+    comment TEXT,
     FOREIGN KEY (parent_id) REFERENCES partners_tokens(id) ON DELETE CASCADE ON UPDATE CASCADE,
     FOREIGN KEY (plan_id) REFERENCES plan(id)
 );
