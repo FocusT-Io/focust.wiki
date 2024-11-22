@@ -1,17 +1,16 @@
 ## REST calls returns  
   
 ### existing returns table  
-| N     | Name                             | ports used                  | technologie                         | can be selfhosted
- |-------|----------------------------------|-----------------------------|-------------------------------------|--------------------
- |  1    | login                            | 1443                        | C++ & Qt httpserver                 | &#x2611;
- |  2    | backend                          | 443 (nginx)                 | PhP symfony                         | &#x2611;
- |  3    | organizations admins dashboard   | 443 (nginx)                 | Javascript                          | &#x2611;
- |  4    | employees dashboard              | 443 (nginx)                 | Javascript                          | &#x2611;
- |  5    | platform admins dashboard        | 6443 (later 443 with nginx) | C++ WASM (will be replaced with JS) | &#x2611;
- |  6    | LL backend                       | 2443, 2030                  | C++ & Qt httpserver                 | &#x2611;
- |  7    | Notifier                         | 4443, 4030                  | C++ & Qt httpserver                 | &#x2611;
- |  8    | icons server                     | 3443                        | C++ & Qt httpserver                 | &#x2611;
- |  9    | app signing server               | 5443                        | C++ & Qt httpserver                 | &#x2610;
+ | N     | Call Name                        | Possible returns            | comments on returns
+ |-------|----------------------------------|-----------------------------|-------------------------------------
+ |  1    | login                            | Unauthorized (401)          | Password is wrong                 
+ |       |                                  | Forbidden (403)			  | username/email is wrong
+ |       |                                  | InternalServerError (500)   | Some internal error (for example DB)
+ |-------|----------------------------------|-----------------------------|--------------------------------------
+ |  2    | directSocketCall (instant)       | Unauthorized                | token is invalid                         
+ |       |                                  | Forbidden                   | employee socket access code is wrong                          
+ |       |                                  | ServiceUnavailable          | employee does not have socket
+ |       |                                  | NotImplemented              | Bad function call
   
 ### Complete list of all REST statuses  
 ```cpp  
