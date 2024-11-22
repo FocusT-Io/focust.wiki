@@ -4,7 +4,7 @@
  |  2    | backend                          | 443 (nginx)                 | PhP symfony                         | &#x2611;
  |  3    | organizations admins dashboard   | 443 (nginx)                 | Javascript                          | &#x2611;
  |  4    | employees dashboard              | 443 (nginx)                 | Javascript                          | &#x2611;
- |  5    | platform admins dashboard        | 7443 (later 443 with nginx) | C++ WASM (will be replaced with JS) | &#x2611;
+ |  5    | platform admins dashboard        | 6443 (later 443 with nginx) | C++ WASM (will be replaced with JS) | &#x2611;
  |  6    | LL backend                       | 2443, 1030                  | C++ & Qt httpserver                 | &#x2611;
  |  7    | Notifier                         | 4443, 2030                  | C++ & Qt httpserver                 | &#x2611;
  |  8    | icons server                     | 3443                        | C++ & Qt httpserver                 | &#x2611;
