@@ -7,7 +7,7 @@ See: https://chat.openai.com/share/3cced138-9b29-41c9-b70d-74eb813ae078
  6.  git clean -xfd   
  7.  npm i --force  
  8.  ng build --configuration production    
- 9.  scp -r dist/focust armansargsyan@apps.focust.io:/home/focustrunner/backend/p01/frontend/.  
+ 9.  scp -r dist/focust armansargsyan@apps.focust.io:/home/focustrunner/servers/p01/frontend/.  
  10. ssh armansargsyan@apps.focust.io 'sudo systemctl restart nginx'  # All our developers have right to call this command  
  
 The name of the hostname (apps.focust.io) can vary
