@@ -6,7 +6,7 @@
 | 1   | login               | Unauthorized (401)       | Password is wrong                             |
 |     |                     | Forbidden (403)          | username/email is wrong                       |
 |     |                     | InternalServerError (500)| Some internal error (for example DB)          |
-|-----|---------------------|---------------------------|-----------------------------------------------|
+|     |                     |                          |                                               |
 | 2   | directSocketCall    | Unauthorized             | token is invalid                              |
 |     | (instant)           | Forbidden                | employee socket access code is wrong          |
 |     |                     | ServiceUnavailable       | employee does not have socket                 |
