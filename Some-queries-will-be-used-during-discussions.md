@@ -13,7 +13,8 @@ WHERE core_user.first_name ILIKE 'hrant%';
 ```sql  
 SELECT DISTINCT 
   host.hostname, 
-  host_user.username 
+  host_user.username,
+  host.time_zone_iana_id AS timezone  
 FROM clock_records 
 JOIN host_user ON host_user.id = clock_records.host_user_id 
 JOIN host ON host.id=host_user.host_id 
