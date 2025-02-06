@@ -1,5 +1,4 @@
-## To get all bound users using the first name  
-  
+## To get all bound users using the first name    
 ```sql  
 SELECT 
   bound_user.id AS buid,
@@ -8,4 +7,15 @@ SELECT
 FROM core_user 
 LEFT JOIN bound_user ON bound_user.user_id=core_user.id 
 WHERE core_user.first_name ILIKE 'hrant%';
+```  
+  
+## To get all PCs used by the bound user  
+```sql  
+SELECT DISTINCT 
+  host.hostname, 
+  host_user.username 
+FROM clock_records 
+JOIN host_user ON host_user.id = clock_records.host_user_id 
+JOIN host ON host.id=host_user.host_id 
+WHERE clock_records.bound_user_id=2145;
 ```  
