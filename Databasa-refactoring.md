@@ -11,6 +11,19 @@
  5. run the c++ application to refactor the DB  
  6. run post c++ queries. See: https://github.com/focustm/p01-llbackend/issues/227#issuecomment-2633492697  
   
+# results  
+  
+## before  
+```psql  
+focust=# select count(*) from employees_attendances_times;
+  count
+---------
+ 6375369
+(1 row)
+
+focust=#
+```  
+  
 # corresponding SQL queries  
   
 ## manually set all actual `employees_attendances_times` to offline (record_type=1)  
