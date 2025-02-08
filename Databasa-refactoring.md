@@ -24,6 +24,17 @@ focust=# select count(*) from employees_attendances_times;
 focust=#
 ```  
   
+## after    
+```psql  
+focust=# select count(*) from employees_attendances_times;
+  count
+---------
+ ???
+(1 row)
+
+focust=#
+```  
+  
 # corresponding SQL queries  
   
 ## manually set all actual `employees_attendances_times` to offline (record_type=1)  
