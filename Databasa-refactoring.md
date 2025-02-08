@@ -6,9 +6,10 @@
 # Steps  
  1. stop 2 servers (llbackend and backend)  
  2. manually set all actual `employees_attendances_times` to offline (record_type=1). See: https://github.com/focustm/focust/wiki/Databasa-refactoring#manually-set-all-actual-employees_attendances_times-to-offline-record_type1  
- 3. run pre c++ queries. See: https://github.com/focustm/p01-llbackend/issues/227#issuecomment-2633426674  
- 4. run the c++ application to refactor the DB  
- 5. run post c++ queries. See: https://github.com/focustm/p01-llbackend/issues/227#issuecomment-2633492697  
+ 3. dump/backup database 
+ 4. run pre c++ queries. See: https://github.com/focustm/p01-llbackend/issues/227#issuecomment-2633426674  
+ 5. run the c++ application to refactor the DB  
+ 6. run post c++ queries. See: https://github.com/focustm/p01-llbackend/issues/227#issuecomment-2633492697  
   
 # corresponding SQL queries  
   
