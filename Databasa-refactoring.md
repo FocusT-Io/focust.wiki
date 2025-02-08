@@ -29,11 +29,22 @@ focust=#
 focust=# select count(*) from employees_attendances_times;
   count
 ---------
- ???
+ 436575
 (1 row)
 
 focust=#
 ```  
+  
+## app_full_times now  
+```psql 
+focust=# select count(*) from app_full_times;
+  count
+---------
+ 6240862
+(1 row)
+
+focust=#
+```
   
 # corresponding SQL queries  
   
