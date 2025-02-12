@@ -7,7 +7,7 @@
  4. Add UNIQUE CONSTRAINT (bound_user_id, start_epoch) to the table `clock_records` (see [query4](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#4-add-unique-constraint-bound_user_id-start_epoch-to-the-table-clock_records))  
  5. Remove UNIQUE CONSTRAINT (employee_id, end_time) from the table `employees_attendances_times` (see [query5](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#5-remove-unique-constraint-employee_id-end_time-from-the-table-employees_attendances_times))  
  6. Add UNIQUE CONSTRAINT (employee_id, epoch_time_in_sec) to the table `employees_attendances_times` (see [query6](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#2-add-unique-constraint-employee_id-epoch_time_in_sec-to-the-table-app_full_times))  
- 7. Add column `organization_id` to the table `host`, that is reference to the column `id` of the table `organization` (see: see [query7](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#2-add-unique-constraint-employee_id-epoch_time_in_sec-to-the-table-app_full_times))  
+ 7. Add column `organization_id` to the table `host`, that is reference to the column `id` of the table `organization` (see: see [query7](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#7-add-column-organization_id-to-the-table-host))  
   
   
 ## Corresponding SQL queries  
