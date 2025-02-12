@@ -11,6 +11,14 @@
  8. Add column `core_user_id` to the table `host`, that is a reference to the column `id` of the table `core_user` (see: see [query8](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#8-add-column-core_user_id-to-the-table-host))  
   
   
+## Some explanations  
+  
+ 1. In case `core_user_id` of the `host` is not null, then the owner of the PC is that `core_user`  
+ 2. In case `core_user_id` is null, and `organization_id` is not null, then the owner of PC is organization, this means all admins of the organization can access/modify/administrate or change owner of the host/PC.  
+ 3. In case `core_user_id` and `organization_id` are null, but `client_id` is not null, then the PC belongs to client and only client admins can access/modify/administrate or change the owner of the PC.  
+ 4. In case  `core_user_id`, `organization_id` and `client_id` are null, then all employees that used the host are the owners of the PC and they are able access/modify/administrate or change the owner of the PC.  
+  
+  
 ## Corresponding SQL queries  
   
 #### 1. Remove UNIQUE CONSTRAINT (employee_id, end_time) from the table `app_full_times`   
