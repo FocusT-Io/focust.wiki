@@ -2,7 +2,7 @@
 ## Introduction  
   
  1. Remove UNIQUE CONSTRAINT (employee_id, end_time) from the table `app_full_times` (see [query1](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#1-remove-unique-constraint-employee_id-end_time-from-the-table-app_full_times))  
- 2. Add UNIQUE CONSTRAINT (employee_id, epoch_time_in_sec) to the table `app_full_times` (see [query1](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#1-remove-unique-constraint-employee_id-end_time-from-the-table-app_full_times))  
+ 2. Add UNIQUE CONSTRAINT (employee_id, epoch_time_in_sec) to the table `app_full_times` (see [query2](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#2-add-unique-constraint-employee_id-epoch_time_in_sec-to-the-table-app_full_times))  
   
   
 ## Corresponding SQL queries  
