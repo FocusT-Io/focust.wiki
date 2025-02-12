@@ -4,6 +4,7 @@
  1. Remove UNIQUE CONSTRAINT (employee_id, end_time) from the table `app_full_times` (see [query1](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#1-remove-unique-constraint-employee_id-end_time-from-the-table-app_full_times))  
  2. Add UNIQUE CONSTRAINT (employee_id, epoch_time_in_sec) to the table `app_full_times` (see [query2](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#2-add-unique-constraint-employee_id-epoch_time_in_sec-to-the-table-app_full_times))  
  3. Remove UNIQUE CONSTRAINT (bound_user_id, end_epoch) from the table `clock_records` (see [query3](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#3-remove-unique-constraint-bound_user_id-end_epoch-from-the-clock_records))  
+ 4. Add UNIQUE CONSTRAINT (bound_user_id, start_epoch) to the table `clock_records` (see [query4](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#2-add-unique-constraint-employee_id-epoch_time_in_sec-to-the-table-app_full_times))  
   
   
 ## Corresponding SQL queries  
@@ -25,4 +26,11 @@ UNIQUE (employee_id, epoch_time_in_sec);
 ```sql  
 ALTER TABLE clock_records 
 DROP CONSTRAINT clock_records_bound_user_id_end_epoch_key;
+```  
+  
+#### 4. Add UNIQUE CONSTRAINT (bound_user_id, start_epoch) to the table `clock_records`    
+```sql  
+ALTER TABLE clock_records 
+ADD CONSTRAINT clock_records_bound_user_id_start_epoch_unique 
+UNIQUE (bound_user_id, start_epoch);
 ```  
