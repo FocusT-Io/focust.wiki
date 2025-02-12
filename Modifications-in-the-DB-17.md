@@ -1,7 +1,7 @@
 
 ## Introduction  
   
- 1. Remove UNIQUE CONSTRAINT (employee_id, end_time) from the table `app_full_times`  
+ 1. Remove UNIQUE CONSTRAINT (employee_id, end_time) from the table `app_full_times` (see [1](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#remove-unique-constraint-employee_id-end_time-from-the-table-app_full_times))  
   
   
 ## Corresponding SQL queries  
