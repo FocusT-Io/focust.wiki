@@ -9,6 +9,9 @@
  6. Add UNIQUE CONSTRAINT (employee_id, epoch_time_in_sec) to the table `employees_attendances_times` (see [query6](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#2-add-unique-constraint-employee_id-epoch_time_in_sec-to-the-table-app_full_times))  
  7. Add column `organization_id` to the table `host`, that is a reference to the column `id` of the table `organization` (see: see [query7](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#7-add-column-organization_id-to-the-table-host))  
  8. Add column `core_user_id` to the table `host`, that is a reference to the column `id` of the table `core_user` (see: see [query8](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#8-add-column-core_user_id-to-the-table-host))  
+ 9. add `host_user_id` integer column to the table `app_full_times`, that is relation to `host_user` table  
+10. add `host_user_id` integer column to the table `employees_attendances_times`, that is relation to `host_user` table  
+11. add `host_user_id` integer column to the table `screenshot`, that is relation to `host_user` table  
   
   
 ## Some explanations  
