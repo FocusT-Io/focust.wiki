@@ -126,7 +126,7 @@ ALTER TABLE app_full_times DROP COLUMN employee_activities_id;
 ALTER TABLE access_token DROP COLUMN socket_disconnect_epoch;
 ```  
   
-16. add a BIGINT type column `socket_disconnect_epoch` to `bound_user` table  
+#### 16. add a BIGINT type column `socket_disconnect_epoch` to `bound_user` table  
 ```sql  
 ALTER TABLE bound_user 
 ADD COLUMN socket_disconnect_epoch BIGINT;
