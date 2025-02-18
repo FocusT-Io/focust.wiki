@@ -12,7 +12,11 @@
  9. add `host_user_id` integer column to the table `app_full_times`, that is relation to `host_user` table  
 10. add `host_user_id` integer column to the table `employees_attendances_times`, that is relation to `host_user` table  
 11. add `host_user_id` integer column to the table `screenshot`, that is relation to `host_user` table  
-12. delete `socket_disconnect_epoch` from `access_token` table  
+12. add `host_user_id` integer column to the table `employee_activities`, that is relation to `host_user` table  
+13. add BIGINT type columns `start_time`, `end_time` to the table `employee_activities`. For time being these new columns will be nulable.  
+14. delete the column `employee_activities_id` from the table `app_full_times`.  
+15. delete `socket_disconnect_epoch` from `access_token` table  
+16. add a BIGINT type column `socket_disconnect_epoch` to `bound_user` table. This column should be nulable     
   
   
 ## Some explanations  
@@ -76,7 +80,54 @@ ALTER TABLE host
 ADD COLUMN core_user_id INT REFERENCES core_user(id) ON DELETE SET NULL;
 ```  
   
-#### 12. aa  
+#### 9. add `host_user_id` integer column to the table `app_full_times`, that is relation to `host_user` table    
+```sql  
+ALTER TABLE app_full_times 
+ADD CONSTRAINT fk_app_full_times_host_user_id FOREIGN KEY (host_user_id) 
+REFERENCES host_user(id) ON DELETE SET NULL;
+```  
+  
+#### 10. add `host_user_id` integer column to the table `employees_attendances_times`, which is relation to `host_user` table  
+```sql  
+ALTER TABLE employees_attendances_times 
+ADD CONSTRAINT fk_employees_attendances_times_host_user_id FOREIGN KEY (host_user_id) 
+REFERENCES host_user(id) ON DELETE SET NULL;
+``` 
+  
+#### 11. add `host_user_id` integer column to the table `screenshot`, that is relation to `host_user` table  
+```sql  
+ALTER TABLE screenshot 
+ADD CONSTRAINT fk_screenshot_host_user_id FOREIGN KEY (host_user_id) 
+REFERENCES host_user(id) ON DELETE SET NULL;
+``` 
+  
+#### 12. add `host_user_id` integer column to the table `employee_activities`, that is relation to `host_user` table  
+```sql  
+ALTER TABLE employee_activities
+ADD CONSTRAINT fk_employee_activities_host_user_id FOREIGN KEY (host_user_id) 
+REFERENCES host_user(id) ON DELETE SET NULL;
+``` 
+  
+#### 13. add BIGINT type columns `start_time`, `end_time` to the table `employee_activities`    
+```sql  
+ALTER TABLE employee_activities 
+ADD COLUMN start_time BIGINT,
+ADD COLUMN end_time BIGINT;
+```  
+  
+#### 14. delete the column `employee_activities_id` from the table `app_full_times`.  
+```sql  
+ALTER TABLE app_full_times DROP CONSTRAINT fk_employee_activities_id;
+ALTER TABLE app_full_times DROP COLUMN employee_activities_id;
+```  
+  
+#### 15. delete `socket_disconnect_epoch` from `access_token` table    
 ```sql  
 ALTER TABLE access_token DROP COLUMN socket_disconnect_epoch;
+```  
+  
+16. add a BIGINT type column `socket_disconnect_epoch` to `bound_user` table  
+```sql  
+ALTER TABLE bound_user 
+ADD COLUMN socket_disconnect_epoch BIGINT;
 ```  
