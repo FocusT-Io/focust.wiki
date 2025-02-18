@@ -42,15 +42,13 @@ ON app_full_times (employee_id, epoch_time_in_sec);
   
 #### 3. Remove UNIQUE CONSTRAINT (bound_user_id, end_epoch) from the `clock_records`     
 ```sql  
-ALTER TABLE clock_records 
-DROP CONSTRAINT clock_records_bound_user_id_end_epoch_key;
+DROP INDEX clock_records_bound_user_id_end_epoch_key;
 ```  
   
 #### 4. Add UNIQUE CONSTRAINT (bound_user_id, start_epoch) to the table `clock_records`    
 ```sql  
-ALTER TABLE clock_records 
-ADD CONSTRAINT clock_records_bound_user_id_start_epoch_unique 
-UNIQUE (bound_user_id, start_epoch);
+CREATE UNIQUE INDEX clock_records_bound_user_id_start_epoch_unique 
+ON app_full_times (bound_user_id, start_epoch);
 ```  
   
 #### 5. Remove UNIQUE CONSTRAINT (employee_id, end_time) from the table `employees_attendances_times`   
