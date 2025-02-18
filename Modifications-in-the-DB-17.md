@@ -75,3 +75,8 @@ ADD COLUMN organization_id INT REFERENCES organization(id) ON DELETE SET NULL;
 ALTER TABLE host 
 ADD COLUMN core_user_id INT REFERENCES core_user(id) ON DELETE SET NULL;
 ```  
+  
+#### 12. aa  
+```sql  
+ALTER TABLE access_token DROP COLUMN socket_disconnect_epoch;
+```  
