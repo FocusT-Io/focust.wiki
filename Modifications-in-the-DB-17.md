@@ -8,14 +8,14 @@
  5. Remove UNIQUE CONSTRAINT (employee_id, end_time) from the table `employees_attendances_times` (see [query5](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#5-remove-unique-constraint-employee_id-end_time-from-the-table-employees_attendances_times))  
  6. Add UNIQUE CONSTRAINT (employee_id, epoch_time_in_sec) to the table `employees_attendances_times` (see [query6](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#2-add-unique-constraint-employee_id-epoch_time_in_sec-to-the-table-app_full_times))  
  7. Add column `organization_id` to the table `host`, that is a reference to the column `id` of the table `organization` (see: see [query7](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#7-add-column-organization_id-to-the-table-host))  
- 8. Add column `core_user_id` to the table `host`, that is a reference to the column `id` of the table `core_user` (see: see [query8](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#8-add-column-core_user_id-to-the-table-host))  
- 9. add `host_user_id` integer column to the table `app_full_times`, that is relation to `host_user` table  
-10. add `host_user_id` integer column to the table `employees_attendances_times`, that is relation to `host_user` table  
-11. add `host_user_id` integer column to the table `screenshot`, that is relation to `host_user` table  
-12. add `host_user_id` integer column to the table `employee_activities`, that is relation to `host_user` table  
-13. add BIGINT type columns `start_time`, `end_time` to the table `employee_activities`. For time being these new columns will be nulable.  
-14. delete the column `employee_activities_id` from the table `app_full_times`.  
-15. delete `socket_disconnect_epoch` from `access_token` table  
+ 8. Add column `core_user_id` to the table `host`, that is a reference to the column `id` of the table `core_user` (see: [query8](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#8-add-column-core_user_id-to-the-table-host))  
+ 9. add `host_user_id` integer column to the table `app_full_times`, that is relation to `host_user` table (see: [query9](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#9-add-host_user_id-integer-column-to-the-table-app_full_times-that-is-relation-to-host_user-table))  
+10. add `host_user_id` integer column to the table `employees_attendances_times`, that is relation to `host_user` table (see: [query10](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#10-add-host_user_id-integer-column-to-the-table-employees_attendances_times-which-is-relation-to-host_user-table))  
+11. add `host_user_id` integer column to the table `screenshot`, that is relation to `host_user` table (see: [query11](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#11-add-host_user_id-integer-column-to-the-table-screenshot-that-is-relation-to-host_user-table))  
+12. add `host_user_id` integer column to the table `employee_activities`, that is relation to `host_user` table (see: [query12](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#12-add-host_user_id-integer-column-to-the-table-employee_activities-that-is-relation-to-host_user-table))  
+13. add BIGINT type columns `start_time`, `end_time` to the table `employee_activities`. For time being these new columns will be nulable. (see: [query13](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#13-add-bigint-type-columns-start_time-end_time-to-the-table-employee_activities))  
+14. delete the column `employee_activities_id` from the table `app_full_times`. (see: [query14](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#14-delete-the-column-employee_activities_id-from-the-table-app_full_times))  
+15. delete `socket_disconnect_epoch` from `access_token` table (see: [query15](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#15-delete-socket_disconnect_epoch-from-access_token-table))  
 16. add a BIGINT type column `socket_disconnect_epoch` to `bound_user` table. This column should be nulable     
   
   
