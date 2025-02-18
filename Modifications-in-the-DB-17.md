@@ -12,6 +12,7 @@
  9. add `host_user_id` integer column to the table `app_full_times`, that is relation to `host_user` table  
 10. add `host_user_id` integer column to the table `employees_attendances_times`, that is relation to `host_user` table  
 11. add `host_user_id` integer column to the table `screenshot`, that is relation to `host_user` table  
+12. delete `socket_disconnect_epoch` from `access_token` table  
   
   
 ## Some explanations  
