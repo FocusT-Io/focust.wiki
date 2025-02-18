@@ -16,7 +16,7 @@
 13. add BIGINT type columns `start_time`, `end_time` to the table `employee_activities`. For time being these new columns will be nulable. (see: [query13](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#13-add-bigint-type-columns-start_time-end_time-to-the-table-employee_activities))  
 14. delete the column `employee_activities_id` from the table `app_full_times`. (see: [query14](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#14-delete-the-column-employee_activities_id-from-the-table-app_full_times))  
 15. delete `socket_disconnect_epoch` from `access_token` table (see: [query15](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#15-delete-socket_disconnect_epoch-from-access_token-table))  
-16. add a BIGINT type column `socket_disconnect_epoch` to `bound_user` table. This column should be nulable     
+16. add a BIGINT type column `socket_disconnect_epoch` to `bound_user` table. This column should be nulable (see: [query16](https://github.com/focustm/focust/wiki/Modifications-in-the-DB-17#16-add-a-bigint-type-column-socket_disconnect_epoch-to-bound_user-table))     
   
   
 ## Some explanations  
