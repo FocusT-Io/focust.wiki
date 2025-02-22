@@ -178,6 +178,36 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
 }
 ```  
   
+## 111 -> Socket disconnected   
+```json  
+{
+    recipients: [
+        {ua: 1436782, uc: "EH9e4oftyB52ET8"}, 
+        {ua: 1567322, uc: "e4BvMn2ygTqCbxM"},
+        {ua: 1657437, uc: "dmfZp8dKIFBb1S5"}
+    ], 
+    data: {
+        requestType: 111,   # Let's assume that 103 means the employee started break  
+        boundUserId: 3      # Here we should provide information, that the frontend can find ...  
+    }
+}
+  
+
+## 112 -> Socket connected   
+```json  
+{
+    recipients: [
+        {ua: 1436782, uc: "EH9e4oftyB52ET8"}, 
+        {ua: 1567322, uc: "e4BvMn2ygTqCbxM"},
+        {ua: 1657437, uc: "dmfZp8dKIFBb1S5"}
+    ], 
+    data: {
+        requestType: 111,   # Let's assume that 103 means the employee started break  
+        boundUserId: 3      # Here we should provide information, that the frontend can find ...  
+    }
+}
+```  
+  
   
 ## Vector notification  
 ```js 
