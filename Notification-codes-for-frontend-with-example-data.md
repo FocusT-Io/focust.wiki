@@ -179,7 +179,7 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
 ```  
   
 ## 111 -> Socket disconnected   
-```json  
+```jwt  
 {
     recipients: [
         {ua: 1436782, uc: "EH9e4oftyB52ET8"}, 
@@ -191,10 +191,10 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
         boundUserId: 3      # Here we should provide information, that the frontend can find ...  
     }
 }
-  
+```  
 
 ## 112 -> Socket connected   
-```json  
+```jwt  
 {
     recipients: [
         {ua: 1436782, uc: "EH9e4oftyB52ET8"}, 
