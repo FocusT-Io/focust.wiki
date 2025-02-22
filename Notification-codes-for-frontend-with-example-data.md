@@ -202,7 +202,7 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
         {ua: 1657437, uc: "dmfZp8dKIFBb1S5"}
     ], 
     data: {
-        requestType: 111,   # Let's assume that 103 means the employee started break  
+        requestType: 112,   # Let's assume that 103 means the employee started break  
         boundUserId: 3      # Here we should provide information, that the frontend can find ...  
     }
 }
