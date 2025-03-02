@@ -27,7 +27,7 @@ ADD COLUMN is_dirty BOOL DEFAULT true NOT NULL;
 #### 3. Add BOOL `is_dirty` column to the `app_full_times` table. The default value is false  
 ```sql  
 ALTER TABLE app_full_times 
-ADD COLUMN is_dirty BOOL DEFAULT false NOT NULL;
+ADD COLUMN is_dirty BOOL DEFAULT true NOT NULL;
 ``` 
   
 #### 4. Add INT `organization_id` to the table `host_user`.  
