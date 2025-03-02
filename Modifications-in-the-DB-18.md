@@ -7,7 +7,7 @@
  5. Add BIGINT `socket_disconnect_epoch` to the table `access_token`  
  6. Add INT `employee_activities_id` to the table `app_full_times`  
   
-The last 3 modifications [6-8] are temporary.  
+The last 3 modifications [4-6] are temporary.  
   
   
 ## Corresponding SQL queries  
