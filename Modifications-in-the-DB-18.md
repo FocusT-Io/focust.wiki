@@ -31,6 +31,12 @@ ALTER TABLE app_full_times
 ADD COLUMN is_dirty BOOL DEFAULT true NOT NULL;
 ``` 
   
+#### 4. Change the type of the column `mousemovescount` of the table `employee_activities` from SMALLINT to INT    
+```sql  
+ALTER TABLE employee_activities 
+ALTER COLUMN mousemovescount SET DATA TYPE INTEGER;
+```  
+  
 #### 5. Add INT `organization_id` to the table `host_user`.  
 ```sql  
 ALTER TABLE host_user 
