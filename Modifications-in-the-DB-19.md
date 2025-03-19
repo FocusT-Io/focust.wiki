@@ -28,3 +28,9 @@ ADD COLUMN disable_time BIGINT;
 ALTER TABLE core_user 
 ADD COLUMN disable_time BIGINT;
 ```  
+```sql  
+ALTER TABLE client 
+ADD COLUMN disable_time BIGINT;
+```  
+  
+...   anything else?  
