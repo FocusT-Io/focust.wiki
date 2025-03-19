@@ -15,7 +15,8 @@ CREATE TABLE bug_reports (
     creation_time BIGINT NOT NULL,
     employee_id INT REFERENCES bound_user(id) ON DELETE CASCADE,
     start_time BIGINT,
-    end_time BIGINT
+    end_time BIGINT,
+    notification_id INT REFERENCES notifications(id) ON DELETE SET NULL
 );
 ```  
   
