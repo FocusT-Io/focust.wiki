@@ -18,3 +18,13 @@ CREATE TABLE bug_reports (
     end_time BIGINT
 );
 ```  
+  
+#### 2. Add field `disable_time` 
+```sql  
+ALTER TABLE bound_user 
+ADD COLUMN disable_time BIGINT;
+```  
+```sql  
+ALTER TABLE core_user 
+ADD COLUMN disable_time BIGINT;
+```  
