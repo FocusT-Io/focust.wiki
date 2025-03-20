@@ -1,6 +1,6 @@
 ## Introduction  
   
- 1. Add a table `bug_reports`.    
+ 1. ~~Add a table `bug_reports`.~~      
  2. In all tables where we have boolean field `is_enabled`, add a new BIGINT column `disable_time`. This should be nullable. If this field is null, then the corresponding entry is not disabled, if this is null, then it is disabled.  
     
   
