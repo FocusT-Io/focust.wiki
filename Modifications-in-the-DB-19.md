@@ -24,3 +24,6 @@ ADD COLUMN disable_time BIGINT;
 ```  
   
 ...   anything else?  
+  
+#### 3. In all places `is_enabled` assign default value  
+ For example in the core_user table
