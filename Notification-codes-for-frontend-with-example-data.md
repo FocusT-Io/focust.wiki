@@ -208,6 +208,38 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
 }
 ```  
   
+## 121 -> Merge started   
+```jwt  
+{
+    recipients: [
+        {ua: 1436782, uc: "EH9e4oftyB52ET8"}, 
+        {ua: 1567322, uc: "e4BvMn2ygTqCbxM"},
+        {ua: 1657437, uc: "dmfZp8dKIFBb1S5"}
+    ], 
+    data: {
+        requestType: 121,  
+        mainBoundUserId: 3,     
+        beingMergedBoundUsersIds: [7,5,12]
+    }
+}
+```  
+  
+## 122 -> Merge finished   
+```jwt  
+{
+    recipients: [
+        {ua: 1436782, uc: "EH9e4oftyB52ET8"}, 
+        {ua: 1567322, uc: "e4BvMn2ygTqCbxM"},
+        {ua: 1657437, uc: "dmfZp8dKIFBb1S5"}
+    ], 
+    data: {
+        requestType: 122,   
+        mainBoundUserId: 3,      
+        beingMergedBoundUsersIds: [7,5,12]
+    }
+}
+```  
+  
   
 ## Vector notification  
 ```js 
