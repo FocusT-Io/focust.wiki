@@ -240,6 +240,40 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
 }
 ```  
   
+## 123 -> Socket connected     
+```jwt  
+{
+    recipients: [
+        {ua: 1436782, uc: "EH9e4oftyB52ET8"}, 
+        {ua: 1567322, uc: "e4BvMn2ygTqCbxM"},
+        {ua: 1657437, uc: "dmfZp8dKIFBb1S5"}
+    ], 
+    data: {
+        requestType: 123,   
+        boundUserId: 3,      
+        notyfierURL: "https://api.focust.io:2443",
+        addressInNotifierSpace: 476741372028,
+        addressInNoty: 476741372028
+    }
+}
+```  
+  
+## 124 -> Socket disconnected     
+```jwt  
+{
+    recipients: [
+        {ua: 1436782, uc: "EH9e4oftyB52ET8"}, 
+        {ua: 1567322, uc: "e4BvMn2ygTqCbxM"},
+        {ua: 1657437, uc: "dmfZp8dKIFBb1S5"}
+    ], 
+    data: {
+        requestType: 124,   
+        boundUserId: 3,      
+        addressInNoty: 476741372028
+    }
+}
+``` 
+  
   
 ## Vector notification  
 ```js 
