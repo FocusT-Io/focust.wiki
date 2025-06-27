@@ -206,7 +206,8 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
         requestType: 112,   # Let's assume that 103 means the employee started break  
         boundUserId: 3      # Here we should provide information, that the frontend can find ...  
         notyfierURL: "https://api.focust.io:2443",
-        addressInNoty: 476741372028
+        addressInNoty: 476741372028,
+        host: "znmugato43"
     }
 }
 ```  
