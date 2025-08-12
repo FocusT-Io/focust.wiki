@@ -9,4 +9,4 @@
  |  7    | Notifier                         | 4443, 4030                  | C++ & Qt httpserver                 | &#x2611;
  |  8    | icons server                     | 3443                        | C++ & Qt httpserver                 | &#x2611;
  |  9    | app signing server               | 5443                        | C++ & Qt httpserver                 | &#x2610;
- |  10   | video agent                      | 6443                        | C++ & Qt httpserver                 | &#x2611;
+ |  10   | video agent                      | 6443,6080,6030              | C++ & Qt httpserver                 | &#x2611;
