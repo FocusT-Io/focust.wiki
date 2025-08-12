@@ -12,3 +12,10 @@
 ALTER TABLE settings
 ADD COLUMN is_video_enabled boolean NOT NULL DEFAULT false;
 ```    
+  
+  
+#### 2. Add `has_video` field/column to the `plan` table      
+```sql
+ALTER TABLE plan
+ADD COLUMN has_video boolean NOT NULL DEFAULT false;
+```    
