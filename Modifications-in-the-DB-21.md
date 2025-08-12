@@ -18,4 +18,13 @@ ADD COLUMN is_video_enabled boolean NOT NULL DEFAULT false;
 ```sql
 ALTER TABLE plan
 ADD COLUMN has_video boolean NOT NULL DEFAULT false;
-```    
+```   
+  
+  
+#### 3. Create a table `llagent`        
+```sql
+CREATE TABLE llagent (
+    id  SERIAL PRIMARY KEY,
+    url TEXT UNIQUE NOT NULL
+);
+```   
