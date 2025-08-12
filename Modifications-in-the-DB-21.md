@@ -9,6 +9,6 @@
   
 #### 1. Add `is_video_enabled` field/column to the `settings` table    
 ```sql
-ALTER TABLE plan
+ALTER TABLE settings
 ADD COLUMN is_video_enabled boolean NOT NULL DEFAULT false;
 ```    
