@@ -29,3 +29,18 @@ CREATE TABLE llagent (
     url TEXT UNIQUE NOT NULL
 );
 ```   
+  
+  
+#### 4. aa  
+```sql
+-- 1. Add the column (nullable by default)
+ALTER TABLE core_user
+ADD COLUMN llagent_id integer;
+
+-- 2. Add the foreign key constraint with ON DELETE SET NULL
+ALTER TABLE core_user
+ADD CONSTRAINT fk_core_user_llagent
+FOREIGN KEY (llagent_id)
+REFERENCES llagent(id)
+ON DELETE SET NULL;
+```
