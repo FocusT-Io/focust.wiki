@@ -31,7 +31,7 @@ CREATE TABLE llagent (
 ```   
   
   
-#### 4. aa  
+#### 4. Add field/column llagent_id to the table core_user    
 ```sql
 -- 1. Add the column (nullable by default)
 ALTER TABLE core_user
