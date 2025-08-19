@@ -53,3 +53,10 @@ ON DELETE SET NULL;
 ALTER TABLE settings
 ADD COLUMN keep_video_days SMALLINT NOT NULL DEFAULT 7;
 ```    
+  
+  
+#### 6. Add SMALLINT field `max_keep_video_days` field/column to the `plan` table (default value is 7)      
+```sql
+ALTER TABLE plan
+ADD COLUMN max_keep_video_days SMALLINT NOT NULL DEFAULT 7;
+```    
