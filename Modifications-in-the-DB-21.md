@@ -4,6 +4,8 @@
  2. Add `has_video` field/column to the `plan` table   
  3. Create a table `llagent`  
  4. Add field/column `llagent_id` to the table `core_user`.    
+ 5. Add SMALLINT field `keep_video_days` field/column to the `settings` table (default value is 7)  
+ 6. Add SMALLINT field `max_keep_video_days` field/column to the `plan` table (default value is 7)  
   
   
 ## Corresponding SQL queries  
