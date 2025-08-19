@@ -45,4 +45,11 @@ ADD CONSTRAINT fk_core_user_llagent
 FOREIGN KEY (llagent_id)
 REFERENCES llagent(id)
 ON DELETE SET NULL;
-```
+```  
+  
+  
+#### 5. Add SMALLINT field `keep_video_days` field/column to the `settings` table (default value is 7)      
+```sql
+ALTER TABLE settings
+ADD COLUMN keep_video_days SMALLINT NOT NULL DEFAULT 7;
+```    
