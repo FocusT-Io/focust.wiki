@@ -4,8 +4,8 @@
  2. Delete column `organization_id` from the table `host_user`  
  3. Add INT `app_full_id` field/column to the `screenshot` table. This is referance to the table `app_full`. This field will replace `attendance_id` field when we are ready. This field finally will be not nulable.  
  4. Make the column `attendance_id` of the table `screenshot` nullable and on delete set this column null   
- 5. We have to have 2 predefined entries in the table `app`  
- 6. We have to have 2 predefined entries in the table `app_full`  
+ 5. We have to have predefined entry in the table `app`  
+ 6. We have to have predefined entry in the table `app_full`  
   
   
 ## Corresponding SQL queries  
@@ -51,19 +51,15 @@ ON DELETE SET NULL;
 ```  
   
   
-#### 5. predefined entries in the table `app`  
+#### 5.  predefined entry in the table `app`  
 ```sql  
 INSERT INTO app (id, title)
-VALUES 
-  (1, '___offline___'),
-  (2, '___in_break___');
+VALUES (1, '___special___');
 ```  
   
   
 #### 6. predefined entries in the table `app_full`  
 ```sql  
 INSERT INTO app_full (id, app_id, image_path)
-VALUES 
-  (1, 1, '___offline___'),
-  (2, 2, '___in_break___');
+VALUES (1, 1, '___special___');
 ```  
