@@ -27,4 +27,23 @@ UPDATE screenshot s
 SET app_full_id = aft.app_full_id
 FROM app_full_times aft
 WHERE s.attendance_id = aft.id;
-```
+```  
+  
+  
+#### 4. Make the column `attendance_id` of the table `screenshot` nullable and on delete set this column null  
+```sql  
+-- 1. Make the column nullable (if it isn't already)
+ALTER TABLE screenshot
+ALTER COLUMN attendance_id DROP NOT NULL;
+
+-- 2. Drop the existing foreign key constraint
+ALTER TABLE screenshot
+DROP CONSTRAINT fk_58991e41163dda15;
+
+-- 3. Recreate the foreign key with ON DELETE SET NULL
+ALTER TABLE screenshot
+ADD CONSTRAINT fk_58991e41163dda15
+FOREIGN KEY (attendance_id)
+REFERENCES app_full_times(id)
+ON DELETE SET NULL;
+```  
