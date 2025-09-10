@@ -19,4 +19,11 @@ DROP COLUMN organization_id;
 ```sql  
 ALTER TABLE screenshot
 ADD COLUMN app_full_id integer REFERENCES app_full(id) ON DELETE SET NULL;
-```  
+```   
+###### Filling new column with data  
+```sql
+UPDATE screenshot s
+SET app_full_id = aft.app_full_id
+FROM app_full_times aft
+WHERE s.attendance_id = aft.id;
+```
