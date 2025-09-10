@@ -125,3 +125,10 @@ FOREIGN KEY (attendance_id) REFERENCES app_full_times(id) ON DELETE SET NULL;
 
 CREATE INDEX idx_58991e41163dda15 ON screenshot(attendance_id);
 ```  
+  
+  
+  
+## Some extra notes  
+ 1. color for offline is 16  
+ 2. color for break is 96  
+ 3. color in case of idle is  (112 + current_app_color)  
