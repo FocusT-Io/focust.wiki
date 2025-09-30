@@ -5,6 +5,7 @@
  |-------|----------------------------------|-----------------------------|-------------------------------------
  |  1    | login                            | Unauthorized (401)          | Password is wrong                 
  |       |                                  | Forbidden (403)			  | username/email is wrong
+  |       |                                 | Forbidden (403)			  | Main token (being in Autorization header) is wrong
  |       |                                  | InternalServerError (500)   | Some internal error (for example DB)
  |       |                                  |                             |
  |  2    | directSocketCall (instant)       | Unauthorized                | token is invalid                         
