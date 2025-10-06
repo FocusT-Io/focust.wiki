@@ -9,7 +9,7 @@
 #### 1. Add a column `max_keep_db_data_days` to the table `plan`    
 ```sql
 ALTER TABLE plan
-ADD COLUMN max_keep_db_data_days smallint NOT NULL DEFAULT 180;
+ADD COLUMN max_keep_db_data_days SMALLINT NOT NULL DEFAULT 180;
 ```    
   
   
