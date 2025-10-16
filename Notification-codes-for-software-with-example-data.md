@@ -58,19 +58,30 @@
         {ua: 1657437, uc: "dmfZp8dKIFBb1S5"}
     ], 
     data: {
-        requestType: 2009,
-        is_software_visible: true,
-        break_time: 3600,
-        idle_time: 180,
-        screenshot_limit_per_hour: 20,
-        max_idle_time: -1, // -1 means infinite
-        monday: true,
-        tuesday: true,
-        wednesday: true,
-        thursday: true,
-        friday: true,
-        saturday: true,
-        sunday: true
+        "requestType": 2009,
+        "break_time": 1800,
+        "friday": true,
+        "has_permission_for_manual_time_request": true,
+        "has_permission_for_own_screenshots": false,
+        "has_permission_for_own_screenshots_delete": false,
+        "has_permission_for_own_times": true,
+        "has_permission_for_own_times_delete": false,
+        "has_permission_for_personal_dashboard": true,
+        "id": 1,
+        "idle_time": 180,
+        "is_video_enabled": true,
+        "keep_video_days": 7,
+        "max_idle_time": 0,
+        "monday": true,
+        "monitoring_inform": false,
+        "saturday": false,
+        "screenshot_limit_per_hour": 6,
+        "screenshot_quality": 2,
+        "software_visible": 2,
+        "sunday": false,
+        "thursday": true,
+        "tuesday": true,
+        "wednesday": true
     }
 }
 ```  
