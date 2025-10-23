@@ -260,6 +260,40 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
     }
 }
 ```  
+
+## 132 -> Employee exits break in the host  
+
+```sql  
+{
+    recipients: [
+        {"ua": 1436782, "uc": "EH9e4oftyB52ET8"}, 
+        {"ua": 1567322, "uc": "e4BvMn2ygTqCbxM"},
+        {"ua": 1657437, "uc": "dmfZp8dKIFBb1S5"}
+    ], 
+    data: {
+        "requestType": 132, 
+        "boundUserId": 3,
+        "host_user_id": 100
+    }
+}
+```  
+
+## 133 -> Employee goes offline in the host  
+
+```sql  
+{
+    recipients: [
+        {"ua": 1436782, "uc": "EH9e4oftyB52ET8"}, 
+        {"ua": 1567322, "uc": "e4BvMn2ygTqCbxM"},
+        {"ua": 1657437, "uc": "dmfZp8dKIFBb1S5"}
+    ], 
+    data: {
+        "requestType": 133, 
+        "boundUserId": 3,
+        "host_user_id": 100
+    }
+}
+```  
   
   
 ## Vector notification  
