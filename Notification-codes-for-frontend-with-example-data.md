@@ -256,7 +256,7 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
     data: {
         "requestType": 131, 
         "boundUserId": 3,
-        "host_user_id": 100
+        "hostUserId": 100
     }
 }
 ```  
@@ -273,7 +273,16 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
     data: {
         "requestType": 132, 
         "boundUserId": 3,
-        "host_user_id": 100
+        "hostUserId": 100,
+        "attendanceStatus": 5,
+        "app":{
+           "app": "WhatsApp",
+           "appCategoryInt": 4,
+           "package": "C:\\WhatsApp",
+           "mainWndText": "WhatsApp call with Grig",
+           "url": "",
+           "is_url": false
+        }
     }
 }
 ```  
@@ -290,7 +299,7 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
     data: {
         "requestType": 133, 
         "boundUserId": 3,
-        "host_user_id": 100
+        "hostUserId": 100
     }
 }
 ```  
@@ -308,7 +317,7 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
         "requestType": 134, 
         "disconnectTime": 1761208414,
         "boundUserId": 3,
-        "host_user_id": 100
+        "hostUserId": 100
     }
 }
 ``` 
@@ -325,7 +334,33 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
     data: {
         "requestType": 135, 
         "boundUserId": 3,
-        "host_user_id": 100
+        "hostUserId": 100
+    }
+}
+``` 
+
+## 136 -> Employee started work on the host  
+
+```sql  
+{
+    recipients: [
+        {"ua": 1436782, "uc": "EH9e4oftyB52ET8"}, 
+        {"ua": 1567322, "uc": "e4BvMn2ygTqCbxM"},
+        {"ua": 1657437, "uc": "dmfZp8dKIFBb1S5"}
+    ], 
+    data: {
+        "requestType": 136, 
+        "boundUserId": 3,
+        "hostUserId": 100,
+        "attendanceStatus": 5,
+        "app":{
+           "app": "WhatsApp",
+           "appCategoryInt": 4,
+           "package": "C:\\WhatsApp",
+           "mainWndText": "WhatsApp call with Grig",
+           "url": "",
+           "is_url": false
+        }
     }
 }
 ``` 
