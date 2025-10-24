@@ -1,7 +1,8 @@
 ## Introduction  
   
  1. Add a column `daily_break_time_remaining_in_seconds` to the table `bound_user`   
- 2. Add unique index 
+ 2. Add unique index  
+ 3. Create a new table  
  
   
   
@@ -31,4 +32,12 @@ BEGIN
   END IF;
 END$$;
 ```   
+  
+### 3. Create a new table  
+```sql
+CREATE TABLE IF NOT EXISTS db_global_settings ( 
+  id SERIAL PRIMARY KEY CHECK (id=1),  
+  db_version INT NOT NULL  
+);
+```
   
