@@ -8,5 +8,5 @@
  |  6    | LL backend                       | 2443, 2030                  | C++ & Qt httpserver                 | &#x2611;
  |  7    | icons server                     | 3443                        | C++ & Qt httpserver                 | &#x2611;
  |  8    | app signing server               | 5443                        | C++ & Qt httpserver                 | &#x2610;
- |  9    | video agent                      | 6443,6080,6030              | C++ & Qt httpserver                 | &#x2611;
+ |  9    | video agent                      | 6443,6030                   | C++ & Qt httpserver                 | &#x2611;
  |  10   | software                         | NR                          | C++ & Qt Network                    | NR
