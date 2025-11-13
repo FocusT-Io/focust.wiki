@@ -27,7 +27,21 @@ tempus/albert.hakobyan
 
 **7) Vardan Rushanyan (7)**
 
-#### Missing hosts for Albert Hakobyan
+#### Missing hosts for Vardan Rushanyan
  1. desktop-6dchl9g 
  2. bidder-pc42
+
+**8) Hamlet Khachatryan (9)**
+
+#### Missing hosts for Hamlet Khachatryan
+ 1. bidder-pc7
+
+**9) Mike Karapetyan 7 hosts exist (ok)**
+
+**10) Vahram Matevosyan (4)**
+
+#### Missing hosts for Vahram Matevosyan
+ 1. customer-pc10
+
+
 
