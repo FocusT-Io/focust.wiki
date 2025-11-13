@@ -43,5 +43,55 @@ tempus/albert.hakobyan
 #### Missing hosts for Vahram Matevosyan
  1. customer-pc10
 
+**11) Shahen Hakobyan (11)**
+
+#### Missing hosts for Shahen Hakobyan
+ 1. desktop-s0ogl77
+ 2. (?) Shahen Hakobyan
+9b8c9fd1-90c2-4d0a-811e-0c0a02e6d020
+ 3. (?) Shahen Hakobyan
+b5062670-6fde-4771-a66d-54eb042a9abd
+ 4. (?) Shahen Hakobyan
+dc68bf02-4743-4a18-b41d-b5ea61009e8d
+
+**12) Harrisson Etienne (12)**
+
+#### Missing hosts for Harrisson Etienne
+ 1. customer-pc29
+
+**13) Nune Poghosyan (6)**
+
+#### Missing hosts for Nune Poghosyan
+ 1. customer-pc21
+ 2. desktop-kk7m2gj
+ 3. customer-pc6
+
+**14) Aleks Aleksanyan 4 hosts exist (ok)**
+
+**15) Hampartsoum Apkarian 2 hosts exist (ok)**
+
+**16) Sona Javadyan (3)**
+
+#### Missing hosts for Sona Javadyan
+ 1. customer-pc111
+ 2. (?) Sona Javadyan
+6db356dc-a055-467f-89d9-929ab80da5fe
+ 3. (?) Sona Javadyan
+bb1c2f0b-89d8-41d5-ae32-dc495d3fe24c
+
+**17) Rubina.Farah 1 host exist (ok)**
+
+**18) Polin Isakhaninamage 2 hosts exist (ok)**
+
+**19) Hrant Gabrielyan (6)**
+
+#### Missing hosts for Hrant Gabrielyan
+ 1. desktop-6dchl9g
+ 2. customer-pc21
+ 3. desktop-0h0lfqm
+ 4. customer-pc10
+
+**20) Polin Isakhaninamage 2 hosts exist (ok)**
+
 
 
