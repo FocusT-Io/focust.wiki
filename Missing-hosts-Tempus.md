@@ -109,33 +109,33 @@ d8ad890c-4706-4f0f-b93e-83b166d5d713
  4. (?) Artur Markosyan (Heavy PC)
 a8323439-591d-4553-a0d4-22096cf9e72a
 
-**16) Hovhannes Muradyan 5 hosts exist (ok)**
+**16) Karen Harutyunyan 13 hosts exist (ok)**
 
 **17) Gnel Sahakyan 11 hosts exist (ok)**  
 
-**18) Karen Harutyunyan 13 hosts exist (ok)**  
+**18) Laura Gevorgyan 11 hosts exist (ok)**
 
-**19) Nikolay Gasparyan 3 hosts exist (ok)**
+**19) Gevork Ekmekchyan 8 hosts exist (ok)**
 
-**20) Marina Galachyan 1 host exist (ok)**
+**20) Vardan Aghabekyan 8 hosts exist (ok)**
 
 **21) Mike Karapetyan 7 hosts exist (ok)**
 
-**22) Aleks Aleksanyan 4 hosts exist (ok)**
+**22) Agnesa Hovsepyan 7 hosts exist (ok)**
 
-**23) Hampartsoum Apkarian 2 hosts exist (ok)**
+**23) Hovhannes Muradyan 5 hosts exist (ok)**
 
-**24) Rubina Farah 1 host exist (ok)**
+**24)  Aleks Aleksanyan 4 hosts exist (ok)**
 
-**25) Polin Isakhaninamage 2 hosts exist (ok)**
+**25) Nikolay Gasparyan 3 hosts exist (ok)**
 
-**26) Agnesa Hovsepyan 7 hosts exist (ok)**
+**26) Polin Isakhaninamage 2 hosts exist (ok)**
 
-**27) Hovhannes Vardanyan 1 host exist (ok)**
+**27) Hampartsoum Apkarian 2 hosts exist (ok)**
 
-**28) Laura Gevorgyan 11 hosts exist (ok)**
+**28) Hovhannes Vardanyan 1 host exist (ok)**
 
-**29) Gevork Ekmekchyan 8 hosts exist (ok)**
+**29) Rubina Farah 1 host exist (ok)**
 
-**30) Vardan Aghabekyan 8 hosts exist (ok)**
+**30) Marina Galachyan 1 host exist (ok)**
 
