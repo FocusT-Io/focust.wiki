@@ -114,5 +114,28 @@ bb1c2f0b-89d8-41d5-ae32-dc495d3fe24c
  2. customer-pc32
  3. desktop-kk7m2gj
 
-**26) Gevork Ekmekchyan 8 hosts exist (ok)**
+**26) Vardan Aghabekyan 8 hosts exist (ok)**
+
+**27) Kay Razavi (3)**
+
+#### Missing hosts for Kay Razavi
+ 1. customer-pc10
+ 2. (?) Kay Razavi
+d8ad890c-4706-4f0f-b93e-83b166d5d713
+
+**28) Hovhannes Muradyan 5 hosts exist (ok)**
+
+**29) Gurgen Matevosyan (8)**
+
+#### Missing hosts for Gurgen Matevosyan
+ 1. customer-pc22
+
+**30) Artur Markosyan (6)**
+
+#### Missing hosts for Artur Markosyan
+ 1. desktop-r8imaoi
+ 2. desktop-s0ogl77
+ 3. desktop-c6hepn5
+ 4. (?) Artur Markosyan (Heavy PC)
+a8323439-591d-4553-a0d4-22096cf9e72a
 
