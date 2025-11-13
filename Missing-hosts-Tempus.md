@@ -79,7 +79,7 @@ dc68bf02-4743-4a18-b41d-b5ea61009e8d
  3. (?) Sona Javadyan
 bb1c2f0b-89d8-41d5-ae32-dc495d3fe24c
 
-**17) Rubina.Farah 1 host exist (ok)**
+**17) Rubina Farah 1 host exist (ok)**
 
 **18) Polin Isakhaninamage 2 hosts exist (ok)**
 
@@ -91,7 +91,28 @@ bb1c2f0b-89d8-41d5-ae32-dc495d3fe24c
  3. desktop-0h0lfqm
  4. customer-pc10
 
-**20) Polin Isakhaninamage 2 hosts exist (ok)**
+**20) Agnesa Hovsepyan 7 hosts exist (ok)**
 
+**21) Hovhannes Vardanyan 1 host exist (ok)**
 
+**22) Laura Gevorgyan 11 hosts exist (ok)**
+
+**23) Gevork Ekmekchyan 8 hosts exist (ok)**
+
+**24) Hayk Vardanyan (13)**
+
+#### Missing hosts for Hayk Vardanyan
+ 1. desktop-c6hepn5
+ 2. desktop-r8imaoi
+ 3. bidder-pc41
+ 4. bidder-pc40
+
+**25) Meri Babajanyan (11)**
+
+#### Missing hosts for Meri Babajanyan
+ 1. customer-pc23
+ 2. customer-pc32
+ 3. desktop-kk7m2gj
+
+**26) Gevork Ekmekchyan 8 hosts exist (ok)**
 
