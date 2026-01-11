@@ -318,8 +318,7 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
         "disconnectTime": 1761208414, // FROM ARMAN, Is this socket disconnect epoch? 
         "boundUserId": 3,
         "hostUserId": 100,
-        "addressInNoty": "",  -- newly added // (I need unique identifier of my notifier data item, if Rest API will start to send hostUserId                      
-I think it also could work as unique identifier)
+        "addressInNoty": "",  -- newly added // (I need unique identifier of my notifier data item, if Rest API will start to send hostUserId I think it also could work as unique identifier)               
     }
 }
 ``` 
