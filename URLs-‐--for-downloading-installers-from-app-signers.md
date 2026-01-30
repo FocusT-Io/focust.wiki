@@ -1,1 +1,1 @@
-[will be done](${llbackend}/download_installer?os=1&organization_id=1)
+${llbackend}/download_installer?os=1&organization_id=1
