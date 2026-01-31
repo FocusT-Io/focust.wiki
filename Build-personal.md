@@ -12,4 +12,9 @@ See: https://chat.openai.com/share/3cced138-9b29-41c9-b70d-74eb813ae078
    
 The hostname (apps.focust.io) can vary  
   
-If everything is ok, then steps [1-4] should be done once per developer host.  
+If everything is ok, then steps [1-4] should be done once per developer host.   
+  
+  
+### Related Tasks  
+ 1. https://github.com/focustm/focust-employee-dashboard/issues/19  
+
