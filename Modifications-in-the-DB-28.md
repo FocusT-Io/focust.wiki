@@ -9,5 +9,5 @@
 #### 1. Add a column `os_uuid` to the table `host`. This field can be null  
 ```sql
 ALTER TABLE host
-ADD COLUMN time_diff_with_backend INT;
+ADD COLUMN time_diff_with_backend INTEGER NOT NULL DEFAULT 0;
 ```    
