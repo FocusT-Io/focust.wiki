@@ -1,5 +1,13 @@
 ## From llBackend -> mainly requires token  
 
+ 1. organization_id  # when <1 then installer does not binded to specific organization  
+ 2. OS id (win_x64=1, ...) in case download is done from backend then this field is mandatory, in case from app signer there is a default win_x64  
+
+## some warnings  
+ 1. if nothing is found for specified OS+hardware old error code remains -> message can stay the same  
+ 2. there will be response code that file is there, file is installer but not signed (either windows defender warning will appear during installation or mac gatekeeper warning will appear)  
+ 3. There will be code that says that the return file is not installer but prebuild package  
+
 #### For the given organization and for Windows X64  
   
 ${llbackend}/download_installer?os=1&organization_id=1  
