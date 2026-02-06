@@ -6,7 +6,7 @@
   
 ## Corresponding SQL queries  
   
-#### 1. Add a column `os_uuid` to the table `host`. This field can be null  
+#### 1. Add a column `time_diff_with_backend` to the table `host`. This field can be null  
 ```sql
 ALTER TABLE host
 ADD COLUMN time_diff_with_backend INTEGER NOT NULL DEFAULT 0;
