@@ -41,7 +41,7 @@ DROP TABLE software_type;
 CREATE TABLE IF NOT EXISTS installer_data (
     id SERIAL PRIMARY KEY,
     organization_id INT NOT NULL,
-    software_id BIGINT NOT NULL UNIQUE
+    installer_id BIGINT NOT NULL UNIQUE
 );
 ```
 
