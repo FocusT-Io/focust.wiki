@@ -38,7 +38,7 @@ DROP TABLE software_type;
   
 #### 3. Add a table `installer_data`. Preliminary, this will have 2 columns `installer_id`, `organization_id`. Both of them are INTEGER  
 ```sql
-CREATE TABLE IF NOT EXIST installer_data (
+CREATE TABLE IF NOT EXISTS installer_data (
     id SERIAL PRIMARY KEY,
     organization_id INT NOT NULL,
     software_id BIGINT NOT NULL UNIQUE
