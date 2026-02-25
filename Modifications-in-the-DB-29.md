@@ -40,7 +40,8 @@ DROP TABLE software_type;
 ```sql
 CREATE TABLE installer_data (
     id SERIAL PRIMARY KEY,
-    organization_id INT NOT NULL
+    organization_id INT NOT NULL,
+    software_id BIGINT NOT NULL UNIQUE
 );
 ```
 
