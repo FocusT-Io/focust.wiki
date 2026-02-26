@@ -40,7 +40,8 @@ DROP TABLE software_type;
 ```sql
 CREATE TABLE IF NOT EXISTS installer_data (
     installer_id BIGINT PRIMARY KEY,
-    organization_id INT NOT NULL
+    organization_id INT NOT NULL,
+    os SMALLINT NOT NULL
 );
 ```
 
