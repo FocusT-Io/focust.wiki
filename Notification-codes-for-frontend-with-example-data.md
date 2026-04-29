@@ -479,7 +479,6 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
         requestType: 140,   # Let's assume that 140 means Employee attendance status is changed  
         boundUserId: 3,     # Here we should provide information, that the frontend can find ...  
         attendanceStatus: 2, # values are in the range [1,7], 2 means productive
-        "hostId": 100,
         "hostName": "znmugato30",
         "hostUserId": 200,
         "hostUserName": "kalantar"
