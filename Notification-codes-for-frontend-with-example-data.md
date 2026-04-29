@@ -147,6 +147,23 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
     }
 }
 ```  
+
+## 107 -> Employee attendance status is changed    
+
+```js  
+{
+    recipients: [
+        {ua: 1436782, uc: "EH9e4oftyB52ET8"}, 
+        {ua: 1567322, uc: "e4BvMn2ygTqCbxM"},
+        {ua: 1657437, uc: "dmfZp8dKIFBb1S5"}
+    ], 
+    data: {
+        requestType: 107,   # Let's assume that 106 means Employee attendance status is changed  
+        boundUserId: 3,     # Here we should provide information, that the frontend can find ...  
+        attendanceStatus: 2 # values are in the range [1,7], 2 means productive
+    }
+}
+```  
   
 ## 110 -> New notification for organization     
 
@@ -448,6 +465,27 @@ https://docs.google.com/presentation/d/1Y6hNrMKv12x-M7hAtdZ45BMp77OoX8SHkKS2GDq3
 }
 ``` 
 
+
+## 140 -> Employee attendance status changed on the host  
+
+```js  
+{
+    recipients: [
+        {ua: 1436782, uc: "EH9e4oftyB52ET8"}, 
+        {ua: 1567322, uc: "e4BvMn2ygTqCbxM"},
+        {ua: 1657437, uc: "dmfZp8dKIFBb1S5"}
+    ], 
+    data: {
+        requestType: 140,   # Let's assume that 140 means Employee attendance status is changed  
+        boundUserId: 3,     # Here we should provide information, that the frontend can find ...  
+        attendanceStatus: 2, # values are in the range [1,7], 2 means productive
+        "hostId": 100,
+        "hostName": "znmugato30",
+        "hostUserId": 200,
+        "hostUserName": "kalantar"
+    }
+}
+```  
 
   
 ## Vector notification  
