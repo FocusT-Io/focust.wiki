@@ -1,17 +1,17 @@
 ```JS
 (() => {
-    
-	//const WS_URL = "wss://localnet3.focust.io:6443/websocket_connect?srvid=1&code=nSzfrRQeVQuTaDDgH8rg&sock_addr=1640677507078";
+    //const WS_URL = "wss://localnet3.focust.io:6443/websocket_connect?srvid=1&code=nSzfrRQeVQuTaDDgH8rg&sock_addr=1640677507078";
 	//const WS_URL = "wss://localnet3.focust.io:6443/websocket_connect?srvid=1&code=nSzfrRQeVQuTaDDgH8rg&sock_addr=1636382539792";
 	const WS_URL = "wss://api.focust.io:6443/websocket_connect?srvid=1&code=nSzfrRQeVQuTaDDgH8rg&sock_addr=9869834848468";
-    
-	const MIME = 'video/mp4; codecs="avc1.42E01E"';
+	
+    const MIME = 'video/mp4; codecs="avc1.42E01E"';
 
     const KEEP_BEHIND_SECONDS = 30;
+    //const LIVE_DELAY = 0.5;
+    //const MAX_LIVE_DELAY = 1.0;
+	const LIVE_DELAY = 20.0;
+	const MAX_LIVE_DELAY = 25.0;
 
-    //
-    // Stop previous test if this script is executed again.
-    //
     if (window.rawWsMseTestStop) {
         window.rawWsMseTestStop();
     }
@@ -95,18 +95,6 @@
             )
         ) {
             socket.close();
-        }
-
-        try {
-            if (
-                mediaSource.readyState === "open" &&
-                sourceBuffer &&
-                !sourceBuffer.updating
-            ) {
-                mediaSource.endOfStream();
-            }
-        }
-        catch (e) {
         }
 
         console.log("Test stopped");
@@ -244,12 +232,34 @@
                         );
                     }
 
-                    console.log(
-                        "Buffered:",
-                        ranges,
-                        "currentTime:",
-                        video.currentTime
-                    );
+                    if (sourceBuffer.buffered.length > 0) {
+                        const bufferedEnd = sourceBuffer.buffered.end(sourceBuffer.buffered.length - 1);
+                        const delay = bufferedEnd - video.currentTime;
+
+                        console.log(
+                            "currentTime:",
+                            video.currentTime,
+                            "bufferedEnd:",
+                            bufferedEnd,
+                            "delay:",
+                            delay
+                        );
+
+                        if (
+                            initialSeekDone &&
+                            delay > MAX_LIVE_DELAY
+                        ) {
+                            video.currentTime = Math.max(
+                                sourceBuffer.buffered.start(sourceBuffer.buffered.length - 1),
+                                bufferedEnd - LIVE_DELAY
+                            );
+
+                            console.log(
+                                "Jump to live edge:",
+                                video.currentTime
+                            );
+                        }
+                    }
 
                     if (
                         !initialSeekDone &&
@@ -257,12 +267,12 @@
                     ) {
                         initialSeekDone = true;
 
-                        const firstStart =
-                            sourceBuffer.buffered.start(0);
+                        const bufferedEnd = sourceBuffer.buffered.end(sourceBuffer.buffered.length - 1);
 
-                        if (video.currentTime < firstStart) {
-                            video.currentTime = firstStart;
-                        }
+                        video.currentTime = Math.max(
+                            sourceBuffer.buffered.start(sourceBuffer.buffered.length - 1),
+                            bufferedEnd - LIVE_DELAY
+                        );
                     }
 
                     if (video.paused) {
@@ -274,15 +284,7 @@
                         );
                     }
 
-                    //
-                    // Keep only the most recent 30 seconds behind playback.
-                    //
                     if (removeOldBufferIfNeeded()) {
-                        //
-                        // remove() is asynchronous.
-                        // Its completion will trigger updateend again,
-                        // and appendNext() will be called then.
-                        //
                         return;
                     }
 
@@ -334,20 +336,12 @@
                     totalReceived
                 );
 
-                //
-                // Keep last 5 WebSocket messages for diagnostics.
-                //
                 recentChunks.push(event.data);
 
                 if (recentChunks.length > 5) {
                     recentChunks.shift();
                 }
 
-                //
-                // Important:
-                // append exactly the received WebSocket message.
-                // No MP4 parsing/merging here.
-                //
                 queue.push(event.data);
 
                 appendNext();
