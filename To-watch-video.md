@@ -1,90 +1,60 @@
 ```JS
 (() => {
-    // =====================================================
-    // CONFIGURATION
-    // =====================================================
-
-    //const WS_URL = "wss://localnet3.focust.io:6443/websocket_connect?srvid=1&code=nSzfrRQeVQuTaDDgH8rg&sock_addr=1640677507078";
+    
+	//const WS_URL = "wss://localnet3.focust.io:6443/websocket_connect?srvid=1&code=nSzfrRQeVQuTaDDgH8rg&sock_addr=1640677507078";
 	//const WS_URL = "wss://localnet3.focust.io:6443/websocket_connect?srvid=1&code=nSzfrRQeVQuTaDDgH8rg&sock_addr=1636382539792";
 	const WS_URL = "wss://api.focust.io:6443/websocket_connect?srvid=1&code=nSzfrRQeVQuTaDDgH8rg&sock_addr=9869834848468";
+    
+	const MIME = 'video/mp4; codecs="avc1.42E01E"';
 
-    const MIME = 'video/mp4; codecs="avc1.42E01E"';
+    const KEEP_BEHIND_SECONDS = 30;
 
-    // =====================================================
-    // CLEAN PREVIOUS TEST
-    // =====================================================
-
-    if (window.wsVideoTest) {
-        try {
-            window.wsVideoTest.stop();
-        } catch (e) {
-            console.warn(e);
-        }
+    //
+    // Stop previous test if this script is executed again.
+    //
+    if (window.rawWsMseTestStop) {
+        window.rawWsMseTestStop();
     }
 
-    // =====================================================
-    // VIDEO
-    // =====================================================
+    let video = document.getElementById("rawWsVideo");
 
-    const video = document.createElement("video");
+    if (!video) {
+        video = document.createElement("video");
+        video.id = "rawWsVideo";
+        video.autoplay = true;
+        video.muted = true;
+        video.controls = true;
 
-    video.controls = true;
-    video.autoplay = true;
-    video.muted = true;
-    video.playsInline = true;
+        video.style.width = "100%";
+        video.style.maxWidth = "1200px";
+        video.style.background = "black";
 
-    video.style.cssText = `
-        position: fixed;
-        top: 20px;
-        left: 20px;
-        width: 640px;
-        max-width: 90vw;
-        background: black;
-        z-index: 999999;
-        border: 2px solid blue;
-    `;
-
-    document.body.appendChild(video);
-
-    // =====================================================
-    // MEDIA SOURCE
-    // =====================================================
+        document.body.prepend(video);
+    }
 
     const mediaSource = new MediaSource();
-    const objectURL = URL.createObjectURL(mediaSource);
-
-    video.src = objectURL;
 
     let sourceBuffer = null;
+    let socket = null;
 
-    let queue = [];
-    let stopped = false;
-
-    let receivedMessages = 0;
-    let receivedBytes = 0;
-
-    let appendedMessages = 0;
-    let appendedBytes = 0;
-
-    let firstSeekDone = false;
-
-    // =====================================================
-    // DIAGNOSTIC ONLY
-    // =====================================================
-
+    const queue = [];
     const recentChunks = [];
 
+    let receivedMessages = 0;
+    let totalReceived = 0;
+    let initialSeekDone = false;
+    let stopped = false;
+
+    video.src = URL.createObjectURL(mediaSource);
+
     function dumpRecentChunks() {
-        if (recentChunks.length === 0) {
-            console.warn("No recent chunks to dump");
+        if (recentChunks.length < 1) {
             return;
         }
 
-        const sizes = recentChunks.map((data) => data.byteLength);
-
         console.log(
             "Dumping last WebSocket chunks:",
-            sizes
+            recentChunks.map(x => x.byteLength)
         );
 
         const blob = new Blob(
@@ -95,8 +65,8 @@
         );
 
         const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
 
+        const a = document.createElement("a");
         a.href = url;
         a.download = "last_5_chunks.bin";
 
@@ -104,15 +74,45 @@
         a.click();
         a.remove();
 
-        setTimeout(() => {
-            URL.revokeObjectURL(url);
-        }, 1000);
+        setTimeout(
+            () => URL.revokeObjectURL(url),
+            1000
+        );
     }
 
-    // =====================================================
-    // APPEND
-    // =====================================================
-	const socket = new WebSocket(WS_URL);
+    function stopTest() {
+        if (stopped) {
+            return;
+        }
+
+        stopped = true;
+
+        if (
+            socket &&
+            (
+                socket.readyState === WebSocket.OPEN ||
+                socket.readyState === WebSocket.CONNECTING
+            )
+        ) {
+            socket.close();
+        }
+
+        try {
+            if (
+                mediaSource.readyState === "open" &&
+                sourceBuffer &&
+                !sourceBuffer.updating
+            ) {
+                mediaSource.endOfStream();
+            }
+        }
+        catch (e) {
+        }
+
+        console.log("Test stopped");
+    }
+
+    window.rawWsMseTestStop = stopTest;
 
     function appendNext() {
         if (stopped) {
@@ -123,15 +123,11 @@
             return;
         }
 
-        if (mediaSource.readyState !== "open") {
-            return;
-        }
-
         if (sourceBuffer.updating) {
             return;
         }
 
-        if (queue.length === 0) {
+        if (queue.length < 1) {
             return;
         }
 
@@ -145,11 +141,8 @@
             );
 
             sourceBuffer.appendBuffer(data);
-
-            appendedMessages++;
-            appendedBytes += data.byteLength;
-
-        } catch (e) {
+        }
+        catch (e) {
             console.error(
                 "appendBuffer ERROR:",
                 e
@@ -161,86 +154,58 @@
             );
 
             dumpRecentChunks();
-			socket.close();
+            stopTest();
         }
     }
 
-    // =====================================================
-    // BUFFER INFO
-    // =====================================================
-
-    function getBufferedRanges() {
-        const result = [];
-
+    function removeOldBufferIfNeeded() {
         if (!sourceBuffer) {
-            return result;
+            return false;
         }
 
-        for (
-            let i = 0;
-            i < sourceBuffer.buffered.length;
-            ++i
-        ) {
-            result.push({
-                start: sourceBuffer.buffered.start(i),
-                end: sourceBuffer.buffered.end(i)
-            });
+        if (sourceBuffer.updating) {
+            return false;
         }
 
-        return result;
-    }
-
-    function handleUpdateEnd() {
-        if (stopped) {
-            return;
+        if (sourceBuffer.buffered.length < 1) {
+            return false;
         }
 
-        const ranges = getBufferedRanges();
+        if (video.currentTime <= KEEP_BEHIND_SECONDS) {
+            return false;
+        }
+
+        const bufferedStart = sourceBuffer.buffered.start(0);
+        const removeEnd = video.currentTime - KEEP_BEHIND_SECONDS;
+
+        if (removeEnd <= bufferedStart) {
+            return false;
+        }
 
         console.log(
-            "Buffered:",
-            ranges,
-            "currentTime:",
-            video.currentTime
+            "Removing old buffer:",
+            bufferedStart,
+            "->",
+            removeEnd
         );
 
-        //
-        // Only once:
-        // move playback to the beginning of the live buffered range.
-        //
-        if (
-            !firstSeekDone &&
-            sourceBuffer.buffered.length > 0
-        ) {
-            const first =
-                sourceBuffer.buffered.start(0);
-
-            console.log(
-                "Initial seek:",
-                video.currentTime,
-                "->",
-                first
+        try {
+            sourceBuffer.remove(
+                bufferedStart,
+                removeEnd
             );
 
-            video.currentTime = first;
-            firstSeekDone = true;
+            return true;
         }
+        catch (e) {
+            console.error(
+                "SourceBuffer.remove ERROR:",
+                e
+            );
 
-        if (video.paused) {
-            video.play().catch((e) => {
-                console.warn(
-                    "video.play() failed:",
-                    e
-                );
-            });
+            return false;
         }
-
-        appendNext();
     }
-
-    // =====================================================
-    // MEDIA SOURCE OPEN
-    // =====================================================
 
     mediaSource.addEventListener(
         "sourceopen",
@@ -249,159 +214,160 @@
 
             if (!MediaSource.isTypeSupported(MIME)) {
                 console.error(
-                    "Unsupported MIME:",
+                    "MIME not supported:",
                     MIME
                 );
 
                 return;
             }
 
-            try {
-                sourceBuffer =
-                    mediaSource.addSourceBuffer(MIME);
+            sourceBuffer = mediaSource.addSourceBuffer(MIME);
+            sourceBuffer.mode = "segments";
 
-                sourceBuffer.mode = "segments";
+            console.log("SourceBuffer CREATED");
 
-                sourceBuffer.addEventListener(
-                    "updateend",
-                    handleUpdateEnd
-                );
+            sourceBuffer.addEventListener(
+                "updateend",
+                () => {
+                    const ranges = [];
 
-                sourceBuffer.addEventListener(
-                    "error",
-                    (e) => {
-                        console.error(
-                            "SourceBuffer ERROR:",
-                            e
+                    for (
+                        let i = 0;
+                        i < sourceBuffer.buffered.length;
+                        ++i
+                    ) {
+                        ranges.push(
+                            {
+                                start: sourceBuffer.buffered.start(i),
+                                end: sourceBuffer.buffered.end(i)
+                            }
                         );
-
-                        // DIAGNOSTIC ONLY
-                        dumpRecentChunks();
                     }
+
+                    console.log(
+                        "Buffered:",
+                        ranges,
+                        "currentTime:",
+                        video.currentTime
+                    );
+
+                    if (
+                        !initialSeekDone &&
+                        sourceBuffer.buffered.length > 0
+                    ) {
+                        initialSeekDone = true;
+
+                        const firstStart =
+                            sourceBuffer.buffered.start(0);
+
+                        if (video.currentTime < firstStart) {
+                            video.currentTime = firstStart;
+                        }
+                    }
+
+                    if (video.paused) {
+                        video.play().catch(
+                            e => console.warn(
+                                "video.play() failed:",
+                                e
+                            )
+                        );
+                    }
+
+                    //
+                    // Keep only the most recent 30 seconds behind playback.
+                    //
+                    if (removeOldBufferIfNeeded()) {
+                        //
+                        // remove() is asynchronous.
+                        // Its completion will trigger updateend again,
+                        // and appendNext() will be called then.
+                        //
+                        return;
+                    }
+
+                    appendNext();
+                }
+            );
+
+            sourceBuffer.addEventListener(
+                "error",
+                e => {
+                    console.error(
+                        "SourceBuffer ERROR:",
+                        e
+                    );
+
+                    dumpRecentChunks();
+                    stopTest();
+                }
+            );
+
+            socket = new WebSocket(WS_URL);
+            socket.binaryType = "arraybuffer";
+
+            socket.onopen = () => {
+                console.log(
+                    "WebSocket CONNECTED"
                 );
+            };
+
+            socket.onmessage = event => {
+                if (!(event.data instanceof ArrayBuffer)) {
+                    console.warn(
+                        "Unexpected WebSocket data:",
+                        typeof event.data
+                    );
+
+                    return;
+                }
+
+                ++receivedMessages;
+                totalReceived += event.data.byteLength;
 
                 console.log(
-                    "SourceBuffer CREATED"
+                    "WS:",
+                    receivedMessages,
+                    "size:",
+                    event.data.byteLength,
+                    "total:",
+                    totalReceived
                 );
+
+                //
+                // Keep last 5 WebSocket messages for diagnostics.
+                //
+                recentChunks.push(event.data);
+
+                if (recentChunks.length > 5) {
+                    recentChunks.shift();
+                }
+
+                //
+                // Important:
+                // append exactly the received WebSocket message.
+                // No MP4 parsing/merging here.
+                //
+                queue.push(event.data);
 
                 appendNext();
+            };
 
-            } catch (e) {
+            socket.onerror = e => {
                 console.error(
-                    "addSourceBuffer failed:",
+                    "WebSocket ERROR:",
                     e
                 );
-            }
+            };
+
+            socket.onclose = e => {
+                console.warn(
+                    "WebSocket CLOSED:",
+                    e
+                );
+            };
         }
     );
-
-    mediaSource.addEventListener(
-        "sourceclose",
-        () => {
-            console.warn(
-                "MediaSource CLOSED"
-            );
-        }
-    );
-
-    mediaSource.addEventListener(
-        "sourceended",
-        () => {
-            console.warn(
-                "MediaSource ENDED"
-            );
-        }
-    );
-
-    // =====================================================
-    // WEBSOCKET
-    // =====================================================
-
-    //const socket = new WebSocket(WS_URL);
-
-    socket.binaryType = "arraybuffer";
-
-    socket.onopen = () => {
-        console.log(
-            "WebSocket CONNECTED"
-        );
-    };
-
-    socket.onmessage = (event) => {
-        if (stopped) {
-            return;
-        }
-
-        if (!(event.data instanceof ArrayBuffer)) {
-            console.warn(
-                "Non binary WebSocket message:",
-                event.data
-            );
-
-            return;
-        }
-
-        receivedMessages++;
-        receivedBytes += event.data.byteLength;
-
-        console.log(
-            "WS:",
-            receivedMessages,
-            "size:",
-            event.data.byteLength,
-            "total:",
-            receivedBytes
-        );
-
-        //
-        // IMPORTANT:
-        //
-        // NO PARSING
-        // NO FILTERING
-        // NO MERGING
-        //
-        // Keep exactly the byte stream/order
-        // received from backend.
-        //
-        queue.push(event.data);
-
-        // =================================================
-        // DIAGNOSTIC ONLY
-        //
-        // Keep the same ArrayBuffer object.
-        // No copying, parsing or modification.
-        // =================================================
-
-        recentChunks.push(event.data);
-
-        if (recentChunks.length > 5) {
-            recentChunks.shift();
-        }
-
-        appendNext();
-    };
-
-    socket.onerror = (e) => {
-        console.error(
-            "WebSocket ERROR:",
-            e
-        );
-    };
-
-    socket.onclose = (e) => {
-        console.warn(
-            "WebSocket CLOSED",
-            {
-                code: e.code,
-                reason: e.reason,
-                clean: e.wasClean
-            }
-        );
-    };
-
-    // =====================================================
-    // VIDEO EVENTS
-    // =====================================================
 
     video.addEventListener(
         "loadedmetadata",
@@ -418,32 +384,21 @@
     );
 
     video.addEventListener(
-        "playing",
-        () => {
-            console.log(
-                "VIDEO PLAYING",
-                {
-                    currentTime:
-                        video.currentTime,
-
-                    buffered:
-                        getBufferedRanges()
-                }
-            );
-        }
-    );
-
-    video.addEventListener(
         "waiting",
         () => {
             console.log(
                 "VIDEO WAITING",
                 {
-                    currentTime:
-                        video.currentTime,
-
-                    buffered:
-                        getBufferedRanges()
+                    currentTime: video.currentTime,
+                    buffered: Array.from(
+                        {
+                            length: video.buffered.length
+                        },
+                        (_,i) => ({
+                            start: video.buffered.start(i),
+                            end: video.buffered.end(i)
+                        })
+                    )
                 }
             );
         }
@@ -454,90 +409,15 @@
         () => {
             console.error(
                 "VIDEO ERROR",
-                {
-                    code:
-                        video.error?.code,
-
-                    message:
-                        video.error?.message
-                }
+                video.error
+                    ? {
+                        code: video.error.code,
+                        message: video.error.message
+                    }
+                    : null
             );
         }
     );
-
-    // =====================================================
-    // DEBUG API
-    // =====================================================
-
-    window.wsVideoTest = {
-        socket,
-        video,
-        mediaSource,
-
-        stats() {
-            console.log({
-                socketState:
-                    socket.readyState,
-
-                mediaState:
-                    mediaSource.readyState,
-
-                receivedMessages,
-                receivedBytes,
-
-                appendedMessages,
-                appendedBytes,
-
-                queueLength:
-                    queue.length,
-
-                videoTime:
-                    video.currentTime,
-
-                videoWidth:
-                    video.videoWidth,
-
-                videoHeight:
-                    video.videoHeight,
-
-                buffered:
-                    getBufferedRanges(),
-
-                videoError:
-                    video.error?.message
-            });
-        },
-
-        // DIAGNOSTIC ONLY
-        dumpRecent() {
-            dumpRecentChunks();
-        },
-
-        stop() {
-            stopped = true;
-            queue = [];
-
-            try {
-                socket.close();
-            } catch (e) {
-            }
-
-            try {
-                video.pause();
-                video.removeAttribute("src");
-                video.load();
-                video.remove();
-            } catch (e) {
-            }
-
-            try {
-                URL.revokeObjectURL(objectURL);
-            } catch (e) {
-            }
-
-            console.log("Test stopped");
-        }
-    };
 
     console.log(
         "RAW WebSocket -> MSE test initialized"
