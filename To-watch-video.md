@@ -1,3 +1,16 @@
+## Stop tests and clear console  
+```JS
+window.rawWsMseTestStop(); 
+```
+```JS
+document.getElementById("rawWsVideo").remove(); 
+```
+```JS
+console.clear();
+```
+
+## Start video from predefined host 
+  
 ```JS
 (() => {
     //const WS_URL = "wss://localnet3.focust.io:6443/websocket_connect?srvid=1&code=nSzfrRQeVQuTaDDgH8rg&sock_addr=1640677507078";
