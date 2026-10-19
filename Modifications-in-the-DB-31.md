@@ -2,9 +2,9 @@
   
  1. SMALLINT `video_bit_rate_mbit` to the table `settings`. This field shall be like enum, that's why it shall have only the following predefined values `[1,5,10,50,100,200]`. To force to have only these predefined values there shall be coinstrant      
  2. Add table `video_agent_family` (int id, text friendly_name, text description)  
- 3. In the table `llagent` add field `video_agent_family_id`. This field is nullable, and it is a reference to the table `video_agent_family`.  
- 4. Delete fields `description` and `friendly_name` from the table `llagent`  
- 5. Add fields integer `organization_id` and boolean `can_be_used_by_child_organizations` to the table `task_status`  
+ 3. In the table `llagent` add field `video_agent_family_id`. This field is nullable, and it is a reference to the table `video_agent_family`.    
+ 4. Add fields integer `organization_id` and boolean `can_be_used_by_child_organizations` to the table `task_status`  
+ 5. Delete fields `description` and `friendly_name` from the table `llagent`  
   
   
 ## Corresponding SQL queries  
@@ -34,9 +34,20 @@ ADD CONSTRAINT fk_llagent_video_agent_family
     FOREIGN KEY (video_agent_family_id)
     REFERENCES public.video_agent_family(id)
     ON DELETE SET NULL;
+``` 
+  
+#### 4. Add fields `organization_id` and `can_be_used_by_child_organizations` to the table `task_status`  
+```sql
+ALTER TABLE public.task_status
+    ADD COLUMN organization_id INTEGER NULL,
+    ADD COLUMN can_be_used_by_child_organizations BOOLEAN NOT NULL DEFAULT TRUE,
+    ADD CONSTRAINT fk_task_status_organization
+        FOREIGN KEY (organization_id)
+        REFERENCES public.organization(id)
+        ON DELETE CASCADE;
 ```
   
-#### 4. Delete fields `description` and `friendly_name` from the table `llagent`  
+#### 5. Delete fields `description` and `friendly_name` from the table `llagent`  
 ```sql
 ALTER TABLE public.llagent
 DROP COLUMN IF EXISTS description,
@@ -47,15 +58,4 @@ DROP TRIGGER IF EXISTS trg_llagent_set_friendly_name ON public.llagent;
 ```
 ```sql
 DROP FUNCTION IF EXISTS public.llagent_set_friendly_name();
-```  
-  
-#### 5. Add fields `organization_id` and `can_be_used_by_child_organizations` to the table `task_status`  
-```sql
-ALTER TABLE public.task_status
-    ADD COLUMN organization_id INTEGER NULL,
-    ADD COLUMN can_be_used_by_child_organizations BOOLEAN NOT NULL DEFAULT TRUE,
-    ADD CONSTRAINT fk_task_status_organization
-        FOREIGN KEY (organization_id)
-        REFERENCES public.organization(id)
-        ON DELETE CASCADE;
-```
+``` 
