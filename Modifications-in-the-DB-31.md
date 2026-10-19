@@ -8,6 +8,7 @@
  6. Add a field integer `task_id` to the table `employees_attendances_times`. This is reference to the field `id` of the table `task`.  
  7. Delete fields `description` and `friendly_name` from the table `llagent`  
  8. Delete the field `work_time` from the table `task_assignee`  
+ 9. Attention: this last modification is deleting columns, do not do it immediately, but be ready for it !!! Delete the fields `end_time`, `host_user_id` and `is_dirty` from the table `employees_attendances_times`   
   
   
 ## Corresponding SQL queries  
@@ -83,4 +84,12 @@ DROP FUNCTION IF EXISTS public.llagent_set_friendly_name();
 ```sql
 ALTER TABLE public.task_assignee
 DROP COLUMN IF EXISTS work_time;
+```  
+  
+#### 9. Attention: not do this immediately, but be ready !!! Delete the fields `end_time`, `host_user_id` and `is_dirty` from the table `employees_attendances_times`  
+```sql
+ALTER TABLE public.employees_attendances_times
+    DROP COLUMN IF EXISTS end_time,
+    DROP COLUMN IF EXISTS host_user_id,
+    DROP COLUMN IF EXISTS is_dirty;
 ```
