@@ -5,8 +5,9 @@
  3. In the table `llagent` add field `video_agent_family_id`. This field is nullable, and it is a reference to the table `video_agent_family`.    
  4. Add fields integer `organization_id` and boolean `can_be_used_by_child_organizations` to the table `task_status`  
  5. Add field boolean `can_be_used_by_child_organizations` to the table `task`.  
- 6. Delete fields `description` and `friendly_name` from the table `llagent`  
- 7. Delete the field `work_time` from the table `task_assignee`  
+ 6. Add a field integer `task_id` to the table `employees_attendances_times`. This is reference to the field `id` of the table `task`.  
+ 7. Delete fields `description` and `friendly_name` from the table `llagent`  
+ 8. Delete the field `work_time` from the table `task_assignee`  
   
   
 ## Corresponding SQL queries  
@@ -54,8 +55,18 @@ ALTER TABLE public.task_status
 ALTER TABLE public.task
 ADD COLUMN can_be_used_by_child_organizations BOOLEAN NOT NULL DEFAULT TRUE;
 ```
+   
+#### 6. Add a field integer `task_id` to the table `employees_attendances_times`  
+```sql
+ALTER TABLE public.employees_attendances_times
+    ADD COLUMN task_id INTEGER NULL,
+    ADD CONSTRAINT fk_employees_attendances_times_task
+        FOREIGN KEY (task_id)
+        REFERENCES public.task(id)
+        ON DELETE SET NULL;
+```
   
-#### 6. Delete fields `description` and `friendly_name` from the table `llagent`  
+#### 7. Delete fields `description` and `friendly_name` from the table `llagent`  
 ```sql
 ALTER TABLE public.llagent
 DROP COLUMN IF EXISTS description,
@@ -68,7 +79,7 @@ DROP TRIGGER IF EXISTS trg_llagent_set_friendly_name ON public.llagent;
 DROP FUNCTION IF EXISTS public.llagent_set_friendly_name();
 ```  
    
-#### 7. Delete the field `work_time` from the table `task_assignee`  
+#### 8. Delete the field `work_time` from the table `task_assignee`  
 ```sql
 ALTER TABLE public.task_assignee
 DROP COLUMN IF EXISTS work_time;
