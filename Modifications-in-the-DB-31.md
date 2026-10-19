@@ -4,6 +4,7 @@
  2. Add table `video_agent_family` (int id, text friendly_name, text description)  
  3. In the table `llagent` add field `video_agent_family_id`. This field is nullable, and it is a reference to the table `video_agent_family`.  
  4. Delete fields `description` and `friendly_name` from the table `llagent`  
+ 5. Add fields integer `organization_id` and boolean `can_be_used_by_child_organizations` to the table `task_status`  
   
   
 ## Corresponding SQL queries  
@@ -46,4 +47,15 @@ DROP TRIGGER IF EXISTS trg_llagent_set_friendly_name ON public.llagent;
 ```
 ```sql
 DROP FUNCTION IF EXISTS public.llagent_set_friendly_name();
+```  
+  
+#### 5. Add fields `organization_id` and `can_be_used_by_child_organizations` to the table `task_status`  
+```sql
+ALTER TABLE public.task_status
+    ADD COLUMN organization_id INTEGER NULL,
+    ADD COLUMN can_be_used_by_child_organizations BOOLEAN NOT NULL DEFAULT TRUE,
+    ADD CONSTRAINT fk_task_status_organization
+        FOREIGN KEY (organization_id)
+        REFERENCES public.organization(id)
+        ON DELETE CASCADE;
 ```
