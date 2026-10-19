@@ -6,6 +6,7 @@
  4. Add fields integer `organization_id` and boolean `can_be_used_by_child_organizations` to the table `task_status`  
  5. Add field boolean `can_be_used_by_child_organizations` to the table `task`.  
  6. Delete fields `description` and `friendly_name` from the table `llagent`  
+ 7. Delete the field `work_time` from the table `task_assignee`  
   
   
 ## Corresponding SQL queries  
@@ -65,4 +66,10 @@ DROP TRIGGER IF EXISTS trg_llagent_set_friendly_name ON public.llagent;
 ```
 ```sql
 DROP FUNCTION IF EXISTS public.llagent_set_friendly_name();
-``` 
+```  
+   
+#### 7. Delete the field `work_time` from the table `task_assignee`  
+```sql
+ALTER TABLE public.task_assignee
+DROP COLUMN IF EXISTS work_time;
+```
