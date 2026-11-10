@@ -16,6 +16,7 @@
  14. Delete the table `issue_status`  
  15. Delete the table `issue_type`  
  16. Delete the table `bad_software`  
+ 17. Delete the table `clock_records`  
   
   
 ## Corresponding SQL queries  
