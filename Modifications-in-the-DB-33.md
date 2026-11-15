@@ -2,7 +2,7 @@
   
  1. Add INTEGER `organization_id` to the table `project`. This field is a reference to the `id` field of the table `organization`. This field can not be null. For now, for all existing entries, set this field equal to 1  
  2. Add INTEGER `parent_id` to the table `project`. This field is a reference to the `id` field of the table `project`. This field can be NULL, which means that this is a root project.  
- 3. Add BOOLEAN field `can_be_used_by_child_organizations`. Better that this is not nullable. This can have a default value true  
+ 3. Add BOOLEAN field `can_be_used_by_child_organizations` to the table `project`. Better that this is not nullable. This can have a default value true  
  4. Add a table `task_priority` with the following fields SERIAL id, TEXT title (not null), TEXT color (not null), TEXT description (can be null). Then immediately insert the following entries into this table (1,'Low','#1F883D'), (2,'Medium','#9A6700'), (3,'High','#CF222E'), (4,'Urgent','#BF3989').  
  5. Add a table `task_type` with the following fields SERIAL id, TEXT title (not null), TEXT color (not null), TEXT description (can be null). Then immediately insert the following entries into this table (1,'Task','#9A6700'), (2,'Bug','#CF222E'), (3,'Feature','#0969DA').  
  6. Add INTEGER `project_id` to the table `task`. This field is a reference to the `id` field of the table `project`. This field can not be null. For now, for all existing entries, set this field equal to 1. And if necessary create a dummpy project with id=1.  
