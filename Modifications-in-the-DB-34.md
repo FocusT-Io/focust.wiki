@@ -17,5 +17,11 @@
 ```sql
 ALTER TABLE task
 DROP COLUMN IF EXISTS organization_id;
+```  
+ 
+#### 2. Delete the field `can_be_used_by_child_organizations` from the table `task`  
+```sql
+ALTER TABLE task
+DROP COLUMN IF EXISTS can_be_used_by_child_organizations;
 ```
   
