@@ -13,3 +13,9 @@
   
 ## Corresponding SQL queries  
   
+#### 1. Delete the field `organization_id` from the table `task`  
+```sql
+ALTER TABLE task
+DROP COLUMN IF EXISTS organization_id;
+```
+  
