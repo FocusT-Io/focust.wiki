@@ -10,6 +10,8 @@
  8. Add a `BIGINT` field `creation_epoch` to the table `project`. This field shall not be null, for existing projects set this to the current epoch.  
  9. Add a `BOOLEAN` field `can_clockin_from_web` to the table `settings`. This field shall not be null. Default value is true.   
  10. Make the field `host_user_id` of the table `hostuser_attendances_times` nullable    
+ 11. Make the field `employee_id` of the table `hostuser_attendances_times` not nullable  
+ 12. Create a new unique constraint for the table `hostuser_attendances_times` that will work for the case when `host_user_id` is null  
  
   
 ## Corresponding SQL queries  
@@ -98,5 +100,31 @@ ADD COLUMN IF NOT EXISTS can_clockin_from_web BOOLEAN NOT NULL DEFAULT TRUE;
 ```sql
 ALTER TABLE hostuser_attendances_times
 ALTER COLUMN host_user_id DROP NOT NULL;
+```
+  
+#### 11. Make the field `employee_id` of the table `hostuser_attendances_times` not nullable
+```sql
+--- First delete entries with null
+DELETE FROM public.hostuser_attendances_times
+WHERE employee_id IS NULL;
+--- then make it not nullable
+ALTER TABLE public.hostuser_attendances_times
+ALTER COLUMN employee_id SET NOT NULL;
+--- let's create second unique coinstarant
+CREATE UNIQUE INDEX IF NOT EXISTS 
+hu_att_times_employee_epoch_when_host_null_unique 
+ON public.hostuser_attendances_times 
+(employee_id, epoch_time_in_sec) 
+WHERE host_user_id IS NULL;
+--- because now employee_id is not nullable we have to change the behavior of corresponding bound_user delete
+--- first drop ON DELETE SET NULL
+ALTER TABLE public.hostuser_attendances_times
+DROP CONSTRAINT fk_c4025ebc8c03f15c;
+--- then add ON DELETE CASCADE;
+ALTER TABLE public.hostuser_attendances_times 
+ADD CONSTRAINT fk_c4025ebc8c03f15c 
+FOREIGN KEY (employee_id) 
+REFERENCES public.bound_user(id) 
+ON DELETE CASCADE;
 ```
   
