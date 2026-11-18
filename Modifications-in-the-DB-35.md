@@ -60,5 +60,43 @@ SELECT setval(
         (SELECT last_value FROM public.project_history_type_id_seq)
     )
 );
+```  
+  
+#### 3. Add a table `task_history`  
+```sql
+CREATE TABLE IF NOT EXISTS public.task_history (
+    id SERIAL PRIMARY KEY,
+
+    task_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
+    hist_epoch BIGINT NOT NULL,
+    description TEXT,
+    parent_id INTEGER,
+
+    CONSTRAINT fk_task_history_task
+        FOREIGN KEY (task_id)
+        REFERENCES public.task(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_task_history_user
+        FOREIGN KEY (user_id)
+        REFERENCES public.core_user(id),
+
+    CONSTRAINT fk_task_history_parent
+        FOREIGN KEY (parent_id)
+        REFERENCES public.task_history(id)
+        ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_task_history_task_id
+    ON public.task_history(task_id);
+
+CREATE INDEX IF NOT EXISTS idx_task_history_user_id
+    ON public.task_history(user_id);
+
+CREATE INDEX IF NOT EXISTS idx_task_history_parent_id
+    ON public.task_history(parent_id);
+
+CREATE INDEX IF NOT EXISTS idx_task_history_hist_epoch
+    ON public.task_history(hist_epoch);
 ```
  
