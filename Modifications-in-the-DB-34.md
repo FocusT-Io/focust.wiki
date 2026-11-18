@@ -103,7 +103,7 @@ ALTER TABLE hostuser_attendances_times
 ALTER COLUMN host_user_id DROP NOT NULL;
 ```
   
-#### 11. Make the field `employee_id` of the table `hostuser_attendances_times` not nullable
+#### 11-12. Make the field `employee_id` of the table `hostuser_attendances_times` not nullable ...  
 ```sql
 --- First delete entries with null
 DELETE FROM public.hostuser_attendances_times
@@ -127,5 +127,20 @@ ADD CONSTRAINT fk_c4025ebc8c03f15c
 FOREIGN KEY (employee_id) 
 REFERENCES public.bound_user(id) 
 ON DELETE CASCADE;
+```  
+  
+#### 13. Add a field `task_id` to the table `bound_user`  
+```sql
+ALTER TABLE public.bound_user 
+ADD COLUMN task_id INTEGER;
+
+ALTER TABLE public.bound_user 
+ADD CONSTRAINT fk_bound_user_task_id 
+FOREIGN KEY (task_id) 
+REFERENCES public.task(id) 
+ON DELETE SET NULL;
+
+CREATE INDEX idx_bound_user_task_id 
+ON public.bound_user(task_id);
 ```
   
