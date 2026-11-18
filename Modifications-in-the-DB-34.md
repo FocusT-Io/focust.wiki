@@ -11,7 +11,7 @@
  9. Add a `BOOLEAN` field `can_clockin_from_web` to the table `settings`. This field shall not be null. Default value is true.   
  10. Make the field `host_user_id` of the table `hostuser_attendances_times` nullable    
  11. Make the field `employee_id` of the table `hostuser_attendances_times` not nullable  
- 12. Create a new unique constraint for the table `hostuser_attendances_times` that will work for the case when `host_user_id` is null  
+ 12. Create a new unique constraint for the table `hostuser_attendances_times` that will work for the case when `host_user_id` is null. Some extra hosekeeping shall be done (see: )  
  
   
 ## Corresponding SQL queries  
