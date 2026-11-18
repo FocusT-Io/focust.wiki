@@ -98,5 +98,32 @@ CREATE INDEX IF NOT EXISTS idx_task_history_parent_id
 
 CREATE INDEX IF NOT EXISTS idx_task_history_hist_epoch
     ON public.task_history(hist_epoch);
+```  
+  
+#### 4. Add a table `project_history`  
+```sql
+CREATE TABLE IF NOT EXISTS public.project_history (
+    id SERIAL PRIMARY KEY,
+    project_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
+    hist_epoch BIGINT NOT NULL,
+
+    CONSTRAINT fk_project_history_project
+        FOREIGN KEY (project_id)
+        REFERENCES public.project(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_project_history_user
+        FOREIGN KEY (user_id)
+        REFERENCES public.core_user(id)
+);
+CREATE INDEX IF NOT EXISTS idx_project_history_project_id
+    ON public.project_history(project_id);
+
+CREATE INDEX IF NOT EXISTS idx_project_history_user_id
+    ON public.project_history(user_id);
+
+CREATE INDEX IF NOT EXISTS idx_project_history_hist_epoch
+    ON public.project_history(hist_epoch);
 ```
  
