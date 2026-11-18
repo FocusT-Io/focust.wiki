@@ -25,5 +25,13 @@ VALUES
 ON CONFLICT (id)
 DO UPDATE SET
     title = EXCLUDED.title;
+--- make sure that sequence for id is incremented
+SELECT setval(
+    pg_get_serial_sequence('public.task_history_type', 'id'),
+    GREATEST(
+        (SELECT MAX(id) FROM public.task_history_type),
+        (SELECT last_value FROM public.task_history_type_id_seq)
+    )
+);
 ```  
  
