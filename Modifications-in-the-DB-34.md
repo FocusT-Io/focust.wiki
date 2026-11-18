@@ -9,7 +9,7 @@
  7. Add an `INTEGER` field `created_user_id` to the table `task`. This field shall not be null, for existing tasks set this to 1  
  8. Add a `BIGINT` field `creation_epoch` to the table `project`. This field shall not be null, for existing projects set this to the current epoch.  
  9. Add a `BOOLEAN` field `can_clockin_from_web` to the table `settings`. This field shall not be null. Default value is true.   
- 10. Make the field `host_user_id` of the table `hostuser_attendances_times`  
+ 10. Make the field `host_user_id` of the table `hostuser_attendances_times` nullable    
  
   
 ## Corresponding SQL queries  
@@ -92,5 +92,11 @@ ALTER COLUMN creation_epoch SET NOT NULL;
 ```sql
 ALTER TABLE settings
 ADD COLUMN IF NOT EXISTS can_clockin_from_web BOOLEAN NOT NULL DEFAULT TRUE;
+```  
+  
+#### 10. Make the field `host_user_id` of the table `hostuser_attendances_times` nullable  
+```sql
+ALTER TABLE hostuser_attendances_times
+ALTER COLUMN host_user_id DROP NOT NULL;
 ```
   
