@@ -34,4 +34,31 @@ SELECT setval(
     )
 );
 ```  
+  
+#### 2. Add a table `project_history_type`  
+```sql
+--- create the table
+CREATE TABLE IF NOT EXISTS public.project_history_type (
+    id SERIAL PRIMARY KEY,
+    title TEXT NOT NULL
+);
+--- insert values
+INSERT INTO public.project_history_type (id, title)
+VALUES
+    (1, 'Create'),
+    (2, 'Modification'),
+    (3, 'Status Change')
+ON CONFLICT (id)
+DO UPDATE SET
+    title = EXCLUDED.title;
+
+--- make sure that sequence for id is incremented
+SELECT setval(
+    pg_get_serial_sequence('public.project_history_type', 'id'),
+    GREATEST(
+        (SELECT MAX(id) FROM public.project_history_type),
+        (SELECT last_value FROM public.project_history_type_id_seq)
+    )
+);
+```
  
