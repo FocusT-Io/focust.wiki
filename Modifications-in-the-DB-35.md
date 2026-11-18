@@ -1,6 +1,6 @@
 ## Introduction  
   
- 1. Add a table `task_history_type` with the following fields SERIAL id, TEXT title (not null). Then immediately insert the following entries into this table (1,'Create'), (2,'Modification'), (3,'Status Change'), (4,'Comment').  
+ 1. Add a table `task_history_type` with the following fields ``SERIAL id``, ``TEXT title`` (not null). Then immediately insert the following entries into this table (1,'Create'), (2,'Modification'), (3,'Status Change'), (4,'Comment').  
  2. Add a table `project_history_type` with the following fields SERIAL id, TEXT title (not null). Then immediately insert the following entries into this table (1,'Create'), (2,'Modification'), (3,'Status Change').  
  3. Add a table `task_history` with the following fields SERIAL id, INTEGER task_id (reference to the id field of the table taks. not null), INTEGER user_id (reference to the field `id` of the table `core_user`. not null), BIGINT hist_epoch (not null), TEXT description (can be null), INTEGER parent_id (reference to parent task_history - this makes sense when we have comment to comment).  
  4. Add a table `project_history` with the following fields SERIAL id, INTEGER project_id (reference to the id field of the table project. not null), INTEGER user_id (reference to the field `id` of the table `core_user`. not null), BIGINT hist_epoch (not null).  
