@@ -10,6 +10,20 @@
   
 ####  1. Add a table `task_history_type`  
 ```sql
-Bla Bla
+--- Create table
+CREATE TABLE IF NOT EXISTS public.task_history_type (
+    id SERIAL PRIMARY KEY,
+    title TEXT NOT NULL
+);
+--- Insert records
+INSERT INTO public.task_history_type (id, title)
+VALUES
+    (1, 'Create'),
+    (2, 'Modification'),
+    (3, 'Status Change'),
+    (4, 'Comment')
+ON CONFLICT (id)
+DO UPDATE SET
+    title = EXCLUDED.title;
 ```  
  
